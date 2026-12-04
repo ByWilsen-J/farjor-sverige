@@ -1,5 +1,5 @@
 {
-  "assessed_at": "2026-12-03T05:38:05+00:00",
+  "assessed_at": "2026-12-04T06:22:50+00:00",
   "issues": [
     {
       "source": "Viking Line",
@@ -10,13 +10,13 @@
     {
       "source": "Finnlines",
       "status": "empty",
-      "checked_at": "2026-12-03T05:37:29Z",
+      "checked_at": "2026-12-04T06:22:20Z",
       "reason": "Ingen fullständigt godkänd livehämtning; fortsatt felsökning behövs."
     },
     {
       "source": "TT-Line",
       "status": "empty",
-      "checked_at": "2026-12-03T05:37:45Z",
+      "checked_at": "2026-12-04T06:22:35Z",
       "reason": "Ingen fullständigt godkänd livehämtning; fortsatt felsökning behövs."
     }
   ]
