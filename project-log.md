@@ -16,6 +16,15 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 
 ## Senaste ändringar
 
+- 2026-12-08: Finnlines återställd som datumkälla utan GraphQL-API:t (403 WAF från GitHub Actions sedan oktober).
+  - Ny primärkälla för `Kapellskär ↔ Naantali` och `Malmö ↔ Travemünde`: officiella ruttsidor (veckotidtabell i HTML, giltig t.o.m. 23.12.2027 enligt Kapellskär-sidan) kombinerade med de officiella sidorna "Timetable changes". Resultatet är `date_table`-rader med täckning, så inställda dagar återskapas inte från veckoschemat.
+  - Rättar faktiska fel på sajten: t.ex. visades Malmö 16:00 9.12–10.1, Travemünde 03:00 10.12–11.1 (mån–lör) och samtliga Malmö–Travemünde-avgångar 24/25/31.12 trots att de är inställda; Kapellskär saknar morgonavgångar 26.12–6.1 och Naantali kvällsavgångar 26.12–4.1.
+  - Försiktig tolkning: okänd ändringstext eller ofullständig tabell gör att rutten inte importeras (veckoschemat ligger då kvar). Angiven tid som inte finns i ordinarie tidtabell den dagen (t.ex. Naantali "10:45 or 22:45" en dag med 10:00) ställer in avgången under samma dygnshalva; "24.12 15:00 Christmas Cruise. No route departure" ställer därmed in kvällsavgången 22:45. Temakryssningar "not available for regular bookings" tas bort som ordinarie avgång.
+  - Ruttsidorna anger inte fartyg; fartyg saknades redan tidigare för dessa rader. `Malmö ↔ Świnoujście` ligger kvar på veckoschema (ingen ändringssida hittad).
+  - GraphQL-koden ligger kvar som `fetch_graphql_all` för felsökning. Finnlines livepunkt i AGENTS.md kan anses löst för datumtabell men inte för fartygsnamn.
+- 2026-12-08: Avgångar från veckoschema som bygger på en årsbunden PDF (t.ex. TT-Line `standard-timetable-2026_*.pdf`, DFDS `...-2026.pdf`) men ligger ett senare år märks nu `preliminar` med anmärkning på sajten; antal per rederi i `meta.preliminara_avgangar` (första körningen: TT-Line 637, DFDS 166). Ersätt med 2027 års tidtabeller när de publiceras. TT-Lines liveanrop nekas fortfarande (403 på CSRF-sidan) – öppen punkt.
+- 2026-12-08: 47 tester passerar (nya: `tests/test_finnlines.py`, `tests/test_preliminary.py`), rutttäckning OK, hälsokontroll 0 fel.
+
 - 2026-10-21: Sparade användarens prioritering av livekällor i AGENTS.md, driftbeskrivning och logg. Daglig kontroll återprovar nu importer även vid kvarstående livefel, och håller avstängda/otillgängliga källor öppna separat från reservdatans publiceringsgrind. 39 tester passerar; aktuell bedömning identifierar Viking Line, Finnlines och TT-Line som öppna. Ingen ny fungerande livehämtning har påståtts eller verifierats i denna ändring.
 
 - 2026-10-21 22:50: Publicering och schemalagd felsökning verifierade i drift. Provkörningen visade en permanent redirect till Wallenius-SOL:s sida under uppbyggnad i äldre oanvänt intervallunderlag. Autoersättningen återförd med bibehållen proveniens; sådana mål markeras nu för manuell granskning och får aldrig automatisk rättning. Separat regressionstest tillagt. JSON-format behålls kompakt vid länkrättning.

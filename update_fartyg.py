@@ -32,7 +32,7 @@ import ttline_scraper       as ttline
 import molslinjen_scraper   as molslinjen
 import polferries_scraper   as polferries
 from route_registry import ACTIVE_BY_ROUTE, filter_instances_to_primary_sources, normalize_operator, source_matches
-from schedule_instances import build_base_instances, merge_dynamic_sailings, parse_time_minutes, public_window
+from schedule_instances import append_note, build_base_instances, merge_dynamic_sailings, parse_time_minutes, public_window
 from verified_schema_overrides import apply_verified_schema_overrides
 
 DATA_FILE = Path(__file__).parent / "farjor_data.json"
@@ -240,6 +240,32 @@ def combine_cached_and_fresh_sailings(
     return [row for row in cached if not replaced(row)] + fresh
 
 
+ANNUAL_PDF_YEAR = re.compile(r"(20\d\d)[^/]*\.pdf$", re.I)
+
+
+def mark_beyond_annual_timetables(instances_by_date: dict[str, list[dict]]) -> dict[str, int]:
+    """Flag weekly rows extrapolated past the year of their published timetable PDF.
+
+    Example: TT-Line's standard-timetable-2026_*.pdf used for January 2027. The
+    departure is kept (the route still runs) but shown as preliminary until a
+    timetable for that year has been verified.
+    """
+    counts: Counter = Counter()
+    for ds, entries in instances_by_date.items():
+        for inst in entries or []:
+            if str(inst.get("source_type") or "") != "weekly_schedule":
+                continue
+            found = ANNUAL_PDF_YEAR.search(str(inst.get("kalla") or ""))
+            if not found or int(found.group(1)) >= int(ds[:4]):
+                continue
+            note = (f"Preliminär: bygger på rederiets tidtabell för {found.group(1)}; "
+                    f"tidtabell för {ds[:4]} är ännu inte publicerad eller verifierad.")
+            inst["anmarkning"] = append_note(inst.get("anmarkning", ""), note)
+            inst["preliminar"] = True
+            counts[normalize_operator(inst.get("rederi"))] += 1
+    return dict(counts)
+
+
 def collect_source(name: str, fetch, start: date, end: date, statuses: dict) -> list[dict]:
     """Isolate source failures and record checks separately from successful data."""
     checked_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -320,10 +346,10 @@ SOURCE_DEFAULTS = {
         "source_type": "dynamic_schedule",
     },
     "Finnlines": {
-        "kalla": "https://www.finnlines.com/freight/schedules/",
-        "source_label": "Live-tidtabell",
-        "source_detail": finn.SOURCE_DETAIL,
-        "source_type": "dynamic_schedule",
+        "kalla": "https://www.finnlines.com/routes/",
+        "source_label": finn.WEB_SOURCE_LABEL,
+        "source_detail": finn.WEB_SOURCE_DETAIL,
+        "source_type": "date_table",
     },
     "Stena Line": {
         "kalla": "https://stenalinefreight.com/timetable/",
@@ -659,6 +685,9 @@ def main():
             dict(source_filter_stats),
         )
     backfill_incomplete_instances(avgangsinstanser)
+    preliminary = mark_beyond_annual_timetables(avgangsinstanser)
+    if preliminary:
+        log.info("Preliminära avgångar bortom publicerad årstidtabell: %s", preliminary)
     fartyg_datum, avgangar_datum = sync_legacy_fields_from_instances(avgangsinstanser)
 
     # Spara tillbaka
@@ -670,6 +699,7 @@ def main():
     data["meta"]["publiceringsfonster"] = f"{public_start_iso} till {public_end_iso}"
     data["meta"]["source_refresh"] = source_refresh
     data["meta"]["source_coverage"] = retained_coverage
+    data["meta"]["preliminara_avgangar"] = preliminary
     data["meta"]["dynamic_window"] = f"{dynamic_start.isoformat()} till {dynamic_end.isoformat()}"
     refresh_meta_lists(data, avgangsinstanser)
 

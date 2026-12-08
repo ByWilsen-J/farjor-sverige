@@ -66,6 +66,9 @@ DFDS_API = ("dynamic_schedule", "DFDS timetable API", "https://www.dfds.com/api/
 TALLINK_API = ("dynamic_schedule", "Tallink CMS timetable API", "https://cms-web-api-nx.tallink.com/api/seaweb/timetables")
 VIKING_API = ("dynamic_schedule", "Viking Protheus ferry API", "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en")
 FINNLINES_API = ("dynamic_schedule", "Finnlines GraphQL timetable API", "https://dm3xyy44wbeivgqmeymvmw22be.appsync-api.eu-central-1.amazonaws.com/graphql")
+# 2026-12-08: GraphQL nekas (403 WAF) från GitHub Actions. Officiella ruttsidor +
+# sidorna med tidtabellsändringar ger datumrader inklusive inställda avgångar.
+FINNLINES_WEB = ("date_table", "Finnlines route timetable with timetable changes", "https://www.finnlines.com/routes/")
 STENA_API = ("dynamic_schedule", "Stena Freight LiveView", "https://stenalinefreight.com/timetable/")
 TTLINE_API = ("dynamic_schedule", "TT-Line timetable endpoint", "https://www.ttline.com/en/timetables/")
 POLSCA_GDANSK_NYNASHAMN = ("date_table", "Polferries Gdańsk-Nynäshamn timetable", "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn")
@@ -123,8 +126,8 @@ ACTIVE_ROUTES: tuple[RouteSource, ...] = (
     *two_way("DFDS", "Zeebrugge", "Göteborg", DFDS_API),
 
     # Finnlines
-    *two_way("Finnlines", "Naantali", "Kapellskär", FINNLINES_API),
-    *two_way("Finnlines", "Travemünde", "Malmö", FINNLINES_API),
+    *two_way("Finnlines", "Naantali", "Kapellskär", FINNLINES_WEB),
+    *two_way("Finnlines", "Travemünde", "Malmö", FINNLINES_WEB),
     *two_way("Finnlines", "Świnoujście", "Malmö", ("weekly_schedule", None, "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/")),
 
     # Stena Line
