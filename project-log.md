@@ -16,6 +16,8 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 
 ## Senaste ändringar
 
+- 2026-12-08: Daglig hälsokontroll (`site-health.yml`): blockerade livekällor ger nu GitHub-varning i stället för fel (arbetsflödet var rött varje dag sedan 2026-10-23 enbart p.g.a. Finnlines/TT-Line 403, trots godkänd publiceringsgrind och 0 fel på publicerad sida). Trasiga länkar och fel på publicerad sida fäller fortfarande körningen. `docs/site-health-checks.json` committas nu också (låg kvar från 2026-10-21 eftersom den bara sparades som artefakt). Livekällorna står kvar som öppna punkter.
+
 - 2026-12-08: Finnlines återställd som datumkälla utan GraphQL-API:t (403 WAF från GitHub Actions sedan oktober).
   - Ny primärkälla för `Kapellskär ↔ Naantali` och `Malmö ↔ Travemünde`: officiella ruttsidor (veckotidtabell i HTML, giltig t.o.m. 23.12.2027 enligt Kapellskär-sidan) kombinerade med de officiella sidorna "Timetable changes". Resultatet är `date_table`-rader med täckning, så inställda dagar återskapas inte från veckoschemat.
   - Rättar faktiska fel på sajten: t.ex. visades Malmö 16:00 9.12–10.1, Travemünde 03:00 10.12–11.1 (mån–lör) och samtliga Malmö–Travemünde-avgångar 24/25/31.12 trots att de är inställda; Kapellskär saknar morgonavgångar 26.12–6.1 och Naantali kvällsavgångar 26.12–4.1.
