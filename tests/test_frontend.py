@@ -97,3 +97,14 @@ class FrontendUrvalTests(unittest.TestCase):
         if(exportFilnamn(u) !== 'farjor_mot-sverige_2026-12-08_till_2026-12-10.xlsx') throw new Error('filnamn ' + exportFilnamn(u));
         ''')
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class HamnkodTests(unittest.TestCase):
+    def test_alla_registrerade_hamnar_har_kod(self):
+        import re
+        from route_registry import ACTIVE_ROUTES
+        html = (Path(__file__).resolve().parents[1] / 'index.html').read_text()
+        block = html[html.index('const HAMN_KODER = {'):html.index('const HAMN_TZ')]
+        koder = dict(re.findall(r"'([^']+)':'([A-Z]+)'", block))
+        hamnar = {p for route in ACTIVE_ROUTES for p in (route.avghamn, route.ankhamn)}
+        self.assertEqual(sorted(h for h in hamnar if h not in koder), [])
