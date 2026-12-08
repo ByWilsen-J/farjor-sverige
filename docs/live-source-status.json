@@ -1,5 +1,5 @@
 {
-  "assessed_at": "2026-12-07T17:35:09+00:00",
+  "assessed_at": "2026-12-08T16:38:44+00:00",
   "issues": [
     {
       "source": "Viking Line",
@@ -8,15 +8,9 @@
       "reason": "Livehämtning avstängd; behöver återverifieras. Avstängning bevisar ingen blockering."
     },
     {
-      "source": "Finnlines",
-      "status": "empty",
-      "checked_at": "2026-12-07T17:34:42Z",
-      "reason": "Ingen fullständigt godkänd livehämtning; fortsatt felsökning behövs."
-    },
-    {
       "source": "TT-Line",
       "status": "empty",
-      "checked_at": "2026-12-07T17:34:55Z",
+      "checked_at": "2026-12-08T16:38:28Z",
       "reason": "Ingen fullständigt godkänd livehämtning; fortsatt felsökning behövs."
     }
   ]
