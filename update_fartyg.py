@@ -31,8 +31,9 @@ import stena_line_scraper   as stena
 import ttline_scraper       as ttline
 import molslinjen_scraper   as molslinjen
 import polferries_scraper   as polferries
-from route_registry import ACTIVE_BY_ROUTE, filter_instances_to_primary_sources, normalize_operator, source_matches
-from schedule_instances import append_note, build_base_instances, merge_dynamic_sailings, parse_time_minutes, public_window
+import colorline_scraper    as colorline
+from route_registry import ACTIVE_BY_ROUTE, filter_instances_to_primary_sources, normalize_operator, normalize_port, source_matches
+from schedule_instances import append_note, build_base_instances, build_route_id, instance_id, merge_dynamic_sailings, parse_time_minutes, public_window
 from verified_schema_overrides import apply_verified_schema_overrides
 
 DATA_FILE = Path(__file__).parent / "farjor_data.json"
@@ -131,9 +132,56 @@ def sailing_route_day(sailing: dict) -> tuple[str, str, str, str]:
     return (
         str(sailing.get("date") or sailing.get("datum") or ""),
         normalize_operator(sailing.get("rederi")),
-        str(sailing.get("avghamn") or ""),
-        str(sailing.get("ankhamn") or ""),
+        normalize_port(sailing.get("avghamn")),
+        normalize_port(sailing.get("ankhamn")),
     )
+
+
+def normalize_sailing_ports(rows: list[dict]) -> int:
+    """Skriv om hamnalias (t.ex. "Gothenburg Masthugget") till publicerat namn."""
+    changed = 0
+    for row in rows:
+        for field in ("avghamn", "ankhamn"):
+            value = row.get(field)
+            normalized = normalize_port(value)
+            if value and normalized != value:
+                row[field] = normalized
+                changed += 1
+    return changed
+
+
+def dedupe_instances(instances_by_date: dict[str, list[dict]]) -> int:
+    """Behåll en rad per rederi, datum, rutt och avgångstid.
+
+    Dubbletter uppstår när samma avgång har publicerats under två hamnnamn.
+    Raden med högst källprioritet vinner; vid lika vinner den med fartyg.
+    """
+    removed = 0
+    for ds, entries in instances_by_date.items():
+        best: dict[tuple, dict] = {}
+        order: list[tuple] = []
+        for inst in entries or []:
+            key = (
+                normalize_operator(inst.get("rederi")),
+                normalize_port(inst.get("avghamn")),
+                normalize_port(inst.get("ankhamn")),
+                str(inst.get("avgtid") or "").strip(),
+            )
+            current = best.get(key)
+            if current is None:
+                best[key] = inst
+                order.append(key)
+                continue
+            removed += 1
+            rank = lambda row: (int(row.get("source_priority") or 0), bool(row.get("fartyg")), not row.get("source_cached"))
+            if rank(inst) > rank(current):
+                best[key] = inst
+        kept = [best[key] for key in order]
+        for inst in kept:
+            inst["route_id"] = build_route_id(inst.get("avghamn", ""), inst.get("ankhamn", ""))
+            inst["id"] = instance_id(inst)
+        instances_by_date[ds] = kept
+    return removed
 
 
 def coverage_route_days(coverage: list[dict], start: date, end: date) -> set[tuple[str, str, str, str]]:
@@ -373,6 +421,12 @@ SOURCE_DEFAULTS = {
         "kalla": "https://www.oresundslinjen.dk/fartplan",
         "source_label": "Live-tidtabell",
         "source_detail": molslinjen.SOURCE_DETAIL,
+        "source_type": "dynamic_schedule",
+    },
+    "Color Line": {
+        "kalla": colorline.PUBLIC_URL,
+        "source_label": "Live-tidtabell",
+        "source_detail": colorline.SOURCE_DETAIL,
         "source_type": "dynamic_schedule",
     },
     "Polferries (POLSCA)": {
@@ -656,10 +710,16 @@ def main():
         ("TT-Line", lambda: ttline.fetch_all(dynamic_start, dynamic_end)),
         ("Polferries (POLSCA)", polferries.fetch_all),
         ("Molslinjen", lambda: molslinjen.fetch_all(dynamic_start, dynamic_end)),
+        ("Color Line", lambda: colorline.fetch_all(dynamic_start, dynamic_end)),
     ]
     for name, fetch in collectors:
         log.info("=== %s ===", name)
         fresh_sailings.extend(collect_source(name, fetch, dynamic_start, dynamic_end, source_refresh))
+
+    normalize_sailing_ports(cached_sailings)
+    normalize_sailing_ports(fresh_sailings)
+    for entries in avgangsinstanser.values():
+        normalize_sailing_ports(entries)
 
     coverage = [item for result in source_refresh.values() for item in result.get("coverage", [])]
     covered_days = coverage_route_days(coverage, public_start, public_end)
@@ -684,6 +744,9 @@ def main():
             sum(source_filter_stats.values()),
             dict(source_filter_stats),
         )
+    duplicates = dedupe_instances(avgangsinstanser)
+    if duplicates:
+        log.info("Tog bort %d dubblerade avgångsinstanser efter namnnormalisering.", duplicates)
     backfill_incomplete_instances(avgangsinstanser)
     preliminary = mark_beyond_annual_timetables(avgangsinstanser)
     if preliminary:

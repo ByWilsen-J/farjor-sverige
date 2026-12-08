@@ -206,7 +206,7 @@
     /* ──────────────────────────────────────────────
        Sidebar
        ────────────────────────────────────────────── */
-    .sidebar{position:sticky;top:20px;display:flex;flex-direction:column;gap:18px}
+    .sidebar{display:flex;flex-direction:column;gap:18px}
     .sb-kort{background:var(--vit);border:1px solid var(--linje);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--skugga)}
     .sb-hdr{padding:13px 18px;background:var(--yta-svag);color:var(--text);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.10em;border-bottom:1px solid var(--linje-mjuk)}
     .sb-block{padding:16px 18px;border-bottom:1px solid var(--linje-mjuk)}
@@ -218,28 +218,65 @@
     .sb-field:focus{outline:none;border-color:var(--blå);box-shadow:0 0 0 3px var(--blå-ring)}
     .sb-select{appearance:auto;cursor:pointer}
 
-    /* Filter-chips — lugna, vita som standard, dämpad accent när aktiv */
-    .chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .chip-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 10px;border-radius:var(--r);border:1px solid var(--linje);background:var(--vit);color:var(--text-mjuk);font-size:.80rem;font-weight:500;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;font-family:inherit}
-    .chip-btn:hover{background:var(--yta-svag);border-color:var(--linje-stark);color:var(--text)}
-    .chip-btn .chip-ico{font-size:.95rem;line-height:1;font-weight:600}
-    .chip-btn[data-vy="mot"].vald,.chip-btn[data-vy="mot"].aktiv{background:var(--mot-ljus);border-color:var(--mot-kant);color:var(--mot-mörk)}
-    .chip-btn[data-vy="fran"].vald,.chip-btn[data-vy="fran"].aktiv{background:var(--ut-ljus);border-color:var(--ut-kant);color:var(--ut-mörk)}
-    .chip-btn[data-vy="ankomst"].vald,.chip-btn[data-vy="ankomst"].aktiv{background:var(--in-ljus);border-color:var(--in-kant);color:var(--in-mörk)}
-    .chip-btn[data-vy="alla"].vald,.chip-btn[data-vy="alla"].aktiv{background:var(--blå-soft);border-color:var(--blå-ring);color:var(--blå)}
-    .chip-btn.aktiv{box-shadow:0 0 0 3px var(--blå-ring), inset 0 0 0 1px rgba(255,255,255,.4)}
-    .chip-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--blå-ring)}
+    /* Period */
+    .period-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .period-grid label{display:flex;flex-direction:column;gap:5px;font-size:.74rem;color:var(--dim)}
+    .period-grid .sb-field{padding:8px 10px;font-size:.88rem}
+    .snabb-rad{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .snabb-btn{padding:6px 11px;border-radius:var(--r-pill);border:1px solid var(--linje-stark);background:var(--vit);color:var(--text-mjuk);font:inherit;font-size:.76rem;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .snabb-btn:hover{background:var(--blå-soft);border-color:var(--blå-ring);color:var(--blå)}
+    .sb-hint{font-size:.74rem;color:var(--dim);line-height:1.5;margin-top:9px}
 
-    /* Segmented control: Hela dygnet / Endast aktuella */
-    .status-rad{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:3px;background:var(--yta-dämpad);border:1px solid var(--linje);border-radius:var(--r-md)}
-    .status-btn{min-height:36px;padding:8px 12px;border:none;border-radius:var(--r-sm);background:transparent;color:var(--text-mjuk);font-size:.82rem;font-weight:500;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;font-family:inherit;letter-spacing:0}
-    .status-btn:hover{color:var(--text)}
-    .status-btn.aktiv{background:var(--vit);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.06),0 0 0 1px var(--linje)}
-    .status-btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--blå-ring)}
+    /* Riktningskryssrutor */
+    .rikt-lista{display:flex;flex-direction:column;gap:8px}
+    .rikt-val{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--linje);border-radius:var(--r);cursor:pointer;transition:background .15s,border-color .15s}
+    .rikt-val:hover{border-color:var(--linje-stark)}
+    .rikt-val input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--blå);flex:none;cursor:pointer}
+    .rikt-val b{display:block;font-size:.85rem;font-weight:600;color:var(--text)}
+    .rikt-val small{display:block;font-size:.74rem;color:var(--dim);margin-top:2px;line-height:1.4}
+    .rikt-val.mot.på{background:var(--mot-ljus);border-color:var(--mot-kant)}.rikt-val.mot.på b{color:var(--mot-mörk)}
+    .rikt-val.ank.på{background:var(--in-ljus);border-color:var(--in-kant)}.rikt-val.ank.på b{color:var(--in-mörk)}
+    .rikt-val.fran.på{background:var(--ut-ljus);border-color:var(--ut-kant)}.rikt-val.fran.på b{color:var(--ut-mörk)}
+    .rikt-val.låst{cursor:not-allowed}
 
-    /* Apply-block */
-    .sb-apply{padding:16px 18px;background:var(--yta-svag);border-top:1px solid var(--linje-mjuk)}
-    .sb-pending{font-size:.78rem;color:var(--text-mjuk);line-height:1.55;margin-top:10px;padding:10px 12px;background:var(--vit);border:1px solid var(--linje);border-radius:var(--r);font-weight:400}
+    /* Facetter */
+    .kryss{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--text-mjuk);min-height:28px;cursor:pointer}
+    .kryss input{width:16px;height:16px;margin:0;accent-color:var(--blå);flex:none;cursor:pointer}
+    .kryss .n{color:var(--dim);font-variant-numeric:tabular-nums}
+    .kryss.dold{color:var(--tertiär)}
+    .facett{border-bottom:1px solid var(--linje-mjuk)}
+    .facett summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;cursor:pointer;font-size:.86rem;font-weight:600;color:var(--text)}
+    .facett summary::-webkit-details-marker{display:none}
+    .facett summary .antal-valda{color:var(--blå)}
+    .facett summary .tecken{color:var(--blå);font-weight:700;font-size:1rem;line-height:1}
+    .facett summary .sammanf{margin-left:auto;font-weight:400;font-size:.76rem;color:var(--dim);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .facett-innehåll{padding:0 18px 14px;display:flex;flex-direction:column;gap:2px}
+    .facett-länkar{display:flex;gap:14px;margin-top:6px}
+    .länk-knapp{background:none;border:none;padding:0;font:inherit;font-size:.78rem;font-weight:600;color:var(--blå);cursor:pointer}
+    .länk-knapp:hover{text-decoration:underline;text-underline-offset:2px}
+    .kortlinje-rad{margin-top:8px;padding-top:9px;border-top:1px dashed var(--linje-stark)}
+    .sb-hdr-rad{display:flex;justify-content:space-between;align-items:center}
+    .sb-hdr-rad .länk-knapp{text-transform:none;letter-spacing:0;font-size:.76rem}
+
+    /* Aktiva filter ovanför tabellen */
+    .aktiva-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 22px 14px;border-bottom:1px solid var(--linje-mjuk)}
+    .aktiva-filter:empty{display:none}
+    .fchip{display:inline-flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;border-radius:var(--r-pill);border:1px solid var(--blå-ring);background:var(--blå-soft);color:var(--blå);font-size:.76rem;font-weight:500}
+    .fchip button{border:none;background:var(--vit);border-radius:50%;width:20px;height:20px;cursor:pointer;color:var(--blå);font-size:.85rem;line-height:1;padding:0}
+    .fchip.neutral{background:var(--yta-dämpad);border-color:var(--linje);color:var(--text-mjuk)}
+    .kopiera-lank{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:none;font:inherit;font-size:.78rem;font-weight:600;color:var(--blå);cursor:pointer;padding:4px 0}
+    .dag-rad td{background:var(--yta-dämpad);font-size:.76rem;font-weight:600;color:var(--text-mjuk);padding:8px 14px;letter-spacing:.01em}
+    .dag-rad td span{font-weight:400;color:var(--dim)}
+    .tom-rad td{padding:28px 20px;text-align:center;color:var(--dim);font-size:.88rem}
+    .begränsad{padding:10px 22px;font-size:.78rem;color:var(--mot-mörk);background:var(--mot-ljus);border-top:1px solid var(--linje-mjuk)}
+    .export-not{font-size:.74rem;color:var(--dim);line-height:1.5;margin-top:9px}
+    .ej-i-listan{background:#fffbf3}
+    .mobil-knapp{display:none}
+    @media(max-width:920px){
+      .mobil-knapp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-bottom:14px;border-radius:var(--r-md);background:var(--blå);color:var(--vit);font-weight:600;font-size:.9rem;text-decoration:none}
+      .mobil-knapp.ljus{background:var(--vit);color:var(--blå);border:1px solid var(--blå-ring);margin:14px 18px 0}
+    }
+    .ej-etikett{display:inline-block;margin-left:8px;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border-radius:var(--r-pill);background:#f7f2e7;color:#7a5c21;border:1px solid rgba(184,137,62,.3);vertical-align:middle}
 
     /* Linje-rader i sidopanelen */
     .sb-linje{padding:11px 18px;border-bottom:1px solid var(--linje-mjuk);display:flex;flex-direction:column;gap:3px}
@@ -293,7 +330,7 @@
     <div class="hdr-datum" id="hdr-datum">–</div>
   </div>
   <div class="hdr-grupp" style="text-align:right">
-    <div class="hdr-label">Veckodag</div>
+    <div class="hdr-label" id="hdr-hoger-label">Veckodag</div>
     <div class="hdr-vecka" id="hdr-vdag">–</div>
   </div>
 </header>
@@ -303,24 +340,11 @@
     <div id="laddare"><div class="spinner"></div>Hämtar tidtabellsdata…</div>
     <p id="datastatus" role="status" style="display:none;padding:12px 16px;background:#fff8e6;border:1px solid #e8c978;border-radius:8px;margin-bottom:16px"></p>
 
-    <!-- VY: Alla ankomster / avgångar -->
-    <div id="view-alla" style="display:none">
-      <div class="sektion sek-blandad" id="sek-alla" style="display:none">
-        <div class="sek-hdr"><h2 id="alla-rubrik">–</h2><span class="cnt" id="cnt-alla">0</span><span class="sub">sorterat på svensk händelse (ankomst/avgång)</span></div>
-        <div class="tbl-wrap">
-          <table><thead><tr>
-            <th class="lnk-c">&#8599;</th><th class="rikt-c">Riktning</th><th>Rederi</th>
-            <th data-sort="avg">Avg&shy;tid</th><th data-sort="ank">Ank&shy;tid</th>
-            <th class="hamn-avg">Avg.hamn</th><th class="rutt-sep-c">–</th><th>Ank.hamn</th><th>Fartyg</th><th>Överfart</th><th class="info-c">&#9432;</th>
-          </tr></thead><tbody id="tb-alla"></tbody></table>
-        </div>
-      </div>
-    </div>
-
-    <!-- VY: Filter (mot/ankomst/från) -->
+    <a class="mobil-knapp" href="#sidopanel" id="mobil-filterknapp">Period och filter</a>
     <div id="view-filter" style="display:none">
       <div class="sektion" id="sek-filter">
         <div class="sek-hdr"><h2 id="filter-rubrik">–</h2><span class="cnt" id="cnt-filter">0</span><span class="sub" id="filter-sub"></span></div>
+        <div class="aktiva-filter" id="aktiva-filter"></div>
         <div class="tbl-wrap">
           <table><thead><tr>
             <th class="lnk-c">&#8599;</th><th class="rikt-c">Riktning</th><th>Rederi</th>
@@ -328,47 +352,57 @@
             <th class="hamn-avg">Avg.hamn</th><th class="rutt-sep-c">–</th><th>Ank.hamn</th><th>Fartyg</th><th>Överfart</th><th class="info-c">&#9432;</th>
           </tr></thead><tbody id="tb-filter"></tbody></table>
         </div>
+        <div class="begränsad" id="begransad" style="display:none"></div>
       </div>
     </div>
   </main>
 
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidopanel">
     <div class="sb-kort">
-      <div class="sb-hdr">Visningsval</div>
+      <div class="sb-hdr">Period och riktning</div>
+      <a class="mobil-knapp ljus" href="#sek-filter">&#8593; Till listan</a>
       <div class="sb-block">
-        <label class="sb-label">Datum</label>
-        <input type="date" id="dat-pick-sb" class="sb-field">
-      </div>
-      <div class="sb-block">
-        <label class="sb-label">Rederi</label>
-        <select id="rederi-filter" class="sb-field sb-select"></select>
-      </div>
-      <div class="sb-hdr">Typ av lista</div>
-      <div class="sb-block">
-        <div class="chip-grid">
-          <button class="chip-btn" data-vy="ankomst" onclick="väljVy(this)"><span class="chip-ico">↓</span>Inkommande</button>
-          <button class="chip-btn" data-vy="fran" onclick="väljVy(this)"><span class="chip-ico">↑</span>Utgående</button>
-          <button class="chip-btn aktiv vald" data-vy="mot" onclick="väljVy(this)"><span class="chip-ico">→</span>Mot Sverige</button>
-          <button class="chip-btn" data-vy="alla" onclick="väljVy(this)">In &amp; Ut</button>
+        <span class="sb-label">Period</span>
+        <div class="period-grid">
+          <label>Från<input type="date" id="period-fran" class="sb-field"></label>
+          <label>Till och med<input type="date" id="period-till" class="sb-field"></label>
         </div>
-      </div>
-      <div class="sb-hdr">Visa vald lista</div>
-      <div class="sb-status sb-block">
-        <label class="sb-label">Aktualitet</label>
-        <div class="status-rad">
-          <button type="button" class="status-btn aktiv" id="show-all-btn">Hela dygnet</button>
-          <button type="button" class="status-btn" id="show-upcoming-btn">Endast aktuella</button>
+        <div class="snabb-rad">
+          <button type="button" class="snabb-btn" data-snabb="idag">Idag</button>
+          <button type="button" class="snabb-btn" data-snabb="imorgon">Imorgon</button>
+          <button type="button" class="snabb-btn" data-snabb="vecka">Denna vecka</button>
+          <button type="button" class="snabb-btn" data-snabb="7">Nästa 7 dagar</button>
         </div>
+        <div class="sb-hint" id="period-info"></div>
       </div>
-      <div class="sb-apply">
-        <label class="sb-label">Uppdatera visning</label>
-        <button class="apply-btn" id="apply-controls">Visa vald lista</button>
-        <div class="sb-pending" id="pending-info">Avgångar mot Sverige för dagens datum visas som standard, utan Bornholmslinjen, Öresundslinjen och Sundbusserne.</div>
+      <div class="sb-block">
+        <span class="sb-label">Visa avgångar som</span>
+        <div class="rikt-lista">
+          <label class="rikt-val mot"><input type="checkbox" data-riktning="mot"><span><b>Avgår mot Sverige</b><small>Lämnar utländsk hamn under perioden</small></span></label>
+          <label class="rikt-val ank"><input type="checkbox" data-riktning="ank"><span><b>Ankommer till Sverige</b><small>Kommer in till svensk hamn under perioden</small></span></label>
+          <label class="rikt-val fran"><input type="checkbox" data-riktning="fran"><span><b>Avgår från Sverige</b><small>Lämnar svensk hamn under perioden</small></span></label>
+        </div>
+        <div class="sb-hint">Minst ett val måste vara ikryssat. Ankommer + Avgår från motsvarar den tidigare vyn In &amp; Ut.</div>
       </div>
+      <div class="sb-block">
+        <label class="kryss"><input type="checkbox" id="endast-kommande">Dölj avgångar som redan passerat</label>
+      </div>
+    </div>
+
+    <div class="sb-kort">
+      <div class="sb-hdr sb-hdr-rad">Filter <button type="button" class="länk-knapp" id="rensa-alla">Rensa alla</button></div>
+      <div class="sb-block">
+        <label class="sb-label" for="sok-falt">Sök</label>
+        <input type="search" id="sok-falt" class="sb-field" placeholder="Hamn, rederi eller fartyg">
+      </div>
+      <div id="facetter"></div>
+    </div>
+
+    <div class="sb-kort">
       <div class="sb-hdr">Export</div>
       <div class="sb-block">
-        <button class="xl-knapp" onclick="exportExcel()">&#8659; Exportera detaljerad Excel</button>
-        <button class="xl-knapp" onclick="exportChecklistaExcel()">&#9745; Exportera checklista</button>
+        <button class="apply-btn" id="export-knapp" type="button">&#8659; Exportera vald lista till Excel</button>
+        <div class="export-not" id="export-not">Period, riktning och filter skrivs ut överst i filen.</div>
       </div>
     </div>
 
@@ -377,36 +411,21 @@
       <div id="rederi-oversikt"></div>
     </div>
 
-    <!-- Övriga linjer -->
-    <div class="sb-kort">
-      <div class="sb-hdr">Övriga linjer — länkvisare</div>
-      <div class="sb-linje">
-        <span class="sb-namn">Color Line</span>
-        <span class="sb-rutt">Strömstad &#8596; Sandefjord</span>
-        <span class="sb-info">Dagliga avgångar</span>
-        <a class="sb-lnk" href="https://www.colorline.se/tidtabeller" target="_blank" rel="noopener">&#8594; colorline.se</a>
-      </div>
-      <div class="sb-linje">
-        <span class="sb-namn">Sundbusserne</span>
-        <span class="sb-rutt">Helsingborg &#8596; Helsingør</span>
-        <span class="sb-info">Passagerarfärja, 18 min</span>
-        <a class="sb-lnk" href="https://sundbusserne.dk/fartplan/" target="_blank" rel="noopener">&#8594; sundbusserne.dk</a>
-      </div>
-    </div>
-
     <!-- Direktlänkar tidtabeller -->
     <div class="sb-kort">
       <div class="sb-hdr">Direktlänkar tidtabeller</div>
       <div class="sb-sek-hdr">Rederier</div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.sales.vikingline.com/find-trip/timetable/traffic-bulletin/" target="_blank">Viking Line &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.tallink.com/sv/tidtabeller" target="_blank">Tallink &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.finnlines.com/freight/schedules/" target="_blank">Finnlines &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://stenalinefreight.com/timetable/" target="_blank">Stena Line &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.ttline.com/en/timetables/" target="_blank">TT-Line &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.dfds.com/sv-se/fraktfarjor-och-logistik/rutter-och-tidtabeller" target="_blank">DFDS &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html" target="_blank">POLSCA &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.wasaline.com/tidtabell/" target="_blank">Wasaline &#8594;</a></div>
-      <div class="sb-linje"><a class="sb-lnk" href="https://www.eckerolinjen.se/turlista" target="_blank">Eckerö Linjen &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.sales.vikingline.com/find-trip/timetable/traffic-bulletin/" target="_blank" rel="noopener">Viking Line &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.tallink.com/sv/tidtabeller" target="_blank" rel="noopener">Tallink &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.finnlines.com/freight/schedules/" target="_blank" rel="noopener">Finnlines &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://stenalinefreight.com/timetable/" target="_blank" rel="noopener">Stena Line &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.ttline.com/en/timetables/" target="_blank" rel="noopener">TT-Line &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.dfds.com/sv-se/fraktfarjor-och-logistik/rutter-och-tidtabeller" target="_blank" rel="noopener">DFDS &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html" target="_blank" rel="noopener">POLSCA &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.wasaline.com/tidtabell/" target="_blank" rel="noopener">Wasaline &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.eckerolinjen.se/turlista" target="_blank" rel="noopener">Eckerö Linjen &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://www.colorline.se/tidtabeller" target="_blank" rel="noopener">Color Line &#8594;</a></div>
+      <div class="sb-linje"><a class="sb-lnk" href="https://sundbusserne.dk/fartplan/" target="_blank" rel="noopener">Sundbusserne &#8594;</a></div>
       <div class="sb-sek-hdr">Live AIS-spårning</div>
       <div class="sb-linje"><a class="sb-lnk" href="https://www.marinetraffic.com/en/ais/home/centerx:18/centery:59/zoom:7" target="_blank" rel="noopener">MarineTraffic — Östersjön &#8594;</a></div>
       <div class="sb-linje"><a class="sb-lnk" href="https://www.marinetraffic.com/en/ais/home/centerx:11.97/centery:57.7/zoom:10" target="_blank" rel="noopener">MarineTraffic — Göteborg &#8594;</a></div>
@@ -422,7 +441,7 @@
       <div class="sb-hdr">Om sidan</div>
       <div class="sb-liten">
         Fartygsnamn hämtas från rederiernas aktuella dagskällor när sådana finns. När exakt fartyg saknas visas i stället tydligt markerad ruttrotation eller verifierad standardfärja för rutten.<br><br>
-        Alla tider visas i svensk tid.
+        Alla tider visas i svensk tid. Valen sparas i adressfältet, så en vy kan sparas som bokmärke.
       </div>
       <div class="sb-meta" id="upd"></div>
     </div>
@@ -436,32 +455,20 @@
 const VD  = ['Sön','Mån','Tis','Ons','Tor','Fre','Lör']; // index=getDay()
 const VDL = ['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
 const VD_INDEX = Object.fromEntries(VD.map((namn, i) => [namn, i]));
-const VIEW_LABELS = {
-  alla:'Alla ankomster + avgångar',
-  mot:'Avgångar mot Sverige',
-  ankomst:'Ankomster till Sverige',
-  fran:'Avgår från Sverige',
+// Riktningsval. Flera kan vara ikryssade samtidigt; minst ett måste vara valt.
+const RIKTNINGAR = {
+  mot:{rubrik:'Avgår mot Sverige', sek:'sek-mot', sub:'lämnar utländsk hamn med kurs mot Sverige under perioden', fil:'mot-sverige'},
+  ank:{rubrik:'Ankommer till Sverige', sek:'sek-in', sub:'kommer in till svensk hamn under perioden', fil:'ankommer-sverige'},
+  fran:{rubrik:'Avgår från Sverige', sek:'sek-ut', sub:'lämnar svensk hamn under perioden', fil:'fran-sverige'},
 };
-// Sektionsklass per vy — styr färgad övre rand i sektionen
-const VIEW_SEKTION_CLASS = {
-  alla:'sek-blandad',
-  mot:'sek-mot',
-  ankomst:'sek-in',
-  fran:'sek-ut',
-};
-// Undertext i sektions-header per vy (kort förklaring)
-const VIEW_SUB = {
-  alla:'sorterat på svensk händelse (ankomst eller avgång)',
-  mot:'avgår från utländsk hamn med kurs mot Sverige',
-  ankomst:'landar i svensk hamn under valt dygn',
-  fran:'avgår från svensk hamn under valt dygn',
-};
+const RIKTNING_ORDNING = ['mot','ank','fran'];
+const RIKTNING_TEXT = {motsverige:'Avgår mot Sverige', inkommande:'Ankommer till Sverige', utgaende:'Avgår från Sverige'};
 // Riktnings-badge per rad (använder rad._riktning som sätts före rendering)
 function riktningsBadge(rad){
   const r = rad._riktning || 'okänd';
-  if(r === 'inkommande') return '<span class="badge badge-in" title="Färjan landar i svensk hamn under valt dygn">↓ IN</span>';
-  if(r === 'utgaende')   return '<span class="badge badge-ut" title="Färjan avgår från svensk hamn under valt dygn">↑ UT</span>';
-  if(r === 'motsverige') return '<span class="badge badge-mot" title="Färjan avgår från utländsk hamn med kurs mot Sverige">Avg→SE</span>';
+  if(r === 'inkommande') return '<span class="badge badge-in" title="Ankommer till svensk hamn under perioden">↓ Ank SE</span>';
+  if(r === 'utgaende')   return '<span class="badge badge-ut" title="Avgår från svensk hamn under perioden">↑ Från SE</span>';
+  if(r === 'motsverige') return '<span class="badge badge-mot" title="Avgår från utländsk hamn med kurs mot Sverige under perioden">Mot SE</span>';
   return '';
 }
 const ARRIVAL_LOOKBACK_DAYS = 3;
@@ -527,6 +534,7 @@ const LANK = {
   'Polsca':'https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html',
   'Wasaline':'https://www.wasaline.com/tidtabell/',
   'Eckerö Linjen':'https://www.eckerolinjen.se/turlista',
+  'Color Line':'https://www.colorline.se/tidtabeller',
 };
 const REDERI_FARG = {
   'Viking Line':'#a02865',
@@ -538,6 +546,7 @@ const REDERI_FARG = {
   'Polsca':'#b07a0e',
   'Wasaline':'#6f7b1a',
   'Eckerö Linjen':'#92400e',
+  'Color Line':'#0f766e',
 };
 const STATFARTYG = {
   'Wasaline':'Aurora Botnia',
@@ -571,13 +580,27 @@ const KANDA_FARTYG = [
   'Express 1','Express 5','Tycho Brahe','Aurora','Hamlet','Pernille','Jeppe','Color Hybrid',
 ];
 const UTESLUT = new Set(['Wallenius SOL','SCA Logistics']);
-const REDERI_FILTER_UTAN_KORTLINJER = 'alla_utom_kortlinjer';
-const REDERI_FILTER_ALLA = 'alla';
 const DOLDA_STANDARDREDERIER = new Set(['Bornholmslinjen','Øresundslinjen','Öresundslinjen','Sundbusserne']);
-const REDERI_FILTER_LABELS = {
-  [REDERI_FILTER_UTAN_KORTLINJER]: 'Visa alla utom: Bornholmslinjen, Öresundslinjen, Sundbusserne',
-  [REDERI_FILTER_ALLA]: 'Alla rederier (inkl. Bornholmslinjen, Öresundslinjen, Sundbusserne)',
+// Samma hamn kan ha olika namn i källorna. Göteborgs terminaler visas som Göteborg.
+const HAMN_ALIAS = {
+  'Gothenburg':'Göteborg',
+  'Gothenburg Masthugget':'Göteborg',
+  'Gothenburg Majnabbe':'Göteborg',
+  'Göteborg Masthugget':'Göteborg',
+  'Göteborg Majnabbe':'Göteborg',
+  'Strømstad':'Strömstad',
+  'Gent':'Ghent',
 };
+function normHamn(namn){
+  const text = String(namn||'').replace(/\s+/g,' ').trim();
+  if(HAMN_ALIAS[text]) return HAMN_ALIAS[text];
+  if(/^gothenburg\b/i.test(text)) return 'Göteborg';
+  return text;
+}
+// Linjer som visas under "Inte med i listan" när det saknas avgångar för perioden.
+const LANKLINJER = [
+  {rederi:'Color Line', rutt:'Strömstad ↔ Sandefjord', fartyg:'Color Hybrid', länk:'https://www.colorline.se/tidtabeller'},
+];
 const SVENSKA_HAMNAR = new Set([
   'Stockholm','Nynäshamn','Kapellskär','Grisslehamn',
   'Göteborg','Trelleborg','Ystad','Malmö','Helsingborg','Strömstad',
@@ -725,14 +748,32 @@ const AVGANGSINSTANS_FALT = [
 
 // ── State ──
 let DATA = null;
-let valdDat = new Date();
+let valdDat = new Date();  // periodens första dag; används som standard av äldre hjälpfunktioner
 let valdVd  = '';
-let viewMode = 'mot'; // 'alla' | 'mot' | 'ankomst' | 'fran'
-let valtRederi = REDERI_FILTER_UTAN_KORTLINJER;
-let pendingViewMode = 'mot';
-let pendingDateStr = '';
-let pendingRederi = REDERI_FILTER_UTAN_KORTLINJER;
-let visaEndastKommande = false;
+const FACETTER = [
+  {nyckel:'rederi',   rubrik:'Rederi',      url:'rederi', värde:r=>r.rederi},
+  {nyckel:'avghamn',  rubrik:'Avgångshamn', url:'avg',    värde:r=>r.avghamn},
+  {nyckel:'ankhamn',  rubrik:'Ankomsthamn', url:'ank',    värde:r=>r.ankhamn},
+  {nyckel:'kategori', rubrik:'Trafiktyp',   url:'typ',    värde:r=>r.kategori || 'Passagerare'},
+  {nyckel:'kalla',    rubrik:'Datakälla',   url:'kalla',  värde:r=>r._källtyp},
+];
+function nyttUrval(){
+  return {
+    från:'', till:'',
+    riktningar:new Set(['mot']),
+    endastKommande:false,
+    sök:'',
+    doljKortlinjer:true,
+    facetter:Object.fromEntries(FACETTER.map(f=>[f.nyckel, new Set()])),
+  };
+}
+let URVAL = nyttUrval();
+let DATUM_MIN = '';
+let DATUM_MAX = '';
+const MAX_VISADE_RADER = 3000;
+const FACETT_KORTLISTA = 6;
+let öppnaFacetter = new Set(['rederi','avghamn','ankhamn']);
+let visaAllaFacett = new Set();
 let visadeRader = [];  // för Excel-export
 let DYNAMIC_ROUTE_FLEETS = {};
 let HAR_AVGANGSINSTANSER = false;
@@ -1260,16 +1301,16 @@ function normaliseraAvgangsinstans(raw, ctx = {}){
   const rederi = normRederi(
     förstaIckeTommaVärde(källor, ['rederi','carrier','operator']) || parsed.rederi || ''
   );
-  const avghamn = String(
+  const avghamn = normHamn(
     förstaIckeTommaVärde(källor, [
       'avghamn','avgangshamn','avgångshamn','departure_port','departurePort','from'
     ]) || parsed.avghamn || ''
-  ).trim();
-  const ankhamn = String(
+  );
+  const ankhamn = normHamn(
     förstaIckeTommaVärde(källor, [
       'ankhamn','ankomsthamn','arrival_port','arrivalPort','to'
     ]) || parsed.ankhamn || ''
-  ).trim();
+  );
   const avgtidSpec = String(
     förstaIckeTommaVärde(källor, [
       'avgtid','departure_time','departureTime'
@@ -1907,7 +1948,6 @@ async function init(){
   }
   // Uppdateringstid
   const nuInfo = stockholmNu();
-  const nu = nuInfo.date;
   const tid = minuterTillTid(nuInfo.minuter);
   const upd = DATA.meta?.uppdaterad||'';
   const updLocal = formatMetaTimestampLocal(upd);
@@ -1915,45 +1955,39 @@ async function init(){
 
   initAvgangsinstanser();
   byggDynamiskaRuttFallbacks();
-  valdDat = nu;
-  valdVd = VD[nu.getDay()];
-  pendingDateStr = dStr(nu);
-  pendingViewMode = 'mot';
-  pendingRederi = REDERI_FILTER_UTAN_KORTLINJER;
-  valtRederi = REDERI_FILTER_UTAN_KORTLINJER;
-  sättDatum(nu);
-  synkaVyKnappar();
-  uppdateraPendingInfo();
+  const dagar = Object.keys(AVGANGSINSTANSER_PER_DATUM || {}).sort();
+  DATUM_MIN = dagar[0] || '';
+  DATUM_MAX = dagar[dagar.length-1] || '';
+
+  URVAL = läsUrvalFrånUrl(window.location.search, dStr(nuInfo.date));
+  sättPeriod(URVAL.från, URVAL.till);
+  kopplaKontroller();
+  synkaKontroller();
   document.getElementById('laddare').style.display='none';
   document.getElementById('view-filter').style.display='';
 
-  document.getElementById('dat-pick-sb').addEventListener('change', e=>{
-    pendingDateStr = e.target.value || dStr(valdDat);
-    uppdateraPendingInfo();
-  });
-  document.getElementById('rederi-filter').addEventListener('change', e=>{
-    pendingRederi = e.target.value || REDERI_FILTER_UTAN_KORTLINJER;
-    uppdateraPendingInfo();
-  });
-  document.getElementById('show-all-btn').addEventListener('click', ()=>sättKommandeFilter(false));
-  document.getElementById('show-upcoming-btn').addEventListener('click', ()=>sättKommandeFilter(true));
-  document.getElementById('apply-controls').addEventListener('click', tillämpaVal);
-  synkaKommandeKnappar();
-
   rendera();
-  hämtaFartyg(dStr(nu)).then(()=>rendera()).catch(()=>{});
+  if(URVAL.från === URVAL.till) hämtaFartyg(URVAL.från).then(()=>rendera()).catch(()=>{});
 }
 
 function parseDate(s){
   const [y,m,d] = s.split('-').map(Number);
   return new Date(y,m-1,d);
 }
-
-function sättDatum(d){
-  valdDat = d; valdVd = VD[d.getDay()];
-  const s = dStr(d);
-  document.getElementById('dat-pick-sb').value   = s;
-  uppdateraHeaderInfo();
+function dagIndex(iso){
+  const [y,m,d] = String(iso||'').split('-').map(Number);
+  return Math.round(Date.UTC(y,m-1,d)/86400000);
+}
+function isoPlusDagar(iso, dagar){
+  const d = parseDate(iso);
+  d.setDate(d.getDate()+dagar);
+  return dStr(d);
+}
+function begränsaDatum(iso){
+  if(!iso) return iso;
+  if(DATUM_MIN && iso < DATUM_MIN) return DATUM_MIN;
+  if(DATUM_MAX && iso > DATUM_MAX) return DATUM_MAX;
+  return iso;
 }
 
 async function hämtaFartyg(dateStr){
@@ -1961,69 +1995,242 @@ async function hämtaFartyg(dateStr){
     hämtaVLFartyg(dateStr),
     hämtaDFDSFartyg(dateStr),
   ]);
+  FARTYG_VERSION++;
 }
 
-function uppdateraHeaderInfo(){
-  document.getElementById('hdr-datum').textContent = `${VIEW_LABELS[viewMode]||'Lista'} · ${valdDat.toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'})}`;
-  document.getElementById('hdr-vdag').textContent = VDL[valdDat.getDay()];
-}
-function synkaVyKnappar(){
-  document.querySelectorAll('.chip-btn').forEach(btn=>{
-    btn.classList.toggle('vald', btn.dataset.vy === pendingViewMode);
-    btn.classList.toggle('aktiv', btn.dataset.vy === viewMode);
+// ── Urval i adressfältet ──
+function läsUrvalFrånUrl(sökdel, idag){
+  const p = new URLSearchParams(sökdel || '');
+  const u = nyttUrval();
+  const ärDatum = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+  u.från = ärDatum(p.get('fran')) ? p.get('fran') : idag;
+  u.till = ärDatum(p.get('till')) ? p.get('till') : u.från;
+  const r = (p.get('r') || '').split(',').filter(k=>RIKTNINGAR[k]);
+  if(r.length) u.riktningar = new Set(r);
+  u.endastKommande = p.get('kommande') === '1';
+  u.doljKortlinjer = p.get('kort') !== '0';
+  u.sök = (p.get('q') || '').trim();
+  FACETTER.forEach(f=>{
+    (p.get(f.url) || '').split('|').map(v=>v.trim()).filter(Boolean).forEach(v=>u.facetter[f.nyckel].add(v));
   });
+  return u;
 }
-function synkaKommandeKnappar(){
-  document.getElementById('show-all-btn').classList.toggle('aktiv', !visaEndastKommande);
-  document.getElementById('show-upcoming-btn').classList.toggle('aktiv', visaEndastKommande);
+function urvalTillSökdel(u, idag){
+  const p = new URLSearchParams();
+  if(!(u.från === idag && u.till === idag)){
+    p.set('fran', u.från);
+    p.set('till', u.till);
+  }
+  const r = RIKTNING_ORDNING.filter(k=>u.riktningar.has(k));
+  if(!(r.length === 1 && r[0] === 'mot')) p.set('r', r.join(','));
+  FACETTER.forEach(f=>{
+    const valda = [...u.facetter[f.nyckel]];
+    if(valda.length) p.set(f.url, valda.join('|'));
+  });
+  if(!u.doljKortlinjer) p.set('kort','0');
+  if(u.endastKommande) p.set('kommande','1');
+  if(u.sök) p.set('q', u.sök);
+  const text = p.toString();
+  return text ? `?${text}` : '';
 }
-function sättKommandeFilter(endastKommande){
-  visaEndastKommande = !!endastKommande;
-  synkaKommandeKnappar();
-  if(DATA) rendera();
+function synkaUrl(){
+  if(typeof history === 'undefined' || !history.replaceState) return;
+  const sökdel = urvalTillSökdel(URVAL, dStr(stockholmNu().date));
+  if(sökdel !== window.location.search){
+    try{ history.replaceState(null, '', `${window.location.pathname}${sökdel}${window.location.hash}`); }catch(e){ /* t.ex. i inbäddad förhandsvisning */ }
+  }
 }
-function uppdateraPendingInfo(){
-  const d = parseDate(pendingDateStr || dStr(valdDat));
-  const rederiTxt = rederiFilterLabel(pendingRederi).toLowerCase();
-  document.getElementById('pending-info').textContent = `${VIEW_LABELS[pendingViewMode]} · ${fmtDat(d)} · ${rederiTxt}`;
-  synkaVyKnappar();
+
+// ── Kontroller ──
+function sättPeriod(från, till){
+  let f = begränsaDatum(från);
+  let t = begränsaDatum(till || från);
+  if(t < f) [f, t] = [t, f];
+  URVAL.från = f;
+  URVAL.till = t;
+  valdDat = parseDate(f);
+  valdVd = VD[valdDat.getDay()];
+}
+function snabbPeriod(typ){
+  const idag = dStr(stockholmNu().date);
+  if(typ === 'idag') return [idag, idag];
+  if(typ === 'imorgon'){ const d = isoPlusDagar(idag, 1); return [d, d]; }
+  if(typ === 'vecka'){
+    const vd = (parseDate(idag).getDay() + 6) % 7; // måndag = 0
+    const mån = isoPlusDagar(idag, -vd);
+    return [mån, isoPlusDagar(mån, 6)];
+  }
+  return [idag, isoPlusDagar(idag, Number(typ) - 1)];
+}
+function periodÄndrad(){
+  rendera();
+  if(URVAL.från === URVAL.till) hämtaFartyg(URVAL.från).then(()=>rendera()).catch(()=>{});
+}
+function kopplaKontroller(){
+  const från = document.getElementById('period-fran');
+  const till = document.getElementById('period-till');
+  [från, till].forEach(el=>{
+    if(DATUM_MIN) el.min = DATUM_MIN;
+    if(DATUM_MAX) el.max = DATUM_MAX;
+  });
+  från.addEventListener('change', ()=>{
+    if(!från.value) return;
+    sättPeriod(från.value, till.value && till.value >= från.value ? till.value : från.value);
+    synkaKontroller();
+    periodÄndrad();
+  });
+  till.addEventListener('change', ()=>{
+    if(!till.value) return;
+    sättPeriod(från.value && från.value <= till.value ? från.value : till.value, till.value);
+    synkaKontroller();
+    periodÄndrad();
+  });
+  document.querySelectorAll('[data-snabb]').forEach(btn=>btn.addEventListener('click', ()=>{
+    const [f, t] = snabbPeriod(btn.dataset.snabb);
+    sättPeriod(f, t);
+    synkaKontroller();
+    periodÄndrad();
+  }));
+  document.querySelectorAll('input[data-riktning]').forEach(inp=>inp.addEventListener('change', ()=>{
+    const k = inp.dataset.riktning;
+    if(inp.checked) URVAL.riktningar.add(k);
+    else if(URVAL.riktningar.size > 1) URVAL.riktningar.delete(k);
+    synkaKontroller();
+    rendera();
+  }));
+  document.getElementById('endast-kommande').addEventListener('change', e=>{
+    URVAL.endastKommande = e.target.checked;
+    rendera();
+  });
+  let sökTimer = null;
+  document.getElementById('sok-falt').addEventListener('input', e=>{
+    clearTimeout(sökTimer);
+    sökTimer = setTimeout(()=>{ URVAL.sök = e.target.value.trim(); rendera(); }, 180);
+  });
+  document.getElementById('rensa-alla').addEventListener('click', rensaFilter);
+  const facetter = document.getElementById('facetter');
+  facetter.addEventListener('change', e=>{
+    const t = e.target;
+    if(t.id === 'dolj-kortlinjer'){ URVAL.doljKortlinjer = t.checked; rendera(); return; }
+    const nyckel = t.dataset.facet;
+    if(!nyckel || !URVAL.facetter[nyckel]) return;
+    if(t.checked) URVAL.facetter[nyckel].add(t.value);
+    else URVAL.facetter[nyckel].delete(t.value);
+    rendera();
+  });
+  facetter.addEventListener('click', e=>{
+    const t = e.target.closest('button');
+    if(!t) return;
+    if(t.dataset.visaAlla){
+      const n = t.dataset.visaAlla;
+      visaAllaFacett.has(n) ? visaAllaFacett.delete(n) : visaAllaFacett.add(n);
+      rendera();
+    } else if(t.dataset.aterstall){
+      URVAL.facetter[t.dataset.aterstall].clear();
+      rendera();
+    }
+  });
+  facetter.addEventListener('toggle', e=>{
+    const d = e.target;
+    if(!d.dataset || !d.dataset.facettGrupp) return;
+    d.open ? öppnaFacetter.add(d.dataset.facettGrupp) : öppnaFacetter.delete(d.dataset.facettGrupp);
+  }, true);
+  document.getElementById('aktiva-filter').addEventListener('click', e=>{
+    const t = e.target.closest('button');
+    if(!t) return;
+    if(t.dataset.taBort){
+      const [nyckel, ...rest] = t.dataset.taBort.split(':');
+      const värde = rest.join(':');
+      if(nyckel === 'kort') URVAL.doljKortlinjer = false;
+      else if(nyckel === 'sok'){ URVAL.sök = ''; document.getElementById('sok-falt').value = ''; }
+      else if(nyckel === 'kommande'){ URVAL.endastKommande = false; synkaKontroller(); }
+      else if(URVAL.facetter[nyckel]) URVAL.facetter[nyckel].delete(värde);
+      rendera();
+    } else if(t.id === 'rensa-filter'){
+      rensaFilter();
+    } else if(t.id === 'kopiera-lank'){
+      kopieraLänk(t);
+    }
+  });
+  document.getElementById('export-knapp').addEventListener('click', exportValdLista);
+}
+function rensaFilter(){
+  Object.values(URVAL.facetter).forEach(set=>set.clear());
+  URVAL.sök = '';
+  URVAL.doljKortlinjer = true;
+  document.getElementById('sok-falt').value = '';
+  rendera();
+}
+function kopieraLänk(knapp){
+  const text = window.location.href;
+  const klar = ()=>{
+    const original = knapp.dataset.text || knapp.textContent;
+    knapp.dataset.text = original;
+    knapp.textContent = 'Länken är kopierad';
+    setTimeout(()=>{ knapp.textContent = original; }, 2000);
+  };
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(klar).catch(()=>window.prompt('Kopiera länken:', text));
+  else window.prompt('Kopiera länken:', text);
+}
+function synkaKontroller(){
+  document.getElementById('period-fran').value = URVAL.från;
+  document.getElementById('period-till').value = URVAL.till;
+  document.querySelectorAll('input[data-riktning]').forEach(inp=>{
+    const på = URVAL.riktningar.has(inp.dataset.riktning);
+    const ensam = på && URVAL.riktningar.size === 1;
+    inp.checked = på;
+    inp.disabled = ensam;
+    const etikett = inp.closest('.rikt-val');
+    etikett.classList.toggle('på', på);
+    etikett.classList.toggle('låst', ensam);
+    etikett.title = ensam ? 'Minst ett val måste vara ikryssat' : '';
+  });
+  document.getElementById('endast-kommande').checked = URVAL.endastKommande;
+  document.getElementById('sok-falt').value = URVAL.sök;
+  const info = document.getElementById('period-info');
+  if(info) info.textContent = DATUM_MIN && DATUM_MAX
+    ? `Tidtabeller finns ${kortDatum(DATUM_MIN, true)} – ${kortDatum(DATUM_MAX, true)}.`
+    : '';
+}
+
+// ── Texter ──
+const MÅNADER = ['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+function kortDatum(iso, medÅr = false){
+  const d = parseDate(iso);
+  return `${d.getDate()} ${MÅNADER[d.getMonth()].slice(0,3)}${medÅr ? ' ' + d.getFullYear() : ''}`;
+}
+function periodText(från, till){
+  if(från === till) return fmtDat(parseDate(från));
+  const a = parseDate(från), b = parseDate(till);
+  if(a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth())
+    return `${a.getDate()}–${b.getDate()} ${MÅNADER[b.getMonth()]} ${b.getFullYear()}`;
+  if(a.getFullYear() === b.getFullYear())
+    return `${a.getDate()} ${MÅNADER[a.getMonth()]} – ${b.getDate()} ${MÅNADER[b.getMonth()]} ${b.getFullYear()}`;
+  return `${a.getDate()} ${MÅNADER[a.getMonth()]} ${a.getFullYear()} – ${b.getDate()} ${MÅNADER[b.getMonth()]} ${b.getFullYear()}`;
+}
+function periodKort(från, till){
+  if(från === till) return parseDate(från).toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'});
+  return periodText(från, till);
+}
+function riktningsRubrik(u = URVAL){
+  return RIKTNING_ORDNING.filter(k=>u.riktningar.has(k)).map(k=>RIKTNINGAR[k].rubrik).join(' + ');
+}
+function uppdateraHeaderInfo(){
+  document.getElementById('hdr-datum').textContent = `${riktningsRubrik()} · ${periodKort(URVAL.från, URVAL.till)}`;
+  const etikett = document.getElementById('hdr-hoger-label');
+  if(URVAL.från === URVAL.till){
+    etikett.textContent = 'Veckodag';
+    document.getElementById('hdr-vdag').textContent = VDL[parseDate(URVAL.från).getDay()];
+  } else {
+    const antal = dagIndex(URVAL.till) - dagIndex(URVAL.från) + 1;
+    etikett.textContent = 'Period';
+    const a = parseDate(URVAL.från), b = parseDate(URVAL.till);
+    document.getElementById('hdr-vdag').textContent = `${VD[a.getDay()].toLowerCase()} ${kortDatum(URVAL.från)} – ${VD[b.getDay()].toLowerCase()} ${kortDatum(URVAL.till)} · ${antal} dagar`;
+  }
 }
 
 function ärStandarddoltRederi(rederi){
   return DOLDA_STANDARDREDERIER.has(normRederi(rederi || ''));
-}
-
-function rederiFilterLabel(värde){
-  return REDERI_FILTER_LABELS[värde] || värde || REDERI_FILTER_LABELS[REDERI_FILTER_UTAN_KORTLINJER];
-}
-
-function rederiFilterFilnamnsdel(värde){
-  if(värde === REDERI_FILTER_ALLA) return 'alla';
-  if(värde === REDERI_FILTER_UTAN_KORTLINJER) return 'alla_utom_kortlinjer';
-  return String(värde || 'rederi').toLowerCase().replace(/[^a-z0-9åäöéè]+/gi,'_');
-}
-
-function uppdateraRederiFilter(rader){
-  const sel = document.getElementById('rederi-filter');
-  const rederier = [...new Set(rader.map(r=>r.rederi).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'sv'));
-  const options = [
-    {value:REDERI_FILTER_UTAN_KORTLINJER,label:REDERI_FILTER_LABELS[REDERI_FILTER_UTAN_KORTLINJER]},
-    {value:REDERI_FILTER_ALLA,label:REDERI_FILTER_LABELS[REDERI_FILTER_ALLA]},
-  ].concat(rederier.map(r=>({value:r,label:r})));
-  sel.innerHTML = options.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
-  if(!options.some(o=>o.value===pendingRederi)) pendingRederi = REDERI_FILTER_UTAN_KORTLINJER;
-  if(!options.some(o=>o.value===valtRederi)) valtRederi = REDERI_FILTER_UTAN_KORTLINJER;
-  sel.value = pendingRederi;
-}
-
-function filtreraPåRederi(rader){
-  if(valtRederi === REDERI_FILTER_ALLA) return rader.slice();
-  if(valtRederi === REDERI_FILTER_UTAN_KORTLINJER) return rader.filter(r=>!ärStandarddoltRederi(r.rederi));
-  return rader.filter(r=>r.rederi === valtRederi);
-}
-function filtreraPåAktualitet(rader){
-  if(!visaEndastKommande) return rader.slice();
-  return rader.filter(r=>!r.passerad);
 }
 
 function läggTillÖversiktspost(map, rederi, avghamn, ankhamn, fartyg){
@@ -2040,6 +2247,7 @@ function läggTillÖversiktspost(map, rederi, avghamn, ankhamn, fartyg){
 
 function byggRederiOversikt(rader){
   const map = new Map();
+  const rederierMedAvgångar = new Set(rader.map(r=>r.rederi));
   rader.forEach(rad=>{
     läggTillÖversiktspost(map, rad.rederi, rad.avghamn, rad.ankhamn, rad.fartyg || routeFleetFallback(rad, rad.rederi));
   });
@@ -2049,7 +2257,7 @@ function byggRederiOversikt(rader){
   });
 
   const ordning = [...map.keys()].sort((a,b)=>a.localeCompare(b,'sv'));
-  const html = ordning.map(rederi=>{
+  let html = ordning.map(rederi=>{
     const post = map.get(rederi);
     const fartyg = [...post.ships].sort((a,b)=>a.localeCompare(b,'sv')).join(', ') || '—';
     const rutter = [...post.routes].sort((a,b)=>a.localeCompare(b,'sv')).join(', ') || '—';
@@ -2059,27 +2267,21 @@ function byggRederiOversikt(rader){
       <span class="sb-info">${esc(rutter)}</span>
     </div>`;
   }).join('');
+  const saknas = LANKLINJER.filter(l=>!rederierMedAvgångar.has(l.rederi));
+  if(saknas.length){
+    html += '<div class="sb-sek-hdr">Inte med i listan · endast länk</div>' + saknas.map(l=>`<div class="sb-linje ej-i-listan">
+      <span class="sb-namn">${esc(l.rederi)}<span class="ej-etikett">Ej i listan</span></span>
+      <span class="sb-rutt">${esc(l.fartyg)} · ${esc(l.rutt)}</span>
+      <span class="sb-info">Saknar kontrollerad tidtabell för vald period.</span>
+      <a class="sb-lnk" href="${esc(l.länk)}" target="_blank" rel="noopener">&#8594; ${esc(l.länk.replace(/^https?:\/\/(www\.)?/,''))}</a>
+    </div>`).join('');
+  }
   document.getElementById('rederi-oversikt').innerHTML = html;
 }
 
-// ── Vyväljare ──
-function väljVy(btn){
-  pendingViewMode = btn.dataset.vy;
-  uppdateraPendingInfo();
-}
-async function tillämpaVal(){
-  const nästaDat = parseDate(pendingDateStr || dStr(valdDat));
-  const nästaStr = dStr(nästaDat);
-  const datumBytt = nästaStr !== dStr(valdDat);
-  viewMode = pendingViewMode;
-  valtRederi = pendingRederi;
-  sättDatum(nästaDat);
-  synkaVyKnappar();
-  rendera();
-  if(datumBytt) hämtaFartyg(nästaStr).then(()=>rendera()).catch(()=>{});
-}
 function uppdateraSorteringUI(){
-  const aktiv = viewMode === 'ankomst' ? 'ank' : 'avg';
+  const baraAnk = URVAL.riktningar.size === 1 && URVAL.riktningar.has('ank');
+  const aktiv = baraAnk ? 'ank' : 'avg';
   document.querySelectorAll('th[data-sort]').forEach(th=>{
     th.classList.toggle('sort-aktiv', th.dataset.sort === aktiv);
   });
@@ -2108,12 +2310,10 @@ function tidsCellState(rad){
 
 function uppdateraDatastatus(){
   const status = document.getElementById('datastatus');
-  const ds = dStr(valdDat);
-  const dagar = Object.keys(AVGANGSINSTANSER_PER_DATUM || {}).sort();
   const uppdaterad = Date.parse(DATA.meta?.uppdaterad || '');
   let meddelande = '';
-  if(HAR_AVGANGSINSTANSER && dagar.length && (ds < dagar[0] || ds > dagar[dagar.length-1])){
-    meddelande = `Datumet ligger utanför tidtabellens publicerade period (${dagar[0]}–${dagar[dagar.length-1]}). Välj ett datum inom perioden eller följ rederiets tidtabellslänk.`;
+  if(HAR_AVGANGSINSTANSER && DATUM_MIN && (URVAL.från < DATUM_MIN || URVAL.till > DATUM_MAX)){
+    meddelande = `Perioden ligger delvis utanför tidtabellens publicerade period (${DATUM_MIN}–${DATUM_MAX}). Följ rederiets tidtabellslänk för datum utanför perioden.`;
   } else if(Number.isFinite(uppdaterad) && Date.now() - uppdaterad > 48*60*60*1000){
     meddelande = 'Tidtabellsdatan har inte uppdaterats på över två dygn. Kontrollera avgången hos rederiet.';
   }
@@ -2121,122 +2321,265 @@ function uppdateraDatastatus(){
   status.style.display = meddelande ? '' : 'none';
 }
 
-// ── Rendering ──
-function kandidaterFörValtDatum(){
-  const map = new Map();
-  const seddaSchemaDubletter = new Map();
-  const läggTill = (rad, depDatum, prioritet) => {
+// ── Urval ──
+// Lägger till alla avgångar som avgår ett visst datum i kandidatkartan.
+function läggTillKandidaterFörDatum(depDatum, map, seddaSchemaDubletter){
+  const läggTill = (rad, prioritet) => {
     const r = normRederi(rad.rederi||'');
     const o = bygRad(rad, r, rad.länk || getLnk(r), depDatum);
     const key = `${o.rederi}|${o._depDate}|${o.avghamn}|${o.ankhamn}|${rad.avgtid_raw||rad.avgtid||''}`;
     const bef = map.get(key);
     if(!bef || prioritet >= bef.prioritet) map.set(key, {prioritet, rad:o});
   };
-
-  for(let offset=-ARRIVAL_LOOKBACK_DAYS; offset<=0; offset++){
-    const depDatum = new Date(valdDat);
-    depDatum.setDate(valdDat.getDate()+offset);
-    const depDs = dStr(depDatum);
-    const depVd = VD[depDatum.getDay()];
-
-    if(HAR_AVGANGSINSTANSER){
-      avgangsinstanserFörDatum(depDs).forEach(rad=>läggTill(rad, depDatum, 5));
-      continue;
-    }
-
-    ((DATA.polsca_datum||{})[depDs]||[]).forEach(rad=>läggTill(rad, depDatum, 3));
-
-    (DATA.schema||[]).forEach(rad=>{
-      const or = rad.rederi||'';
-      if(UTESLUT.has(or)) return;
-      if(!matchar(rad.veckodag, depVd)) return;
-      if(!schemaRadÄrAktivFörDatum(rad, depDatum)) return;
-      if(skaHoppaÖverSchemaDublett(rad, depDatum, seddaSchemaDubletter)) return;
-      läggTill(rad, depDatum, 1);
-    });
-
-    Object.entries((DATA.avgangar_datum||{})[depDs]||{}).forEach(([nyckel, meta])=>{
-      const extraRad = byggRadFrånAvgangsMeta(nyckel, meta);
-      if(extraRad) läggTill(extraRad, depDatum, 4);
-    });
-    Object.entries((DATA.fartyg_datum||{})[depDs]||{}).forEach(([nyckel, fartyg])=>{
-      const extraRad = byggExtraRadFrånFartygDatum(nyckel, fartyg);
-      if(extraRad) läggTill(extraRad, depDatum, 2);
-    });
+  const depDs = dStr(depDatum);
+  const depVd = VD[depDatum.getDay()];
+  if(HAR_AVGANGSINSTANSER){
+    avgangsinstanserFörDatum(depDs).forEach(rad=>läggTill(rad, 5));
+    return;
+  }
+  ((DATA.polsca_datum||{})[depDs]||[]).forEach(rad=>läggTill(rad, 3));
+  (DATA.schema||[]).forEach(rad=>{
+    const or = rad.rederi||'';
+    if(UTESLUT.has(or)) return;
+    if(!matchar(rad.veckodag, depVd)) return;
+    if(!schemaRadÄrAktivFörDatum(rad, depDatum)) return;
+    if(skaHoppaÖverSchemaDublett(rad, depDatum, seddaSchemaDubletter)) return;
+    läggTill(rad, 1);
+  });
+  Object.entries((DATA.avgangar_datum||{})[depDs]||{}).forEach(([nyckel, meta])=>{
+    const extraRad = byggRadFrånAvgangsMeta(nyckel, meta);
+    if(extraRad) läggTill(extraRad, 4);
+  });
+  Object.entries((DATA.fartyg_datum||{})[depDs]||{}).forEach(([nyckel, fartyg])=>{
+    const extraRad = byggExtraRadFrånFartygDatum(nyckel, fartyg);
+    if(extraRad) läggTill(extraRad, 2);
+  });
+}
+// Alla avgångar som kan beröra perioden. Ankomster kan komma från avgångar
+// upp till ARRIVAL_LOOKBACK_DAYS före periodens start.
+// Raderna för en period byggs om högst en gång i minuten (så att "passerad"
+// följer klockan) eller när fartygsuppgifter har hämtats. Filterklick
+// återanvänder dem.
+let PERIOD_CACHE = {nyckel:'', tid:0, rader:[]};
+let FARTYG_VERSION = 0;
+function byggPeriodRader(från, till){
+  const nyckel = `${från}|${till}|${FARTYG_VERSION}`;
+  if(PERIOD_CACHE.nyckel === nyckel && Date.now() - PERIOD_CACHE.tid < 60000) return PERIOD_CACHE.rader;
+  const rader = byggPeriodRaderUtanCache(från, till);
+  PERIOD_CACHE = {nyckel, tid:Date.now(), rader};
+  return rader;
+}
+function byggPeriodRaderUtanCache(från, till){
+  const map = new Map();
+  const sedda = new Map();
+  for(let ds = isoPlusDagar(från, -ARRIVAL_LOOKBACK_DAYS); ds <= till; ds = isoPlusDagar(ds, 1)){
+    läggTillKandidaterFörDatum(parseDate(ds), map, sedda);
   }
   return [...map.values()].map(v=>v.rad);
 }
-// Märk rader i en lista med riktning — sätts precis innan rendering eftersom
-// samma rad-objekt kan ingå i flera vy-set (t.ex. en tur som både avgår och
-// ankommer Sverige samma dygn). Märkning på objektet är därför vy-specifik.
-function märk(rader, riktning){ rader.forEach(r=>uppdateraRadRiktning(r, riktning)); return rader; }
+// Vilken riktning en avgång visas som för valt urval, eller null om den inte ingår.
+function radRiktning(o, från, till, riktningar){
+  const inom = ds => !!ds && ds >= från && ds <= till;
+  if(riktningar.has('fran') && o._franSverige && inom(o._depDate)) return 'utgaende';
+  if(riktningar.has('mot') && o._motSverige && inom(o._depDate)) return 'motsverige';
+  if(riktningar.has('ank') && o._motSverige && inom(o._arrDate)) return 'inkommande';
+  return null;
+}
+function rederiTillåtet(rederi, u){
+  const valda = u.facetter.rederi;
+  if(valda.size) return valda.has(rederi);
+  return !(u.doljKortlinjer && DOLDA_STANDARDREDERIER.has(rederi));
+}
+function matcharSök(o, sök){
+  if(!sök) return true;
+  const text = [o.rederi, o.avghamn, o.ankhamn, hamnKod(o.avghamn), hamnKod(o.ankhamn), o.fartyg].join(' ').toLowerCase();
+  return sök.toLowerCase().split(/\s+/).filter(Boolean).every(ord=>text.includes(ord));
+}
+// Sant om raden uppfyller alla filter utom facetten `utom` (för facettantal).
+function matcharFilter(o, u, utom = null){
+  for(const f of FACETTER){
+    if(f.nyckel === utom) continue;
+    if(f.nyckel === 'rederi'){
+      if(!rederiTillåtet(o.rederi, u)) return false;
+      continue;
+    }
+    const valda = u.facetter[f.nyckel];
+    if(valda.size && !valda.has(f.värde(o))) return false;
+  }
+  return matcharSök(o, u.sök);
+}
+function räknaFacett(rader, u, nyckel){
+  const f = FACETTER.find(x=>x.nyckel === nyckel);
+  const antal = new Map();
+  rader.forEach(o=>{
+    if(!matcharFilter(o, u, nyckel)) return;
+    const v = f.värde(o);
+    if(!v) return;
+    antal.set(v, (antal.get(v)||0) + 1);
+  });
+  return antal;
+}
+function händelseSort(o){
+  const min = o._riktning === 'inkommande' ? o._sortAnk : o._sortAvg;
+  if(!Number.isFinite(min)) return Number.MAX_SAFE_INTEGER;
+  return dagIndex(o._bas) * 1440 + min;
+}
+function beräknaUrval(u = URVAL){
+  const alla = byggPeriodRader(u.från, u.till);
+  const iPeriod = [];
+  alla.forEach(o=>{
+    const riktning = radRiktning(o, u.från, u.till, u.riktningar);
+    if(!riktning) return;
+    uppdateraRadRiktning(o, riktning);
+    o._händelseDatum = riktning === 'inkommande' ? o._arrDate : o._depDate;
+    o._händelseSort = händelseSort(o);
+    if(u.endastKommande && o.passerad) return;
+    iPeriod.push(o);
+  });
+  const visade = iPeriod
+    .filter(o=>matcharFilter(o, u))
+    .sort((a,b)=>(a._händelseSort - b._händelseSort) || a.rederi.localeCompare(b.rederi,'sv') || a.avghamn.localeCompare(b.avghamn,'sv'));
+  return {alla, iPeriod, visade};
+}
+
+// ── Rendering ──
 function rendera(){
   if(!DATA) return;
   uppdateraDatastatus();
-  const ds = dStr(valdDat);
-  const kandidater = kandidaterFörValtDatum();
-  const tillSverige = kandidater.filter(o=>o._motSverige);
-  const frånSverige = kandidater.filter(o=>o._franSverige && o._depDate === ds);
-  const avgMotSverige = tillSverige.filter(o=>o._depDate === ds);
-  const ankTillSverige = tillSverige.filter(o=>o._arrDate === ds);
-
-  uppdateraRederiFilter(kandidater);
-  byggRederiOversikt(kandidater);
-  const motFiltrerade = filtreraPåRederi(avgMotSverige);
-  const ankFiltrerade = filtreraPåRederi(ankTillSverige);
-  const franFiltrerade = filtreraPåRederi(frånSverige);
-
-  motFiltrerade.sort((a,b)=>(a._sortAvgDag??Number.MAX_SAFE_INTEGER) - (b._sortAvgDag??Number.MAX_SAFE_INTEGER));
-  ankFiltrerade.sort((a,b)=>(a._sortAnkDag??Number.MAX_SAFE_INTEGER) - (b._sortAnkDag??Number.MAX_SAFE_INTEGER));
-  franFiltrerade.sort((a,b)=>(a._sortAvgDag??Number.MAX_SAFE_INTEGER) - (b._sortAvgDag??Number.MAX_SAFE_INTEGER));
-  uppdateraSorteringUI();
+  const {alla, iPeriod, visade} = beräknaUrval();
+  byggRederiOversikt(alla.filter(o=>o._depDate >= URVAL.från && o._depDate <= URVAL.till));
+  renderaFacetter(iPeriod);
+  renderaAktivaFilter();
   uppdateraHeaderInfo();
+  uppdateraSorteringUI();
 
-  const rubrikDatum = fmtDat(valdDat);
-  document.getElementById('alla-rubrik').textContent = `${VIEW_LABELS.alla} · ${rubrikDatum}`;
-  document.getElementById('filter-rubrik').textContent = `${VIEW_LABELS[viewMode]||'Lista'} · ${rubrikDatum}`;
-  const subEl = document.getElementById('filter-sub');
-  if(subEl) subEl.textContent = VIEW_SUB[viewMode] || '';
+  const rubrik = riktningsRubrik();
+  document.getElementById('filter-rubrik').textContent = `${rubrik} · ${periodText(URVAL.från, URVAL.till)}`;
+  document.getElementById('cnt-filter').textContent = `${visade.length} ${visade.length === 1 ? 'avgång' : 'avgångar'}`;
+  const valda = RIKTNING_ORDNING.filter(k=>URVAL.riktningar.has(k));
+  const sub = valda.length === 1 ? RIKTNINGAR[valda[0]].sub : 'sorterat på tidpunkten för vald händelse';
+  document.getElementById('filter-sub').textContent = sub.charAt(0).toUpperCase() + sub.slice(1);
+  const sek = document.getElementById('sek-filter');
+  sek.classList.remove('sek-in','sek-ut','sek-mot','sek-blandad');
+  sek.classList.add(valda.length === 1 ? RIKTNINGAR[valda[0]].sek : 'sek-blandad');
 
-  // Sektionsklass (färgad övre rand) per vy
-  const filterSek = document.getElementById('sek-filter');
-  if(filterSek){
-    filterSek.classList.remove('sek-in','sek-ut','sek-mot','sek-blandad');
-    filterSek.classList.add(VIEW_SEKTION_CLASS[viewMode] || 'sek-blandad');
+  renderaTabell(visade);
+  visadeRader = visade;
+  document.getElementById('export-not').textContent =
+    `${visade.length} ${visade.length === 1 ? 'avgång' : 'avgångar'}. Period, riktning och filter skrivs ut överst i filen.`;
+  synkaUrl();
+}
+
+function renderaTabell(rader){
+  const tb = document.getElementById('tb-filter');
+  const flerDagar = URVAL.från !== URVAL.till;
+  const begr = document.getElementById('begransad');
+  const visas = rader.slice(0, MAX_VISADE_RADER);
+  const frag = document.createDocumentFragment();
+  if(!visas.length){
+    const tr = document.createElement('tr');
+    tr.className = 'tom-rad';
+    tr.innerHTML = '<td colspan="11">Inga avgångar matchar urvalet. Prova att ta bort ett filter eller ändra perioden.</td>';
+    frag.appendChild(tr);
   }
-
-  document.getElementById('view-alla').style.display = viewMode === 'alla' ? '' : 'none';
-  document.getElementById('view-filter').style.display = viewMode === 'alla' ? 'none' : '';
-
-  // Märk rader OMEDELBART innan render (vy-specifikt perspektiv vinner)
-  if(viewMode==='alla'){
-    // Blandad vy: re-märk i exakt denna ordning så ankomster blir 'inkommande'
-    // även om samma objekt också är 'frånSverige' i någon edge-case.
-    märk(frånSverige, 'utgaende');
-    märk(ankTillSverige, 'inkommande');
-    const allaHändelser = [...ankTillSverige, ...frånSverige]
-      .sort((a,b)=>(a._sortSvenskHändelse??Number.MAX_SAFE_INTEGER) - (b._sortSvenskHändelse??Number.MAX_SAFE_INTEGER));
-    const allaFiltrerade = filtreraPåAktualitet(filtreraPåRederi(allaHändelser));
-    fyll('tb-alla', allaFiltrerade, 'sek-alla', 'cnt-alla');
-    visadeRader = allaFiltrerade;
-  } else if(viewMode==='mot'){
-    märk(motFiltrerade, 'motsverige');
-    const rader = filtreraPåAktualitet(motFiltrerade);
-    fyllFilter(rader);
-    visadeRader = rader;
-  } else if(viewMode==='ankomst'){
-    märk(ankFiltrerade, 'inkommande');
-    const rader = filtreraPåAktualitet(ankFiltrerade);
-    fyllFilter(rader);
-    visadeRader = rader;
+  const perDag = new Map();
+  if(flerDagar) rader.forEach(r=>perDag.set(r._händelseDatum, (perDag.get(r._händelseDatum)||0) + 1));
+  let aktuellDag = null;
+  visas.forEach(rad=>{
+    if(flerDagar && rad._händelseDatum !== aktuellDag){
+      aktuellDag = rad._händelseDatum;
+      const n = perDag.get(aktuellDag) || 0;
+      const tr = document.createElement('tr');
+      tr.className = 'dag-rad';
+      const rubrik = aktuellDag ? fmtDat(parseDate(aktuellDag)).replace(/ \d{4}$/, '') : 'Okänt datum';
+      tr.innerHTML = `<td colspan="11">${esc(rubrik.charAt(0).toUpperCase() + rubrik.slice(1))} <span>· ${n} ${n === 1 ? 'avgång' : 'avgångar'}</span></td>`;
+      frag.appendChild(tr);
+    }
+    frag.appendChild(bygTr(rad));
+  });
+  tb.replaceChildren(frag);
+  if(rader.length > visas.length){
+    begr.textContent = `Visar de första ${MAX_VISADE_RADER.toLocaleString('sv-SE')} av ${rader.length.toLocaleString('sv-SE')} avgångar. Exporten till Excel innehåller alla.`;
+    begr.style.display = '';
   } else {
-    märk(franFiltrerade, 'utgaende');
-    const rader = filtreraPåAktualitet(franFiltrerade);
-    fyllFilter(rader);
-    visadeRader = rader;
+    begr.style.display = 'none';
   }
 }
 
+function renderaFacetter(rader){
+  const behållare = document.getElementById('facetter');
+  const aktiv = document.activeElement;
+  const fokus = aktiv && behållare.contains(aktiv) ? (aktiv.id || `${aktiv.dataset.facet}::${aktiv.value}`) : '';
+  const html = FACETTER.map(f=>{
+    const antal = räknaFacett(rader, URVAL, f.nyckel);
+    const valda = URVAL.facetter[f.nyckel];
+    const alternativ = [...new Set([...antal.keys(), ...valda])]
+      .map(v=>({v, n:antal.get(v)||0}))
+      .sort((a,b)=>(valda.has(b.v) - valda.has(a.v)) || (b.n - a.n) || a.v.localeCompare(b.v,'sv'));
+    const visaAlla = visaAllaFacett.has(f.nyckel);
+    const synliga = visaAlla ? alternativ : alternativ.slice(0, Math.max(FACETT_KORTLISTA, valda.size));
+    const kortDolda = f.nyckel === 'rederi' && URVAL.doljKortlinjer && !valda.size;
+    const rader_ = synliga.map(({v, n})=>{
+      const dold = kortDolda && DOLDA_STANDARDREDERIER.has(v);
+      return `<label class="kryss${dold ? ' dold' : ''}"${dold ? ' title="Dold av valet Dölj kortlinjer. Kryssa i för att visa ändå."' : ''}><input type="checkbox" data-facet="${esc(f.nyckel)}" value="${esc(v)}"${valda.has(v) ? ' checked' : ''}>${esc(v)} <span class="n">(${n})</span></label>`;
+    }).join('') || '<span class="sb-hint" style="margin:0">Inga avgångar i urvalet.</span>';
+    const länkar = [];
+    if(alternativ.length > synliga.length || visaAlla && alternativ.length > FACETT_KORTLISTA)
+      länkar.push(`<button type="button" class="länk-knapp" data-visa-alla="${esc(f.nyckel)}">${visaAlla ? 'Visa färre' : `Visa alla ${alternativ.length}`}</button>`);
+    if(valda.size) länkar.push(`<button type="button" class="länk-knapp" data-aterstall="${esc(f.nyckel)}">Återställ</button>`);
+    const kortRad = f.nyckel === 'rederi'
+      ? `<label class="kryss kortlinje-rad"><input type="checkbox" id="dolj-kortlinjer"${URVAL.doljKortlinjer ? ' checked' : ''}><span>Dölj kortlinjer<small style="display:block;color:var(--dim);font-size:.72rem">Bornholmslinjen, Øresundslinjen, Sundbusserne</small></span></label>`
+      : '';
+    const sammanf = valda.size ? [...valda].join(', ') : 'Alla';
+    return `<details class="facett" data-facett-grupp="${esc(f.nyckel)}"${öppnaFacetter.has(f.nyckel) ? ' open' : ''}>
+      <summary><span>${esc(f.rubrik)}${valda.size ? ` <span class="antal-valda">(${valda.size})</span>` : ''}</span><span class="sammanf">${esc(sammanf)}</span><span class="tecken" aria-hidden="true">${öppnaFacetter.has(f.nyckel) ? '−' : '+'}</span></summary>
+      <div class="facett-innehåll">${rader_}${länkar.length ? `<div class="facett-länkar">${länkar.join('')}</div>` : ''}${kortRad}</div>
+    </details>`;
+  }).join('');
+  behållare.innerHTML = html;
+  behållare.querySelectorAll('details.facett').forEach(d=>d.addEventListener('toggle', ()=>{
+    const t = d.querySelector('.tecken');
+    if(t) t.textContent = d.open ? '−' : '+';
+  }));
+  if(fokus){
+    const el = fokus.includes('::')
+      ? [...behållare.querySelectorAll('input[data-facet]')].find(i=>`${i.dataset.facet}::${i.value}` === fokus)
+      : document.getElementById(fokus);
+    if(el) el.focus();
+  }
+}
+
+function renderaAktivaFilter(){
+  const chips = [];
+  FACETTER.forEach(f=>{
+    URVAL.facetter[f.nyckel].forEach(v=>{
+      chips.push(`<span class="fchip">${esc(f.rubrik)}: ${esc(v)} <button type="button" data-ta-bort="${esc(f.nyckel)}:${esc(v)}" aria-label="Ta bort filter ${esc(f.rubrik)} ${esc(v)}">×</button></span>`);
+    });
+  });
+  if(URVAL.sök) chips.push(`<span class="fchip">Sök: ${esc(URVAL.sök)} <button type="button" data-ta-bort="sok:" aria-label="Ta bort sökord">×</button></span>`);
+  const harFilter = chips.length > 0;
+  if(URVAL.doljKortlinjer && !URVAL.facetter.rederi.size)
+    chips.push('<span class="fchip neutral">Kortlinjer dolda <button type="button" data-ta-bort="kort:" aria-label="Visa kortlinjer">×</button></span>');
+  if(URVAL.endastKommande)
+    chips.push('<span class="fchip neutral">Passerade dolda <button type="button" data-ta-bort="kommande:" aria-label="Visa passerade avgångar">×</button></span>');
+  if(harFilter) chips.push('<button type="button" class="länk-knapp" id="rensa-filter">Rensa filter</button>');
+  chips.push('<button type="button" class="kopiera-lank" id="kopiera-lank" title="Kopiera en länk som öppnar sidan med samma urval">&#128279; Kopiera länk till vyn</button>');
+  document.getElementById('aktiva-filter').innerHTML = chips.join('');
+  const antalAktiva = FACETTER.reduce((n,f)=>n + URVAL.facetter[f.nyckel].size, 0) + (URVAL.sök ? 1 : 0);
+  document.getElementById('mobil-filterknapp').textContent = antalAktiva ? `Period och filter · ${antalAktiva} ${antalAktiva === 1 ? 'aktivt filter' : 'aktiva filter'}` : 'Period och filter';
+}
+
+// Datakälla i klartext för filter och export.
+function källtypFör(rad, avgMeta){
+  const typ = String(rad?.source_type || avgMeta?.kalltyp || '').toLowerCase();
+  if(typ === 'dynamic_schedule') return 'Live';
+  if(typ === 'date_table') return 'Datumtabell';
+  if(typ === 'weekly_schedule') return 'Veckoschema';
+  const etikett = String(rad?.source_label || avgMeta?.kalllabel || '');
+  if(/live/i.test(etikett)) return 'Live';
+  if(/datum/i.test(etikett)) return 'Datumtabell';
+  return 'Veckoschema';
+}
 function bygRad(rad, r, länk, depDatum = valdDat){
   const depVd = VD[depDatum.getDay()];
   const depInfo = normaliseraAvgangstid(rad.avgtid_raw||rad.avgtid||'', rad.avghamn||'', rad.avgtid||'');
@@ -2290,24 +2633,12 @@ function bygRad(rad, r, länk, depDatum = valdDat){
     _kallaChip:kallaChip,
     _avgMeta:avgMeta,
     _shipInfo:shipInfo,
+    _bas:dStr(depDatum),
+    _källtyp:källtypFör(rad, avgMeta),
+    kategori:String(rad.kategori||'Passagerare').trim() || 'Passagerare',
+    status:String(rad.status||'').trim(),
+    trafikkommentar:String(rad.traffic_comment||'').trim(),
   };
-}
-
-function fyll(tbId, rader, sekId, cntId){
-  const tb  = document.getElementById(tbId);
-  const sek = document.getElementById(sekId);
-  document.getElementById(cntId).textContent = rader.length;
-  tb.innerHTML = '';
-  if(!rader.length){ sek.style.display='none'; return; }
-  sek.style.display='';
-  rader.forEach(rad=>tb.appendChild(bygTr(rad)));
-}
-
-function fyllFilter(rader){
-  const tb = document.getElementById('tb-filter');
-  document.getElementById('cnt-filter').textContent = rader.length;
-  tb.innerHTML='';
-  rader.forEach(rad=>tb.appendChild(bygTr(rad)));
 }
 
 function bygTr(rad){
@@ -2354,6 +2685,8 @@ function bygTr(rad){
   if(verTxt) tooltipRader.push(`<strong>Verifiering:</strong> ${esc(verTxt)}`);
   if(rad._shipInfo?.hint) tooltipRader.push(`<strong>Fartyg:</strong> ${esc(rad._shipInfo.hint)}`);
   if(rad.anm) tooltipRader.push(`<strong>Kommentar:</strong> ${esc(rad.anm)}`);
+  if(rad.status) tooltipRader.push(`<strong>Status:</strong> ${esc(rad.status)}`);
+  if(rad.trafikkommentar && rad.trafikkommentar !== rad.anm) tooltipRader.push(`<strong>Trafikinformation:</strong> ${esc(rad.trafikkommentar)}`);
   if(rad.source_cached) tooltipRader.push('<strong>Källstatus:</strong> Tidigare hämtad datumtabell. Ingen ny uppgift för denna avgång vid senaste uppdateringen.');
   if(rad.source_checked_at) tooltipRader.push(`<strong>Avgångsuppgift hämtad:</strong> ${esc(formatMetaTimestampLocal(rad.source_checked_at))}`);
   if(rad.källa) tooltipRader.push(`<strong>Källa:</strong> <a href="${esc(rad.källa)}" target="_blank" rel="noopener">${esc(rad.källa)}</a>`);
@@ -2380,234 +2713,90 @@ function bygTr(rad){
 }
 
 // ── Excel-export ──
-// Mappa riktning till tydlig textetikett för Excel
 function riktningsText(rad){
-  const r = rad._riktning;
-  if(r === 'inkommande') return 'INKOMMANDE';
-  if(r === 'utgaende')   return 'UTGÅENDE';
-  if(r === 'motsverige') return 'MOT SVERIGE';
-  return '';
+  return RIKTNING_TEXT[rad._riktning] || '';
 }
-function exportExcel(){
+function exportUrvalRader(u = URVAL, antal = visadeRader.length){
+  const rader = [
+    ['Färjor Sverige – vald lista'],
+    ['Riktning', riktningsRubrik(u)],
+    ['Period', u.från === u.till
+      ? `${u.från} (${VDL[parseDate(u.från).getDay()].toLowerCase()})`
+      : `${u.från} – ${u.till}`],
+  ];
+  FACETTER.forEach(f=>{
+    const valda = [...u.facetter[f.nyckel]];
+    if(f.nyckel === 'rederi'){
+      rader.push(['Rederier', valda.length
+        ? valda.join(', ')
+        : (u.doljKortlinjer ? 'Alla utom kortlinjer (Bornholmslinjen, Øresundslinjen, Sundbusserne)' : 'Alla')]);
+    } else if(valda.length){
+      rader.push([f.rubrik, valda.join(', ')]);
+    }
+  });
+  if(u.sök) rader.push(['Sökord', u.sök]);
+  rader.push(['Passerade avgångar', u.endastKommande ? 'Dolda' : 'Visas']);
+  rader.push(['Antal avgångar', antal]);
+  const nu = stockholmNu();
+  rader.push(['Exporterad', `${dStr(nu.date)} ${minuterTillTid(nu.minuter)} från ${(typeof location !== 'undefined' && location.host) || 'farjor.axling.nu'}`]);
+  const upd = formatMetaTimestampLocal(DATA?.meta?.uppdaterad || '');
+  if(upd) rader.push(['Källdata uppdaterad', upd]);
+  return rader;
+}
+function exportFilnamn(u = URVAL){
+  const r = RIKTNING_ORDNING.filter(k=>u.riktningar.has(k)).map(k=>RIKTNINGAR[k].fil).join('_');
+  const period = u.från === u.till ? u.från : `${u.från}_till_${u.till}`;
+  return `farjor_${r}_${period}.xlsx`;
+}
+function exportValdLista(){
   if(!excelBibliotekRedo()){
     const msg = 'Excel-export kunde inte starta eftersom exportbiblioteket inte laddades. Ladda om sidan och prova igen.';
     console.error(msg);
     if(typeof window !== 'undefined' && typeof window.alert === 'function') window.alert(msg);
     return;
   }
-
-  const datum = dStr(valdDat);
-  const vyTxt = VIEW_LABELS[viewMode] || 'Lista';
-  const vdagTxt = VDL[valdDat.getDay()];
-  const rederiTxt = rederiFilterLabel(valtRederi);
-  const statusTxt = visaEndastKommande ? 'Bara kommande' : 'Alla turer';
-  const uppdaterad = DATA?.meta?.uppdaterad || '';
-
-  // Två-rads förklarings-header (slås ihop) + tom rad + tabellrubriker + data
-  const titel = `Färjor Sverige — ${vyTxt}`;
-  const subtitel = `${vdagTxt} ${datum} · Filter: ${rederiTxt} · Status: ${statusTxt} · Antal rader: ${visadeRader.length}${uppdaterad?`  ·  Källdata uppdaterad: ${uppdaterad}`:''}`;
-
+  const meta = exportUrvalRader();
   const huvud = [
-    'RIKTNING','REDERI','AVG TID (SE)','AVG DAG','ANK TID (SE)','ANK DAG',
-    'AVGÅNGSHAMN','ANKOMSTHAMN','FARTYG','ÖVERFART','VERIFIERING','ANMÄRKNING','KÄLLA'
+    'Avg.datum','Veckodag','Riktning','Rederi','Avgångshamn','Avg.tid',
+    'Ankomsthamn','Ank.datum','Ank.tid','Fartyg','Överfart','Datakälla','Anmärkning','Källa'
   ];
-  const rader = visadeRader.map(r=>[
+  const data = visadeRader.map(r=>[
+    r._depDate || '',
+    r._depDate ? VD[parseDate(r._depDate).getDay()].toLowerCase() : '',
     riktningsText(r),
     r.rederi,
-    r.avgtid,
-    r.avVdag,
-    r.anktid,
-    r.ankVdag,
     r.avghamn,
+    r.avgtid === '—' ? '' : r.avgtid,
     r.ankhamn,
+    r._arrDate || '',
+    r.anktid === '—' ? '' : r.anktid,
     r.fartyg || '',
-    r.överfart || '',
-    r.verifiering || '',
+    r.överfart === '—' ? '' : (r.överfart || ''),
+    r._källtyp || '',
     r.anm || '',
-    r.källa || ''
+    r.källa || '',
   ]);
-
-  const aoa = [
-    [titel],
-    [subtitel],
-    [],
-    huvud,
-    ...rader
-  ];
-
-  const ws = XLSX.utils.aoa_to_sheet(aoa);
-
-  // Kolumnbredder
-  ws['!cols'] = [
-    {wch:14},  // RIKTNING
-    {wch:22},  // REDERI
-    {wch:13},  // AVG TID
-    {wch:9},   // AVG DAG
-    {wch:13},  // ANK TID
-    {wch:9},   // ANK DAG
-    {wch:16},  // AVG HAMN
-    {wch:16},  // ANK HAMN
-    {wch:24},  // FARTYG
-    {wch:14},  // ÖVERFART
-    {wch:14},  // VERIFIERING
-    {wch:42},  // ANMÄRKNING
-    {wch:36}   // KÄLLA
-  ];
-
-  // Slå ihop titel och subtitel över hela bredden
+  const huvudRad = meta.length + 1;  // en tom rad mellan urval och tabell
+  const ws = XLSX.utils.aoa_to_sheet([...meta, [], huvud, ...data]);
   const sista = huvud.length - 1;
-  ws['!merges'] = [
-    { s:{r:0,c:0}, e:{r:0,c:sista} },
-    { s:{r:1,c:0}, e:{r:1,c:sista} }
+  ws['!cols'] = [
+    {wch:12},{wch:9},{wch:22},{wch:18},{wch:16},{wch:9},
+    {wch:16},{wch:12},{wch:9},{wch:26},{wch:12},{wch:13},{wch:42},{wch:40}
   ];
-
-  // Frys rubrikraden (titel+subtitel+tom rad+huvud = 4 rader frusna)
-  ws['!freeze'] = { xSplit:0, ySplit:4 };
-  // Autofilter på rubriken
-  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:3,c:0}, e:{r:3+rader.length,c:sista} }) };
-
-  // Cell-styling (fungerar i Excel som öppnar filen via Office-formatter, ignoreras av SheetJS CE i vissa fall — men skadar inte)
-  if(ws['A1']) ws['A1'].s = { font:{bold:true,sz:14}, alignment:{horizontal:'left'} };
-  if(ws['A2']) ws['A2'].s = { font:{italic:true,sz:11,color:{rgb:'334155'}}, alignment:{horizontal:'left'} };
+  ws['!merges'] = [{ s:{r:0,c:0}, e:{r:0,c:sista} }];
+  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:huvudRad,c:0}, e:{r:huvudRad+data.length,c:sista} }) };
+  if(ws['A1']) ws['A1'].s = { font:{bold:true,sz:14} };
   for(let c=0; c<=sista; c++){
-    const cellRef = XLSX.utils.encode_cell({r:3,c});
-    if(ws[cellRef]) ws[cellRef].s = {
-      font:{bold:true,color:{rgb:'FFFFFF'}},
-      fill:{patternType:'solid',fgColor:{rgb:'1E3A5F'}},
-      alignment:{horizontal:'left',vertical:'center',wrapText:false}
-    };
+    const ref = XLSX.utils.encode_cell({r:huvudRad,c});
+    if(ws[ref]) ws[ref].s = { font:{bold:true,color:{rgb:'FFFFFF'}}, fill:{patternType:'solid',fgColor:{rgb:'1E3A5F'}} };
   }
-
-  // Radhöjd för rubrikraden
-  ws['!rows'] = ws['!rows'] || [];
-  ws['!rows'][0] = { hpt: 22 };
-  ws['!rows'][1] = { hpt: 18 };
-  ws['!rows'][3] = { hpt: 22 };
-
   const wb = XLSX.utils.book_new();
-  // Bladnamn: kort + giltigt (Excel max 31 tecken, inga : \ / ? * [ ])
-  const bladnamn = vyTxt.replace(/[:\\/?*\[\]]/g,'').slice(0,31);
-  XLSX.utils.book_append_sheet(wb, ws, bladnamn);
-
-  const rederiDel = rederiFilterFilnamnsdel(valtRederi);
-  const filnamn = `farjor_${datum}_${viewMode}_${rederiDel}.xlsx`;
-  XLSX.writeFile(wb, filnamn);
+  XLSX.utils.book_append_sheet(wb, ws, 'Vald lista');
+  XLSX.writeFile(wb, exportFilnamn());
 }
 
 function excelBibliotekRedo(){
   return typeof XLSX !== 'undefined' && !!XLSX?.utils && typeof XLSX.writeFile === 'function';
-}
-
-function checklistTid(tid, dag){
-  const t = String(tid || '').trim();
-  const d = String(dag || '').trim();
-  if(!t && !d) return '';
-  return d ? `${t}\n${d}` : t;
-}
-
-function exportChecklistaExcel(){
-  if(!excelBibliotekRedo()){
-    const msg = 'Excel-export kunde inte starta eftersom exportbiblioteket inte laddades. Ladda om sidan och prova igen.';
-    console.error(msg);
-    if(typeof window !== 'undefined' && typeof window.alert === 'function') window.alert(msg);
-    return;
-  }
-
-  const datum = dStr(valdDat);
-  const vyTxt = VIEW_LABELS[viewMode] || 'Lista';
-  const vdagTxt = VDL[valdDat.getDay()];
-  const rederiTxt = rederiFilterLabel(valtRederi);
-  const statusTxt = visaEndastKommande ? 'Bara kommande' : 'Alla turer';
-  const titel = `Färjor Sverige — checklista`;
-  const subtitel = `${vyTxt} · ${vdagTxt} ${datum} · Filter: ${rederiTxt} · Status: ${statusTxt} · Antal: ${visadeRader.length}`;
-
-  const huvud = [
-    'KLAR','DATUM','RIKTNING','REDERI','AVG TID','ANK TID',
-    'AVG.HAMN','-','ANK.HAMN','FARTYG','ÖVERFART','ANTECKNING'
-  ];
-  const rader = visadeRader.map(r=>[
-    '☐',
-    datum,
-    riktningsText(r),
-    r.rederi,
-    checklistTid(r.avgtid, r.avVdag),
-    checklistTid(r.anktid, r.ankVdag),
-    hamnKod(r.avghamn),
-    '→',
-    hamnKod(r.ankhamn),
-    r.fartyg || '',
-    r.överfart || '',
-    ''
-  ]);
-
-  const aoa = [
-    [titel],
-    [subtitel],
-    [],
-    huvud,
-    ...rader
-  ];
-  const ws = XLSX.utils.aoa_to_sheet(aoa);
-  ws['!cols'] = [
-    {wch:7},   // KLAR
-    {wch:12},  // DATUM
-    {wch:14},  // RIKTNING
-    {wch:20},  // REDERI
-    {wch:10},  // AVG TID
-    {wch:10},  // ANK TID
-    {wch:10},  // AVG.HAMN
-    {wch:4},   // pil
-    {wch:10},  // ANK.HAMN
-    {wch:24},  // FARTYG
-    {wch:12},  // ÖVERFART
-    {wch:28},  // ANTECKNING
-  ];
-
-  const sista = huvud.length - 1;
-  ws['!merges'] = [
-    { s:{r:0,c:0}, e:{r:0,c:sista} },
-    { s:{r:1,c:0}, e:{r:1,c:sista} }
-  ];
-  ws['!freeze'] = { xSplit:0, ySplit:4 };
-  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:3,c:0}, e:{r:3+rader.length,c:sista} }) };
-  ws['!rows'] = ws['!rows'] || [];
-  ws['!rows'][0] = { hpt: 22 };
-  ws['!rows'][1] = { hpt: 18 };
-  ws['!rows'][3] = { hpt: 22 };
-  for(let i=4; i<4+rader.length; i++) ws['!rows'][i] = { hpt: 30 };
-
-  if(ws['A1']) ws['A1'].s = { font:{bold:true,sz:14}, alignment:{horizontal:'left'} };
-  if(ws['A2']) ws['A2'].s = { font:{italic:true,sz:11,color:{rgb:'334155'}}, alignment:{horizontal:'left'} };
-  for(let c=0; c<=sista; c++){
-    const cellRef = XLSX.utils.encode_cell({r:3,c});
-    if(ws[cellRef]) ws[cellRef].s = {
-      font:{bold:true,color:{rgb:'FFFFFF'}},
-      fill:{patternType:'solid',fgColor:{rgb:'1E3A5F'}},
-      alignment:{horizontal:'left',vertical:'center',wrapText:false}
-    };
-  }
-  for(let r=4; r<4+rader.length; r++){
-    for(let c=0; c<=sista; c++){
-      const cellRef = XLSX.utils.encode_cell({r,c});
-      if(!ws[cellRef]) continue;
-      ws[cellRef].s = {
-        alignment:{vertical:'center',wrapText:true},
-        border:{
-          top:{style:'thin',color:{rgb:'CBD5E1'}},
-          bottom:{style:'thin',color:{rgb:'CBD5E1'}},
-          left:{style:'thin',color:{rgb:'E2E8F0'}},
-          right:{style:'thin',color:{rgb:'E2E8F0'}},
-        }
-      };
-    }
-  }
-
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Checklista');
-
-  const rederiDel = rederiFilterFilnamnsdel(valtRederi);
-  const filnamn = `farjor_${datum}_${viewMode}_${rederiDel}_checklista.xlsx`;
-  XLSX.writeFile(wb, filnamn);
 }
 
 init();

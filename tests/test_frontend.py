@@ -22,3 +22,78 @@ class FrontendArrivalTests(unittest.TestCase):
         runner = 'const vm=require("node:vm"); vm.runInNewContext(' + json.dumps(script + assertions) + ', {console, setTimeout,clearTimeout,AbortController});'
         result = subprocess.run(['node', '-e', runner], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+def kör_js(assertions: str):
+    html = (Path(__file__).resolve().parents[1] / 'index.html').read_text()
+    script = html.split('<script>')[-1].split('</script>')[0]
+    script = script.rsplit('init();', 1)[0]
+    runner = 'const vm=require("node:vm"); vm.runInNewContext(' + json.dumps(script + assertions) + ', {console, setTimeout,clearTimeout,AbortController,URLSearchParams});'
+    return subprocess.run(['node', '-e', runner], capture_output=True, text=True)
+
+
+class FrontendUrvalTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required')
+    def test_riktning_per_period(self):
+        result = kör_js('''
+        const mot = {_motSverige:true, _franSverige:false, _depDate:'2026-12-10', _arrDate:'2026-12-11'};
+        const från = {_motSverige:false, _franSverige:true, _depDate:'2026-12-10', _arrDate:'2026-12-10'};
+        const R = s => new Set(s);
+        if(radRiktning(mot,'2026-12-08','2026-12-10',R(['mot'])) !== 'motsverige') throw new Error('mot saknas');
+        if(radRiktning(mot,'2026-12-08','2026-12-10',R(['ank'])) !== null) throw new Error('nattfärja fick ankomst inom perioden');
+        if(radRiktning(mot,'2026-12-11','2026-12-11',R(['ank'])) !== 'inkommande') throw new Error('ankomst nästa dag saknas');
+        if(radRiktning(mot,'2026-12-10','2026-12-11',R(['mot','ank'])) !== 'motsverige') throw new Error('mot ska vinna när båda väljs');
+        if(radRiktning(från,'2026-12-10','2026-12-10',R(['mot','ank'])) !== null) throw new Error('utgående i fel riktning');
+        if(radRiktning(från,'2026-12-10','2026-12-10',R(['fran'])) !== 'utgaende') throw new Error('utgående saknas');
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required')
+    def test_filter_kortlinjer_och_facettantal(self):
+        result = kör_js('''
+        const rad = (rederi, avghamn, ankhamn) => ({rederi, avghamn, ankhamn, kategori:'Passagerare', _källtyp:'Live', fartyg:''});
+        const rader = [rad('Stena Line','Rostock','Trelleborg'), rad('TT-Line','Rostock','Trelleborg'), rad('Sundbusserne','Helsingør','Helsingborg')];
+        const u = nyttUrval();
+        if(rader.filter(r=>matcharFilter(r,u)).length !== 2) throw new Error('kortlinje visas trots standardval');
+        u.facetter.rederi.add('Sundbusserne');
+        if(rader.filter(r=>matcharFilter(r,u)).length !== 1) throw new Error('uttryckligt val av kortlinje ska visas');
+        u.facetter.rederi.clear(); u.facetter.ankhamn.add('Trelleborg');
+        const antal = räknaFacett(rader, u, 'rederi');
+        if(antal.get('Stena Line') !== 1 || antal.has('Sundbusserne')) throw new Error('fel facettantal ' + JSON.stringify([...antal]));
+        u.sök = 'sten ros';
+        if(rader.filter(r=>matcharFilter(r,u)).length !== 1) throw new Error('sökning matchar fel');
+        if(normHamn('Gothenburg Masthugget') !== 'Göteborg') throw new Error('hamnalias saknas');
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required')
+    def test_urval_i_adress_tur_och_retur(self):
+        result = kör_js('''
+        const u = läsUrvalFrånUrl('?fran=2026-12-08&till=2026-12-10&r=mot,ank&rederi=Stena%20Line|TT-Line&ank=Trelleborg&kort=0&q=ros', '2026-12-08');
+        if(u.från !== '2026-12-08' || u.till !== '2026-12-10') throw new Error('period');
+        if(!u.riktningar.has('ank') || u.riktningar.size !== 2) throw new Error('riktningar');
+        if(u.facetter.rederi.size !== 2 || !u.facetter.ankhamn.has('Trelleborg')) throw new Error('facetter');
+        if(u.doljKortlinjer || u.sök !== 'ros') throw new Error('kortlinjer/sök');
+        const igen = läsUrvalFrånUrl(urvalTillSökdel(u, '2026-12-08'), '2026-12-08');
+        if(JSON.stringify([...igen.facetter.rederi]) !== JSON.stringify([...u.facetter.rederi])) throw new Error('tur och retur');
+        if(urvalTillSökdel(nyttUrval(), '') !== '' ) throw new Error('standardval ska ge tom adress');
+        const std = läsUrvalFrånUrl('', '2026-12-08');
+        if(!std.riktningar.has('mot') || std.riktningar.size !== 1 || !std.doljKortlinjer) throw new Error('standard ska vara Mot Sverige utan kortlinjer');
+        const fel = läsUrvalFrånUrl('?r=okänd', '2026-12-08');
+        if(!fel.riktningar.has('mot')) throw new Error('okänd riktning ska ge standard');
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required')
+    def test_export_skriver_ut_urvalet(self):
+        result = kör_js('''
+        DATA = {meta:{}};
+        const u = nyttUrval(); u.från='2026-12-08'; u.till='2026-12-10'; u.facetter.ankhamn.add('Trelleborg');
+        const meta = Object.fromEntries(exportUrvalRader(u, 18).filter(r=>r.length>1));
+        if(meta['Riktning'] !== 'Avgår mot Sverige') throw new Error('riktning ' + meta['Riktning']);
+        if(meta['Period'] !== '2026-12-08 – 2026-12-10') throw new Error('period ' + meta['Period']);
+        if(meta['Ankomsthamn'] !== 'Trelleborg' || meta['Antal avgångar'] !== 18) throw new Error('filter/antal');
+        if(!/Alla utom kortlinjer/.test(meta['Rederier'])) throw new Error('rederier ' + meta['Rederier']);
+        if(exportFilnamn(u) !== 'farjor_mot-sverige_2026-12-08_till_2026-12-10.xlsx') throw new Error('filnamn ' + exportFilnamn(u));
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)

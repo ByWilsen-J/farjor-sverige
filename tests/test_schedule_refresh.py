@@ -195,7 +195,7 @@ class RefreshRegressionTests(unittest.TestCase):
             stack.enter_context(patch.object(updater, "apply_verified_schema_overrides", side_effect=lambda value: value))
             stack.enter_context(patch.object(updater.sys, "argv", ["update_fartyg.py", ANCHOR.isoformat()]))
             stack.enter_context(patch.dict("os.environ", {"FERRY_ENABLE_VIKING_API": "false", "FERRY_PUBLIC_ANCHOR_DATE": ""}))
-            for module in (updater.dfds, updater.finn, updater.stena, updater.ttline, updater.polferries, updater.molslinjen):
+            for module in (updater.dfds, updater.finn, updater.stena, updater.ttline, updater.polferries, updater.molslinjen, updater.colorline):
                 stack.enter_context(patch.object(module, "fetch_all", return_value=[]))
             stack.enter_context(patch.object(updater.dfds, "fetch_all", side_effect=TimeoutError("offline")))
             stack.enter_context(patch.object(updater.tl, "fetch_all", return_value=Batch()))

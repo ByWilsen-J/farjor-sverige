@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable
 
 
@@ -23,6 +23,29 @@ SWEDISH_PORTS = {
     "Gävle",
     "Varberg",
 }
+
+
+# Hamnnamn som källorna skriver olika. Göteborgs terminaler (Masthugget för
+# Frederikshavn, Majnabbe för Kiel) visas som en hamn så att samma avgång inte
+# publiceras två gånger under olika namn.
+PORT_ALIASES = {
+    "Gothenburg": "Göteborg",
+    "Gothenburg Masthugget": "Göteborg",
+    "Gothenburg Majnabbe": "Göteborg",
+    "Göteborg Masthugget": "Göteborg",
+    "Göteborg Majnabbe": "Göteborg",
+    "Strømstad": "Strömstad",
+    "Gent": "Ghent",
+}
+
+
+def normalize_port(value: object) -> str:
+    text = " ".join(str(value or "").split())
+    if text in PORT_ALIASES:
+        return PORT_ALIASES[text]
+    if text.lower().startswith("gothenburg"):
+        return "Göteborg"
+    return text
 
 
 def normalize_operator(value: object) -> str:
@@ -90,6 +113,9 @@ POLSCA_GDANSK_KARLSHAMN = (
 MOLSLINJEN_BORNHOLM_API = ("dynamic_schedule", "Molslinjen AI schedule catalog", "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2")
 MOLSLINJEN_ORESUND_API = ("dynamic_schedule", "Molslinjen AI schedule catalog", "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7")
 SUNDBUSSERNE_WEEKLY = ("weekly_schedule", "Sundbusserne sejlplan 2026-03-20", "https://sundbusserne.dk/fartplan/")
+# 2026-12-08: colorline.se/tidtabeller hämtar datumtidtabellen från detta
+# öppna API (samma anrop som sidans egen tidtabellskomponent gör).
+COLORLINE_API = ("dynamic_schedule", "Color Line sailings timetable API", "https://www.colorline.se/tidtabeller")
 
 
 def one_way(operator: str, avghamn: str, ankhamn: str, source: tuple[str, str | None, str], note: str = "") -> RouteSource:
@@ -138,6 +164,9 @@ ACTIVE_ROUTES: tuple[RouteSource, ...] = (
     *two_way("Stena Line", "Nynäshamn", "Ventspils", STENA_API),
     *two_way("Øresundslinjen", "Helsingør", "Helsingborg", MOLSLINJEN_ORESUND_API),
     *two_way("Sundbusserne", "Helsingør", "Helsingborg", SUNDBUSSERNE_WEEKLY),
+    # Ingen veckofallback: saknas datumrader visas linjen som "Inte med i
+    # listan" i översikten i stället för att gissade tider publiceras.
+    *[replace(route, required=False) for route in two_way("Color Line", "Sandefjord", "Strömstad", COLORLINE_API)],
 
     # TT-Line. Klaipėda-linjerna hanteras via DFDS ovan för att inte dubbla
     # samma samtrafikerade avgångar.
@@ -160,15 +189,9 @@ ACTIVE_ROUTES: tuple[RouteSource, ...] = (
 )
 
 
-REFERENCE_ONLY_ROUTES: tuple[RouteSource, ...] = (
-    *two_way(
-        "Color Line",
-        "Sandefjord",
-        "Strömstad",
-        ("link_only", "Color Line official route/timetable pages", "https://www.colorline.se/tidtabeller"),
-        "Aktiv linje i länkvisaren. Exakt datumimport och fartygsnamn är inte materialiserade; ingen gissning publiceras.",
-    ),
-)
+# Linjer som bara visas som länk. Color Line flyttades härifrån till
+# ACTIVE_ROUTES 2026-12-08 när den officiella datumtidtabellen hittades.
+REFERENCE_ONLY_ROUTES: tuple[RouteSource, ...] = ()
 
 
 DISCONTINUED_ROUTES: tuple[RemovedRoute, ...] = (
@@ -194,8 +217,8 @@ SUPPRESSED_BY_ROUTE = {route.key: route for route in SUPPRESSED_DUPLICATE_ROUTES
 def route_key_from_instance(inst: dict) -> tuple[str, str, str]:
     return (
         normalize_operator(inst.get("rederi") or inst.get("source_operator")),
-        str(inst.get("avghamn") or "").strip(),
-        str(inst.get("ankhamn") or "").strip(),
+        normalize_port(inst.get("avghamn")),
+        normalize_port(inst.get("ankhamn")),
     )
 
 

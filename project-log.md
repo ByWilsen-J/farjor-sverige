@@ -16,6 +16,17 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 
 ## Senaste ändringar
 
+- 2026-12-08 (gren `filter-period-colorline`): Nytt urvalsgränssnitt enligt användarbeslut samma dag (mockuper i designfilen "Färjor Sverige – filter och Color Line").
+  - Period från–till med snabbval (Idag, Imorgon, Denna vecka, Nästa 7 dagar), begränsad till publiceringsfönstret. Flera dagar visas med en rubrik per dag.
+  - Riktning som tre kryssrutor: Avgår mot Sverige (standard), Ankommer till Sverige, Avgår från Sverige. Minst en måste vara ikryssad. Ankommer + Avgår från motsvarar tidigare "In & Ut". En avgång visas en gång även om den matchar flera val.
+  - Filter i sidopanelen med antal per val: rederi, avgångshamn, ankomsthamn, trafiktyp och datakälla, plus fritextsök. "Dölj kortlinjer" är en kryssruta (standard på); ett uttryckligt val av en kortlinje visar den ändå. Valda filter visas som etiketter ovanför tabellen.
+  - Listan uppdateras direkt; knappen "Visa vald lista" är borttagen. Urvalet sparas i adressfältet (`?fran=…&till=…&r=mot,ank&rederi=…|…&ank=…`) och kan kopieras som länk.
+  - En export, "Exportera vald lista till Excel", ersätter detaljerad export och checklista. Överst står riktning, period, filter, antal och exporttid; varje rad har avgångs- och ankomstdatum. Autofilter på rubrikraden (frysta rader stöds inte av SheetJS CE).
+  - Högst 3 000 rader visas i tabellen; exporten innehåller alla.
+- 2026-12-08: Color Line Strömstad ↔ Sandefjord är nu datumkälla (`colorline_scraper.py`). colorline.se/tidtabeller läser `https://www.colorline.com/api/sailings/timetables?from=SMD&to=SAD&date=…`, som svarar per datum till `maxDate` (2027-04-30) och visar helgavvikelser (24/12 inga avgångar, 25/12 en per riktning, nyårsafton 19:00/23:30). Verifierat mot sidans egen tidtabell. Ingen veckofallback: rutten är aktiv men inte obligatorisk i täckningskontrollen, och sidan visar Color Line under "Inte med i listan · endast länk" i rederiöversikten när perioden saknar avgångar. Inställda avgångar publiceras inte; kontrollerade dagar registreras som täckning.
+- 2026-12-08: Hamnnamn normaliseras (`route_registry.normalize_port`, även i frontend). Stena Freight anger numera `Gothenburg Masthugget`/`Gothenburg Majnabbe`, vilket gav dubbla rader i publicerad data (t.ex. Frederikshavn ↔ Göteborg 328 rader i stället för 164). Hämtade och cachade avgångar normaliseras och dubbletter tas bort (`dedupe_instances`).
+- 2026-12-08: 60 tester passerar (nya: `tests/test_colorline.py`, fyra frontendtester för urval, adress och export). Webbläsartest i headless Chrome mot offline-simulerad data: 31 av 31 kontroller.
+
 - 2026-12-08: Daglig hälsokontroll (`site-health.yml`): blockerade livekällor ger nu GitHub-varning i stället för fel (arbetsflödet var rött varje dag sedan 2026-10-23 enbart p.g.a. Finnlines/TT-Line 403, trots godkänd publiceringsgrind och 0 fel på publicerad sida). Trasiga länkar och fel på publicerad sida fäller fortfarande körningen. `docs/site-health-checks.json` committas nu också (låg kvar från 2026-10-21 eftersom den bara sparades som artefakt). Livekällorna står kvar som öppna punkter.
 
 - 2026-12-08: Finnlines återställd som datumkälla utan GraphQL-API:t (403 WAF från GitHub Actions sedan oktober).
@@ -361,7 +372,7 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 
 - Alla aktiva Sverige-rutter ska finnas i `route_registry.py` med exakt en primärkälla. Motiveringen är att källvalet ska vara granskbart och testbart, inte bero på vilken scraper som råkar leverera först.
 - Nedlagda rutter och dubblettkällor ska listas explicit i samma registry. Motiveringen är att en borttagen rutt annars lätt kommer tillbaka via gammalt veckoschema eller legacy-data.
-- Kortlinjer med hög turtäthet får bara publiceras i huvudtabellen när det finns verifierbar tidtabell/import. `Sundbusserne` har officiell sejlplan med fartygsnamn och publiceras; `Color Line Strömstad ↔ Sandefjord` ligger tills vidare som länkvisare eftersom exakt datumimport ännu inte är säker.
+- Kortlinjer med hög turtäthet får bara publiceras i huvudtabellen när det finns verifierbar tidtabell/import. `Sundbusserne` har officiell sejlplan med fartygsnamn och publiceras. `Color Line Strömstad ↔ Sandefjord` publiceras sedan 2026-12-08 från rederiets datum-API; saknas data visas linjen som "Inte med i listan" (användarbeslut 2026-12-08: både översikt och lista).
 - Webbplatsen ska förbli publikt åtkomlig via direkt-URL men aktivt avråda sökmotorindexering via `robots.txt` och `meta name="robots"`. Motiveringen är att minska oavsiktlig upptäckbarhet utan att införa autentisering eller påverka GitHub Pages-driften.
 - `CLdN / Cobelfret` ska inte längre publiceras alls i webbplatsens data eller dokumenterade källmatris. Motiveringen är att användarbehovet nu är att helt ta bort rederiet och dess terminalreferenser, inte bara dölja det i UI:t.
 - `Wagenborg` ska inte längre publiceras alls i webbplatsens data, UI-fallbacks eller dokumenterade källmatris. Motiveringen är att användarbehovet nu är att rederiet inte ska förekomma över huvud taget i listor eller källöversikter.
@@ -372,7 +383,8 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 - Visuell nedtoning ska ske på den irrelevanta tidskolumnen, inte på hela raden. Det gör att operatören fortfarande direkt ser den tidpunkt som är viktig för respektive listtyp.
 - `Mot Sverige` ska fortsätta ses som aktuell tills både avgång och ankomst har passerat. Motiveringen är att färjan fortfarande är operativt relevant efter avgång så länge den ännu inte nått Sverige.
 - `Alla ankomster / avgångar` ska vara en enda kronologisk tabell, inte delas upp efter färjetyp. Användarbehovet är att se svenska hamnhändelser i tidsordning oavsett om turen är pax, RoRo eller frakt.
-- Datum, listval och rederifilter ska inte auto-uppdatera vid varje klick/ändring. De ska först väljas och sedan tillämpas med en knapp för att ge förutsägbar styrning.
+- ~~Datum, listval och rederifilter ska inte auto-uppdatera vid varje klick/ändring.~~ Ersatt 2026-12-08 av användarbeslut: filter och period uppdaterar listan direkt.
+- Användarbeslut 2026-12-08: Mot Sverige är standardval. Riktningar väljs som kryssrutor (minst en), period som datumintervall, filter i sidopanelen, ortnamn normaliseras och exporten är en allmän "Exportera vald lista till Excel" som skriver ut aktuellt urval.
 - För `Ankomster till Sverige` måste urvalet baseras på ankomstdatum i svensk hamn, inte bara avgångsdatum från utrikeshamn. Därför tittar frontend nu bakåt flera dygn i källdatat.
 - När officiella eller semiofficiella datumrader redan finns i `fartyg_datum` används de som komplement för att få in rutter som saknas eller är underrepresenterade i veckoschemat.
 - Fartygsnamn ska bara visas när datan faktiskt ser ut som fartygsdata. Verifierings-/källtext ska ligga kvar i info-tooltip, inte i fartygskolumnen.
@@ -394,7 +406,7 @@ Inget pågående implementationsarbete. Publicering 9af2444 verifierad: Pages-k�
 - Molslinjens officiella katalog täcker endast kommande avgångar, inte hela fyramånadersperioden. Tidigare datumdata och dokumenterad fallback bevaras där uppgifter saknas; inga nya tider gissas.
 - Wallenius-SOL:s äldre intervallkälla omdirigerar till en sida under uppbyggnad. Den oanvända intervallpostens proveniens behålls och länken är markerad för manuell granskning.
 - Tre äldre laevagraafik.ee-källhänvisningar ger nätfel. Proveniens bevaras tills underlagets tider har verifierats mot ersättningskälla; aktuella exakta DFDS/Tallink-rader har officiella källor.
-- Color Line är fortsatt länkvisare. Separata trafikmeddelanden/inställda turer utanför importernas tillgängliga källor kräver vidare arbete.
+- Color Line importeras från rederiets datum-API (2026-12-08). API:t är odokumenterat och kan ändras; vid fel ligger senast hämtade dagar kvar och linjen visas annars som "Inte med i listan". Separata trafikmeddelanden/inställda turer för övriga rederier kräver vidare arbete.
 - TT-Lines Karlshamn-reserv gäller endast 2026; ny årsutgåva behövs före 2027. Perioder för Eckerö/Wasaline respekteras. HTTP 200 bevisar inte att innehållet är aktuellt eller komplett.
 
 ## Nästa steg
@@ -403,7 +415,7 @@ Inget pågående implementationsarbete. Publicering 9af2444 verifierad: Pages-k�
 
 - Följ rapportartefakter och misslyckade GitHub-jobb. Kvarvarande osäkra källändringar kräver verifiering; ingen automatisk gissning av tider/domäner.
 - Återvalidera blockerade källor och ersätt äldre tredjepartsunderlag först efter innehållsjämförelse.
-- Granska nya års-/säsongstidtabeller innan reservscheman löper ut; utöka med officiella trafikmeddelanden och säker Color Line-import.
+- Granska nya års-/säsongstidtabeller innan reservscheman löper ut; utöka med officiella trafikmeddelanden. Color Lines `api/sailings/deviations/active` kan användas för trafikmeddelanden.
 
 ## TODO / backlog
 

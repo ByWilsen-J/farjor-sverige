@@ -17,6 +17,8 @@ from typing import Optional
 
 import requests
 
+from route_registry import normalize_port as registry_normalize_port
+
 BASE_URL = "https://stenalinefreight.com"
 TIMETABLE_URL = f"{BASE_URL}/timetable/"
 AJAX_URL = f"{BASE_URL}/wp/wp-admin/admin-ajax.php"
@@ -147,7 +149,8 @@ class StenaTimetableParser(HTMLParser):
 
 
 def normalize_port(port: str) -> str:
-    return PORT_NAMES.get(port.strip(), port.strip())
+    # Stena anger numera terminal ("Gothenburg Masthugget"/"Majnabbe").
+    return registry_normalize_port(PORT_NAMES.get(port.strip(), port.strip()))
 
 
 def normalize_ship(name: str) -> str:
