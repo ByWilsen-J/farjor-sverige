@@ -78,7 +78,8 @@ class PolferriesTests(unittest.TestCase):
 
     def test_full_fetch_retains_coverage_from_every_source(self):
         batch = scraper.SailingBatch([{'date': '2026-10-01'}], [{'date_from': '2026-10-01'}])
-        with patch.object(scraper, '_fetch_timetable', return_value=batch):
+        with patch.object(scraper, '_fetch_timetable', return_value=batch), \
+             patch.object(scraper, 'fetch_cancellation_notices', return_value=[]):
             combined = scraper.fetch_all()
         self.assertEqual(len(combined), 4)
         self.assertEqual(len(combined.coverage), 4)

@@ -215,6 +215,133 @@ def fetch_swinoujscie_trelleborg() -> list[dict]:
     ], sailings.coverage)
 
 
+# ── Driftmeddelanden om inställda avgångar ──
+# Månadstabellerna visar bara planerade turer. Inställda turer (t.ex. vid
+# storm) publiceras som en varningsruta ("polferries-alert") på startsidan:
+#   "Operational notice regarding cancelled departures ... M/F Copernicus:
+#    11.12.2026 from Karlshamn at 22:00 ..."  (verifierat 2026-12-11).
+# Formuleringen varierar mellan språk, så tolkningen kräver bara att ett
+# stycke innehåller datum, en känd avgångshamn och eventuellt en tid.
+NOTICE_URLS = ("https://polferries.com/", "https://polferries.se/")
+NOTICE_COMMENT = "Polferries driftmeddelande: avgången är inställd."
+_CANCEL_WORDS = re.compile(r"cancel|inst[äa]ll|odwo[łl]|annul|aflys", re.I)
+_PORT_ALIASES = {
+    "karlshamn": "Karlshamn", "nynashamn": "Nynäshamn", "norvik": "Nynäshamn",
+    "gdansk": "Gdańsk", "ystad": "Ystad", "swinoujscie": "Świnoujście",
+    "trelleborg": "Trelleborg",
+}
+_DATE_RE = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?(?![\d])")
+_TIME_RE = re.compile(r"(?<![\d.:])([01]?\d|2[0-3])[:.]([0-5]\d)(?![\d])")
+
+
+def _fold(text: str) -> str:
+    table = str.maketrans("ąćęłńóśźżäåöÅÄÖŚŻŹĄĆĘŁŃÓ", "acelnoszzaaoaaoszzacelno")
+    return text.translate(table).lower()
+
+
+def _alert_blocks(page_html: str) -> list[str]:
+    """Text i varningsrutor som handlar om inställda avgångar."""
+    starts = [m.start() for m in re.finditer(
+        r"<(?:div|section|aside|article)\b[^>]*(?:id|class)=[\"'][^\"']*alert[^\"']*[\"']", page_html, re.I)]
+    blocks = []
+    for i, start in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else len(page_html)
+        chunk = page_html[start:min(end, start + 8000)]
+        text = re.sub(r"<(?:br|/p|/li|/div|/h\d|/tr)\b[^>]*>", "\n", chunk, flags=re.I)
+        text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+        if _CANCEL_WORDS.search(text):
+            blocks.append(text)
+    return blocks
+
+
+def _valid_dates(clause: str, today: date) -> list[tuple[int, int, str]]:
+    """(start, slut, iso-datum) för varje giltigt datum. "18.00" är en tid och hoppas över."""
+    result = []
+    for match in _DATE_RE.finditer(clause):
+        d, m, y = match.groups()
+        try:
+            day = date(int(y) if y else today.year, int(m), int(d))
+            if not y and day < today - timedelta(days=180):
+                day = date(today.year + 1, int(m), int(d))
+        except ValueError:
+            continue
+        result.append((match.start(), match.end(), day.isoformat()))
+    return result
+
+
+def _segment_info(text: str) -> tuple[str | None, str | None, bool]:
+    """(avgångshamn, tid, flera tider) i ett textavsnitt."""
+    times = list(dict.fromkeys(f"{int(h):02d}:{mm}" for h, mm in _TIME_RE.findall(text)))
+    folded = _fold(text)
+    ports = sorted((folded.find(alias), port) for alias, port in _PORT_ALIASES.items() if alias in folded)
+    return (ports[0][1] if ports else None), (times[0] if len(times) == 1 else None), len(times) > 1
+
+
+def parse_cancellation_notice(page_html: str, today: date | None = None) -> list[tuple[str, str, str]]:
+    """(datum, avgångshamn, tid eller '') för varje inställd avgång i varningsrutorna.
+
+    Ett stycke med flera datum delas vid varje datum, t.ex.
+    "11.12.2026 from Nynashamn at 18:00, 12.12.2026 from Gdańsk at 18:00".
+    Ett datum utan egen hamn/tid ärver nästa avsnitts ("11.12 och 12.12 från Gdańsk 18:00").
+    """
+    today = today or date.today()
+    found: list[tuple[str, str, str]] = []
+    for block in _alert_blocks(page_html):
+        for clause in re.split(r"[\n;•]+", block):
+            dates = _valid_dates(clause, today)
+            if not dates:
+                continue
+            segments = []
+            for i, (start, end, iso) in enumerate(dates):
+                stop = dates[i + 1][0] if i + 1 < len(dates) else len(clause)
+                # Text före första datumet (t.ex. "Från Gdańsk:") hör till första avsnittet.
+                prefix = clause[:start] if i == 0 else ""
+                port, time, ambiguous = _segment_info(prefix + " " + clause[end:stop])
+                segments.append([iso, port, time, ambiguous])
+            for i in range(len(segments) - 2, -1, -1):
+                for field in (1, 2):
+                    if segments[i][field] is None and not segments[i][3]:
+                        segments[i][field] = segments[i + 1][field]
+            for iso, port, time, ambiguous in segments:
+                if port and not ambiguous:
+                    found.append((iso, port, time or ""))
+    return list(dict.fromkeys(found))
+
+
+def fetch_cancellation_notices(today: date | None = None) -> list[tuple[str, str, str]]:
+    notices: list[tuple[str, str, str]] = []
+    for url in NOTICE_URLS:
+        try:
+            response = requests.get(url, timeout=(10, 25), headers={"User-Agent": "Mozilla/5.0"})
+            response.raise_for_status()
+        except Exception as exc:
+            log.warning("Polferries driftmeddelanden kunde inte läsas från %s: %s", url, exc)
+            continue
+        blocks = _alert_blocks(response.text)
+        for block in blocks:
+            log.info("Polferries varningsruta (%s): %s", url, " ".join(block.split())[:600])
+        parsed = parse_cancellation_notice(response.text, today)
+        log.info("Polferries driftmeddelanden %s: %d inställda avgångar tolkade %s", url, len(parsed), parsed)
+        notices.extend(parsed)
+    return list(dict.fromkeys(notices))
+
+
+def apply_cancellations(sailings: list[dict], notices: list[tuple[str, str, str]]) -> int:
+    """Märk befintliga tabellrader som inställda. Skapar aldrig nya rader."""
+    marked = 0
+    for ds, port, time in notices:
+        hits = [row for row in sailings
+                if row.get("date") == ds and row.get("avghamn") == port
+                and (not time or row.get("avgtid") == time)]
+        if not hits:
+            log.warning("Polferries: inställd avgång %s %s %s finns inte i tidtabellen", ds, port, time or "(hela dagen)")
+        for row in hits:
+            row["status"] = "Inställd"
+            row["traffic_comment"] = NOTICE_COMMENT
+            marked += 1
+    return marked
+
+
 def fetch_all() -> list[dict]:
     sailings = SailingBatch()
     for source_url, source_detail in (
@@ -224,4 +351,7 @@ def fetch_all() -> list[dict]:
         batch = _fetch_timetable(source_url, source_detail)
         sailings.extend(batch)
         sailings.coverage.extend(batch.coverage)
+    if sailings:
+        marked = apply_cancellations(sailings, fetch_cancellation_notices())
+        log.info("Polferries: %d avgångar märkta som inställda.", marked)
     return sailings
