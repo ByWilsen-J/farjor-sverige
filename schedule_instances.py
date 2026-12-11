@@ -37,6 +37,33 @@ SOURCE_PRIORITIES = {
 }
 
 
+CANCELLED_STATUS = "Inställd"
+DELAYED_STATUS = "Försenad"
+# Rederiernas statustexter (en/sv/da/no/fi/pl) för inställd respektive försenad avgång.
+_CANCELLED_RE = re.compile(r"cancel|inst[äa]ll|aflys|innstil|peruttu|odwo[łl]", re.I)
+_DELAYED_RE = re.compile(r"delay|f[öo]rsen|forsink", re.I)
+
+
+def normalize_status(raw: object) -> str:
+    """Översätt rederiets statustext till sidans gemensamma etiketter.
+
+    Inställd och Försenad får fasta svenska värden så att sidan kan märka
+    raderna. Övriga värden (t.ex. Stenas "Arrived") behålls som de är.
+    """
+    value = " ".join(str(raw or "").split())
+    if not value:
+        return ""
+    if _CANCELLED_RE.search(value):
+        return CANCELLED_STATUS
+    if _DELAYED_RE.search(value):
+        return DELAYED_STATUS
+    return value
+
+
+def is_cancelled(row: dict) -> bool:
+    return normalize_status((row or {}).get("status")) == CANCELLED_STATUS
+
+
 def append_note(base: str, extra: str) -> str:
     base_text = str(base or "").strip()
     extra_text = str(extra or "").strip()
@@ -360,7 +387,7 @@ def merge_instance_fields(base: dict, updates: dict) -> dict:
     merged["source_detail"] = updates.get("source_detail") or base.get("source_detail")
     merged["is_live"] = bool(updates.get("is_live")) or bool(base.get("is_live"))
     merged["is_exact"] = bool(updates.get("is_exact")) or bool(base.get("is_exact"))
-    merged["status"] = updates.get("status") or base.get("status", "")
+    merged["status"] = normalize_status(updates.get("status") or base.get("status", ""))
     merged["traffic_comment"] = updates.get("traffic_comment") or base.get("traffic_comment", "")
     merged["anmarkning"] = append_note(merged.get("anmarkning", ""), updates.get("traffic_comment", ""))
     merged["id"] = instance_id(merged)
@@ -376,7 +403,7 @@ def make_dynamic_instance(sailing: dict, fallback: dict | None = None) -> dict:
     source_label = sailing.get("source_label", "") or sailing.get("kalllabel", "") or "Live-tidtabell"
     source_detail = sailing.get("source_detail", "") or sailing.get("kalldetalj", "")
     source_type = sailing.get("source_type", "") or "dynamic_schedule"
-    status = sailing.get("status", "") or ""
+    status = normalize_status(sailing.get("status", ""))
     traffic_comment = sailing.get("traffic_comment", "") or ""
     if not arr_date_iso and dep_date_iso:
         if arr_time:

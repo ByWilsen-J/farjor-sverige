@@ -10,8 +10,9 @@ Verifierat 2026-12-08 mot sidans egen tidtabell (Color Hybrid,
 Strömstad 13:30/20:00, Sandefjord 10:00/17:00, överfart 2 h 30 min).
 
 Norge och Sverige har samma tidszon, så tiderna används som de är.
-Inställda avgångar (status annat än SCHEDULED/DELAYED) publiceras inte,
-men dagen räknas som kontrollerad så att inga gamla rader ligger kvar.
+Inställda avgångar (status CANCELLED) publiceras med status "Inställd" så att
+sidan kan visa dem överstrukna (beslut 2026-12-11). Andra okända statusvärden
+publiceras inte. Dagen räknas som kontrollerad så att inga gamla rader ligger kvar.
 """
 
 from __future__ import annotations
@@ -67,7 +68,9 @@ def parse_payload(payload: dict, route: dict) -> list[dict] | None:
         if not isinstance(sailing, dict):
             continue
         status = str(sailing.get("status") or "").upper()
-        if status not in ACTIVE_STATUSES:
+        cancelled = "CANCEL" in status
+        if status not in ACTIVE_STATUSES and not cancelled:
+            log.warning("Color Line: okänd status %r för %s hoppas över", status, sailing.get("departureDate"))
             continue
         dep_date, dep_time = _split(sailing.get("departureDate"))
         arr_date, arr_time = _split(sailing.get("arrivalDate"))
@@ -87,7 +90,8 @@ def parse_payload(payload: dict, route: dict) -> list[dict] | None:
             "source_label": "Live-tidtabell",
             "source_detail": SOURCE_DETAIL,
             "source_type": "dynamic_schedule",
-            "status": "" if status == "SCHEDULED" else status.title(),
+            "status": "Inställd" if cancelled else ("" if status == "SCHEDULED" else status.title()),
+            "traffic_comment": "Color Line: avgången är inställd." if cancelled else "",
             "is_exact": bool(ship),
         })
     return rows

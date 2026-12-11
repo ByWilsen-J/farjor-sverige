@@ -36,6 +36,14 @@ def changes_page(rows, port="MALMÖ"):
     return f"<table><thead><tr><th>departure<br>{port}</th><th>at</th><th>arrival</th><th>at</th><th>info</th></tr></thead><tbody>{body}</tbody></table>"
 
 
+def active(rows):
+    return [r for r in rows if r.get("status") != "Inställd"]
+
+
+def cancelled(rows):
+    return [r for r in rows if r.get("status") == "Inställd"]
+
+
 class FinnlinesWebTests(unittest.TestCase):
     def build(self, changes, start=date(2026, 12, 21), end=date(2026, 12, 27)):
         return scraper.build_route_sailings(
@@ -51,23 +59,30 @@ class FinnlinesWebTests(unittest.TestCase):
         self.assertEqual({(c["avghamn"], c["ankhamn"]) for c in batch.coverage},
                          {("Malmö", "Travemünde"), ("Travemünde", "Malmö")})
 
-    def test_single_day_cancellation_removes_all_that_day_and_keeps_coverage(self):
+    def test_single_day_cancellation_marks_all_that_day_and_keeps_coverage(self):
         batch = self.build(changes_page([("24.12.2026", "", "No departures.")]))
-        dates = {r["date"] for r in batch if r["avghamn"] == "Malmö"}
+        dates = {r["date"] for r in active(batch) if r["avghamn"] == "Malmö"}
         self.assertNotIn("2026-12-24", dates)
         self.assertIn("2026-12-25", dates)
+        stopped = cancelled(batch)
+        self.assertEqual([(r["date"], r["avghamn"], r["avgtid"]) for r in stopped],
+                         [("2026-12-24", "Malmö", "22:00")])
+        self.assertIn("No departures.", stopped[0]["traffic_comment"])
         self.assertEqual({r["date"] for r in batch if r["avghamn"] == "Travemünde"},
                          {f"2026-12-{d}" for d in range(21, 28)})
+        self.assertEqual(len(batch.coverage), 2)
 
     def test_range_with_weekday_filter_and_time(self):
         batch = self.build(changes_page([("21.12.2026–27.12.2026", "22:00", "No departures on Sun–Fri.")]))
-        self.assertEqual([r["date"] for r in batch if r["avghamn"] == "Malmö"], ["2026-12-26"])
+        self.assertEqual([r["date"] for r in active(batch) if r["avghamn"] == "Malmö"], ["2026-12-26"])
+        self.assertEqual(len(cancelled(batch)), 6)
 
     def test_morning_rule_only_hits_morning(self):
         page = changes_page([("21.12.2026–27.12.2026", "", "No morning departures.")], port="TRAVEMÜNDE")
         batch = self.build(page)
-        self.assertFalse([r for r in batch if r["avghamn"] == "Travemünde"])
-        self.assertEqual(len([r for r in batch if r["avghamn"] == "Malmö"]), 7)
+        self.assertFalse(active([r for r in batch if r["avghamn"] == "Travemünde"]))
+        self.assertEqual(len(cancelled([r for r in batch if r["avghamn"] == "Travemünde"])), 7)
+        self.assertEqual(len(active([r for r in batch if r["avghamn"] == "Malmö"])), 7)
 
     def test_unknown_change_text_refuses_route(self):
         with self.assertRaises(ValueError):

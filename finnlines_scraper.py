@@ -355,7 +355,12 @@ def _half(time_str: str) -> str:
 
 
 def _apply_rules(sailings: list, rules: list) -> list:
-    removed = set()
+    """Märk avgångar som träffas av en ändringsregel som inställda.
+
+    Raderna behålls med status "Inställd" (beslut 2026-12-11) så att sidan kan
+    visa dem överstrukna i stället för att de bara försvinner.
+    """
+    removed = {}
     for rule in rules:
         day = rule["start"]
         while day <= rule["end"]:
@@ -376,9 +381,12 @@ def _apply_rules(sailings: list, rules: list) -> list:
                     else:
                         hit = True
                     if hit:
-                        removed.add(i)
+                        removed.setdefault(i, rule["text"])
             day += timedelta(days=1)
-    return [s for i, s in enumerate(sailings) if i not in removed]
+    for i, text in removed.items():
+        sailings[i]["status"] = "Inställd"
+        sailings[i]["traffic_comment"] = f"Finnlines tidtabellsändring: {text}".strip()
+    return sailings
 
 
 def _get(url: str) -> str:

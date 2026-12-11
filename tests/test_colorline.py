@@ -33,12 +33,19 @@ class ColorLineParseTests(unittest.TestCase):
         self.assertEqual(row["source_type"], "dynamic_schedule")
         self.assertEqual(row["source_detail"], cl.SOURCE_DETAIL)
 
-    def test_cancelled_sailing_is_not_published(self):
+    def test_cancelled_sailing_is_published_as_installd(self):
         rows = cl.parse_payload(payload(
             sailing("2026-12-31T13:30:00.000", "2026-12-31T16:00:00.000", status="CANCELLED"),
             sailing("2026-12-31T20:00:00.000", "2026-12-31T22:30:00.000"),
         ), ROUTE)
-        self.assertEqual([r["avgtid"] for r in rows], ["20:00"])
+        self.assertEqual([(r["avgtid"], r["status"]) for r in rows], [("13:30", "Inställd"), ("20:00", "")])
+        self.assertIn("inställd", rows[0]["traffic_comment"])
+
+    def test_unknown_status_is_still_skipped(self):
+        rows = cl.parse_payload(payload(
+            sailing("2026-12-31T13:30:00.000", "2026-12-31T16:00:00.000", status="SOMETHING_ELSE"),
+        ), ROUTE)
+        self.assertEqual(rows, [])
 
     def test_empty_day_is_a_valid_answer(self):
         # Julafton: inga avgångar är ett giltigt svar, inte ett fel.

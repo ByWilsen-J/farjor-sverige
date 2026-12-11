@@ -169,6 +169,14 @@
     .tid-cell.dämpad .vtid-dag{color:#cbd5e1}
     .tid-cell.passerad-aktiv .tid,
     .tid-cell.passerad-aktiv .vtid-dag{opacity:.42}
+    /* Inställd / försenad avgång */
+    .status-etikett{display:inline-flex;align-items:center;width:max-content;margin-top:3px;padding:1px 7px;border-radius:var(--r-pill);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.45;white-space:nowrap;font-style:normal;text-decoration:none}
+    .status-installd{background:#fdecec;color:#a61b1b;border:1px solid rgba(166,27,27,.28)}
+    .status-forsenad{background:#fff4d6;color:#8a5a00;border:1px solid rgba(184,137,62,.38)}
+    tbody tr.rad-installd{background:#fff8f8}
+    tbody tr.rad-installd:hover{background:#fff1f1}
+    tr.rad-installd .tid,tr.rad-installd .overfart,tr.rad-installd .fartyg,tr.rad-installd .hamn-kod{text-decoration:line-through;text-decoration-color:rgba(166,27,27,.65);text-decoration-thickness:1.5px;color:var(--dim)}
+    tr.rad-installd .rederi-cell{opacity:.7}
     .vtid-dag{font-size:.66rem;color:var(--dim);font-weight:500;letter-spacing:.07em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 
     .overfart{white-space:nowrap;color:var(--text-mjuk);font-variant-numeric:tabular-nums;font-size:.83rem;font-weight:400}
@@ -386,6 +394,8 @@
       </div>
       <div class="sb-block">
         <label class="kryss"><input type="checkbox" id="endast-kommande">Dölj avgångar som redan passerat</label>
+        <label class="kryss"><input type="checkbox" id="dolj-installda">Dölj inställda avgångar</label>
+        <div class="sb-hint">Inställda avgångar visas överstrukna när rederiet publicerar det (Color Line, Finnlines, Stena Line, DFDS och TT-Line). Övriga rederier anger inte inställda turer i sina tidtabeller.</div>
       </div>
     </div>
 
@@ -763,6 +773,7 @@ function nyttUrval(){
     från:'', till:'',
     riktningar:new Set(['mot']),
     endastKommande:false,
+    döljInställda:false,
     sök:'',
     doljKortlinjer:true,
     facetter:Object.fromEntries(FACETTER.map(f=>[f.nyckel, new Set()])),
@@ -2009,6 +2020,7 @@ function läsUrvalFrånUrl(sökdel, idag){
   const r = (p.get('r') || '').split(',').filter(k=>RIKTNINGAR[k]);
   if(r.length) u.riktningar = new Set(r);
   u.endastKommande = p.get('kommande') === '1';
+  u.döljInställda = p.get('installda') === '0';
   u.doljKortlinjer = p.get('kort') !== '0';
   u.sök = (p.get('q') || '').trim();
   FACETTER.forEach(f=>{
@@ -2030,6 +2042,7 @@ function urvalTillSökdel(u, idag){
   });
   if(!u.doljKortlinjer) p.set('kort','0');
   if(u.endastKommande) p.set('kommande','1');
+  if(u.döljInställda) p.set('installda','0');
   if(u.sök) p.set('q', u.sök);
   const text = p.toString();
   return text ? `?${text}` : '';
@@ -2103,6 +2116,10 @@ function kopplaKontroller(){
     URVAL.endastKommande = e.target.checked;
     rendera();
   });
+  document.getElementById('dolj-installda').addEventListener('change', e=>{
+    URVAL.döljInställda = e.target.checked;
+    rendera();
+  });
   let sökTimer = null;
   document.getElementById('sok-falt').addEventListener('input', e=>{
     clearTimeout(sökTimer);
@@ -2145,6 +2162,7 @@ function kopplaKontroller(){
       if(nyckel === 'kort') URVAL.doljKortlinjer = false;
       else if(nyckel === 'sok'){ URVAL.sök = ''; document.getElementById('sok-falt').value = ''; }
       else if(nyckel === 'kommande'){ URVAL.endastKommande = false; synkaKontroller(); }
+      else if(nyckel === 'installda'){ URVAL.döljInställda = false; synkaKontroller(); }
       else if(URVAL.facetter[nyckel]) URVAL.facetter[nyckel].delete(värde);
       rendera();
     } else if(t.id === 'rensa-filter'){
@@ -2187,6 +2205,7 @@ function synkaKontroller(){
     etikett.title = ensam ? 'Minst ett val måste vara ikryssat' : '';
   });
   document.getElementById('endast-kommande').checked = URVAL.endastKommande;
+  document.getElementById('dolj-installda').checked = URVAL.döljInställda;
   document.getElementById('sok-falt').value = URVAL.sök;
   const info = document.getElementById('period-info');
   if(info) info.textContent = DATUM_MIN && DATUM_MAX
@@ -2435,6 +2454,7 @@ function beräknaUrval(u = URVAL){
     o._händelseDatum = riktning === 'inkommande' ? o._arrDate : o._depDate;
     o._händelseSort = händelseSort(o);
     if(u.endastKommande && o.passerad) return;
+    if(u.döljInställda && o._status === 'installd') return;
     iPeriod.push(o);
   });
   const visade = iPeriod
@@ -2456,7 +2476,9 @@ function rendera(){
 
   const rubrik = riktningsRubrik();
   document.getElementById('filter-rubrik').textContent = `${rubrik} · ${periodText(URVAL.från, URVAL.till)}`;
-  document.getElementById('cnt-filter').textContent = `${visade.length} ${visade.length === 1 ? 'avgång' : 'avgångar'}`;
+  const antalInställda = visade.filter(o=>o._status === 'installd').length;
+  document.getElementById('cnt-filter').textContent = `${visade.length} ${visade.length === 1 ? 'avgång' : 'avgångar'}`
+    + (antalInställda ? ` · varav ${antalInställda} ${antalInställda === 1 ? 'inställd' : 'inställda'}` : '');
   const valda = RIKTNING_ORDNING.filter(k=>URVAL.riktningar.has(k));
   const sub = valda.length === 1 ? RIKTNINGAR[valda[0]].sub : 'sorterat på tidpunkten för vald händelse';
   document.getElementById('filter-sub').textContent = sub.charAt(0).toUpperCase() + sub.slice(1);
@@ -2563,11 +2585,23 @@ function renderaAktivaFilter(){
     chips.push('<span class="fchip neutral">Kortlinjer dolda <button type="button" data-ta-bort="kort:" aria-label="Visa kortlinjer">×</button></span>');
   if(URVAL.endastKommande)
     chips.push('<span class="fchip neutral">Passerade dolda <button type="button" data-ta-bort="kommande:" aria-label="Visa passerade avgångar">×</button></span>');
+  if(URVAL.döljInställda)
+    chips.push('<span class="fchip neutral">Inställda dolda <button type="button" data-ta-bort="installda:" aria-label="Visa inställda avgångar">×</button></span>');
   if(harFilter) chips.push('<button type="button" class="länk-knapp" id="rensa-filter">Rensa filter</button>');
   chips.push('<button type="button" class="kopiera-lank" id="kopiera-lank" title="Kopiera en länk som öppnar sidan med samma urval">&#128279; Kopiera länk till vyn</button>');
   document.getElementById('aktiva-filter').innerHTML = chips.join('');
   const antalAktiva = FACETTER.reduce((n,f)=>n + URVAL.facetter[f.nyckel].size, 0) + (URVAL.sök ? 1 : 0);
   document.getElementById('mobil-filterknapp').textContent = antalAktiva ? `Period och filter · ${antalAktiva} ${antalAktiva === 1 ? 'aktivt filter' : 'aktiva filter'}` : 'Period och filter';
+}
+
+// Rederiets status översatt till sidans etiketter: 'installd', 'forsenad' eller ''.
+const STATUS_TEXT = {installd:'Inställd', forsenad:'Försenad'};
+function radStatus(rad){
+  const s = String(rad?.status || '').trim();
+  if(!s) return '';
+  if(/cancel|inst[äa]ll|aflys|innstil|peruttu|odwo[łl]/i.test(s)) return 'installd';
+  if(/delay|f[öo]rsen|forsink/i.test(s)) return 'forsenad';
+  return '';
 }
 
 // Datakälla i klartext för filter och export.
@@ -2638,6 +2672,7 @@ function bygRad(rad, r, länk, depDatum = valdDat){
     _källtyp:källtypFör(rad, avgMeta),
     kategori:String(rad.kategori||'Passagerare').trim() || 'Passagerare',
     status:String(rad.status||'').trim(),
+    _status:radStatus(rad),
     trafikkommentar:String(rad.traffic_comment||'').trim(),
   };
 }
@@ -2645,6 +2680,10 @@ function bygRad(rad, r, länk, depDatum = valdDat){
 function bygTr(rad){
   const tr = document.createElement('tr');
   const state = tidsCellState(rad);
+  if(rad._status === 'installd') tr.classList.add('rad-installd');
+  const statusHtml = rad._status
+    ? `<span class="status-etikett status-${rad._status}">${esc(STATUS_TEXT[rad._status])}</span>`
+    : '';
 
   // Tider med veckodag
   const avKlass = ['tid'];
@@ -2657,8 +2696,10 @@ function bygTr(rad){
   if(state.ankDämpad){ anKlass.push('dämpad'); anCellKlass.push('dämpad'); }
   if(state.avgAktuellPasserad) avCellKlass.push('passerad-aktiv');
   if(state.ankAktuellPasserad) anCellKlass.push('passerad-aktiv');
-  const avTid = `<div class="${avCellKlass.join(' ')}"><span class="${avKlass.join(' ')}">${esc(rad.avgtid)}</span><span class="vtid-dag">${esc(rad.avVdag)}</span></div>`;
-  const anTid = `<div class="${anCellKlass.join(' ')}"><span class="${anKlass.join(' ')}">${esc(rad.anktid)}</span><span class="vtid-dag">${esc(rad.ankVdag)}</span></div>`;
+  const avStatus = rad._fetKolumn === 'ank' ? '' : statusHtml;
+  const anStatus = rad._fetKolumn === 'ank' ? statusHtml : '';
+  const avTid = `<div class="${avCellKlass.join(' ')}"><span class="${avKlass.join(' ')}">${esc(rad.avgtid)}</span><span class="vtid-dag">${esc(rad.avVdag)}</span>${avStatus}</div>`;
+  const anTid = `<div class="${anCellKlass.join(' ')}"><span class="${anKlass.join(' ')}">${esc(rad.anktid)}</span><span class="vtid-dag">${esc(rad.ankVdag)}</span>${anStatus}</div>`;
   const öfTid = `<span class="overfart">${esc(rad.överfart||'—')}</span>`;
 
   // Fartyg
@@ -2737,6 +2778,7 @@ function exportUrvalRader(u = URVAL, antal = visadeRader.length){
   });
   if(u.sök) rader.push(['Sökord', u.sök]);
   rader.push(['Passerade avgångar', u.endastKommande ? 'Dolda' : 'Visas']);
+  rader.push(['Inställda avgångar', u.döljInställda ? 'Dolda' : 'Visas (kolumnen Status)']);
   rader.push(['Antal avgångar', antal]);
   const nu = stockholmNu();
   rader.push(['Exporterad', `${dStr(nu.date)} ${minuterTillTid(nu.minuter)} från ${(typeof location !== 'undefined' && location.host) || 'farjor.axling.nu'}`]);
@@ -2759,7 +2801,7 @@ function exportValdLista(){
   const meta = exportUrvalRader();
   const huvud = [
     'Avg.datum','Veckodag','Riktning','Rederi','Avgångshamn','Avg.tid',
-    'Ankomsthamn','Ank.datum','Ank.tid','Fartyg','Överfart','Datakälla','Anmärkning','Källa'
+    'Ankomsthamn','Ank.datum','Ank.tid','Status','Fartyg','Överfart','Datakälla','Anmärkning','Källa'
   ];
   const data = visadeRader.map(r=>[
     r._depDate || '',
@@ -2771,6 +2813,7 @@ function exportValdLista(){
     r.ankhamn,
     r._arrDate || '',
     r.anktid === '—' ? '' : r.anktid,
+    STATUS_TEXT[r._status] || '',
     r.fartyg || '',
     r.överfart === '—' ? '' : (r.överfart || ''),
     r._källtyp || '',
@@ -2782,7 +2825,7 @@ function exportValdLista(){
   const sista = huvud.length - 1;
   ws['!cols'] = [
     {wch:12},{wch:9},{wch:22},{wch:18},{wch:16},{wch:9},
-    {wch:16},{wch:12},{wch:9},{wch:26},{wch:12},{wch:13},{wch:42},{wch:40}
+    {wch:16},{wch:12},{wch:9},{wch:10},{wch:26},{wch:12},{wch:13},{wch:42},{wch:40}
   ];
   ws['!merges'] = [{ s:{r:0,c:0}, e:{r:0,c:sista} }];
   ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:huvudRad,c:0}, e:{r:huvudRad+data.length,c:sista} }) };

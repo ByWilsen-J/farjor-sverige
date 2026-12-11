@@ -99,6 +99,44 @@ class FrontendUrvalTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
+class FrontendInstalldTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required')
+    def test_status_url_och_export(self):
+        result = kör_js('''
+        for(const s of ['Inställd','CANCELLED','Cancelled','Aflyst']) if(radStatus({status:s}) !== 'installd') throw new Error('inställd ' + s);
+        if(radStatus({status:'Försenad'}) !== 'forsenad' || radStatus({status:'Delayed'}) !== 'forsenad') throw new Error('försenad');
+        for(const s of ['', 'Arrived', 'Departed', 'TALLIED']) if(radStatus({status:s}) !== '') throw new Error('ska sakna etikett: ' + s);
+        const u = läsUrvalFrånUrl('?installda=0', '2026-12-08');
+        if(!u.döljInställda) throw new Error('installda=0 ska dölja');
+        if(urvalTillSökdel(u, '2026-12-08') !== '?installda=0') throw new Error('adress ' + urvalTillSökdel(u, '2026-12-08'));
+        if(läsUrvalFrånUrl('', '2026-12-08').döljInställda) throw new Error('standard ska visa inställda');
+        DATA = {meta:{}};
+        const eu = nyttUrval(); eu.från = eu.till = '2026-12-08';
+        const meta = Object.fromEntries(exportUrvalRader(eu, 3).filter(r=>r.length>1));
+        if(!/^Visas/.test(meta['Inställda avgångar'])) throw new Error('export ' + meta['Inställda avgångar']);
+        const rad = bygRad({rederi:'Color Line', avghamn:'Strömstad', ankhamn:'Sandefjord', avgtid:'13:30', anktid:'16:00', status:'Inställd'}, 'Color Line', '', new Date(2026,11,31));
+        if(rad._status !== 'installd') throw new Error('bygRad saknar status');
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required')
+    def test_inställd_rad_är_överstruken_med_etikett(self):
+        result = kör_js('''
+        const skapad = [];
+        globalThis.document = {createElement:()=>{const el={innerHTML:'', klasser:new Set(), classList:{add:c=>el.klasser.add(c)}}; skapad.push(el); return el;}};
+        const rad = {rederi:'Finnlines', avghamn:'Malmö', ankhamn:'Travemünde', avgtid:'22:00', anktid:'07:00', avVdag:'ONS', ankVdag:'TOR',
+                     fartyg:'', överfart:'9 h', _fetKolumn:'avg', _riktning:'utgaende', _status:'installd', status:'Inställd', anm:'Finnlines tidtabellsändring: No departures.'};
+        const tr = bygTr(rad);
+        if(!tr.klasser.has('rad-installd')) throw new Error('klass saknas');
+        if(!/status-etikett status-installd">Inställd</.test(tr.innerHTML)) throw new Error('etikett saknas');
+        const vanlig = bygTr(Object.assign({}, rad, {_status:'', status:''}));
+        if(vanlig.klasser.has('rad-installd') || /status-etikett/.test(vanlig.innerHTML)) throw new Error('vanlig rad fick inställd-markering');
+        const sen = bygTr(Object.assign({}, rad, {_status:'forsenad', status:'Försenad'}));
+        if(sen.klasser.has('rad-installd') || !/status-forsenad">Försenad</.test(sen.innerHTML)) throw new Error('försenad');
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 class HamnkodTests(unittest.TestCase):
     def test_alla_registrerade_hamnar_har_kod(self):
         import re
