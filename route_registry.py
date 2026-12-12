@@ -134,8 +134,10 @@ ACTIVE_ROUTES: tuple[RouteSource, ...] = (
     # Sverige-Finland / Åland
     *two_way("Wasaline", "Umeå", "Vasa", ("weekly_schedule", None, "https://www.wasaline.com/en/timetable/")),
     *two_way("Eckerö Linjen", "Eckerö", "Grisslehamn", ("weekly_schedule", None, "https://www.eckerolinjen.se/en/timetable")),
-    *two_way("Viking Line", "Stockholm", "Helsingfors", ("weekly_schedule", None, "https://www.sales.vikingline.com/find-trip/timetable/stockholm-helsinki/"), "Viking Protheus API gav 403 i lokal körning 2026-05-31; publicerad primärkälla är därför officiellt veckoschema."),
-    *two_way("Viking Line", "Stockholm", "Åbo", ("weekly_schedule", None, "https://www.sales.vikingline.com/find-trip/timetable/stockholm-turku/"), "Viking Protheus API gav 403 i lokal körning 2026-05-31; publicerad primärkälla är därför officiellt veckoschema."),
+    # 2026-12-12: Protheus API återverifierat (200 från GitHub Actions, samma
+    # tider och undantag som vikingline.se). Veckoschemat är reserv.
+    *two_way("Viking Line", "Stockholm", "Helsingfors", VIKING_API, "Officiellt veckoschema (vikingline.se, 01.10.2026–21.06.2027) används som reserv om API:t inte svarar."),
+    *two_way("Viking Line", "Stockholm", "Åbo", VIKING_API, "Officiellt veckoschema (vikingline.se, 01.09.2026–31.12.2027) används som reserv om API:t inte svarar."),
     *two_way("Tallink Silja", "Stockholm", "Helsingfors", TALLINK_API),
     *two_way("Tallink Silja", "Stockholm", "Åbo", TALLINK_API),
     *two_way("Tallink Silja", "Stockholm", "Tallinn", TALLINK_API),

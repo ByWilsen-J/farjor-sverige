@@ -56,6 +56,19 @@ def check_data(data, now=None, baseline=None, max_age_hours=48):
     for name, item in (refresh.items() if isinstance(refresh, dict) else []):
         if item.get("status") in {"empty", "error", "partial"}:
             warnings.append(f"{name}: {item.get('status')}; kontrollera reservkällans giltighet.")
+    tt_saved = refresh.get("TT-Line sparad tidtabell") if isinstance(refresh, dict) else None
+    if tt_saved and tt_saved.get("accepted_rows"):
+        try:
+            snapshot = json.loads((ROOT / "data" / "ttline_snapshot.json").read_text(encoding="utf-8"))
+            fetched = datetime.fromisoformat(str(snapshot["fetched_at"]).replace("Z", "+00:00"))
+            days_old = (now - fetched).total_seconds() / 86400
+            covered_to = date.fromisoformat(snapshot["date_to"])
+            if days_old > 21:
+                warnings.append(f"TT-Line: sparad tidtabell är {days_old:.0f} dagar gammal; förnya enligt docs/ttline-snapshot.md.")
+            if covered_to < today + timedelta(days=28):
+                warnings.append(f"TT-Line: sparad tidtabell räcker bara till {covered_to}; förnya enligt docs/ttline-snapshot.md.")
+        except (OSError, KeyError, ValueError, TypeError):
+            warnings.append("TT-Line: sparad tidtabell kunde inte läsas.")
     return errors, warnings
 
 

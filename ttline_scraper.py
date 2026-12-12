@@ -8,14 +8,16 @@ Returnerar samma format som övriga skrapare:
 """
 
 import html
+import json
 import logging
 import os
 import re
 import subprocess
 import tempfile
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
+from pathlib import Path
 from typing import Optional
 
 import requests
@@ -469,6 +471,88 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
             os.unlink(curl_cookie_path)
     log.info("Hämtade %d TT-Line-avgångar.", len(all_sailings))
     return all_sailings
+
+
+# ── Sparad officiell tidtabell ────────────────────────────────────────────────
+# Cloudflare svarar med en bot-utmaning ("cf-mitigated: challenge") på TT-Lines
+# HTML-sidor från GitHub Actions (verifierat 2026-12-12), så liveanropet ovan
+# får 403. Utmaningen kringgås inte. I stället läses en ögonblicksbild av samma
+# officiella livetidtabell, hämtad i en vanlig webbläsare. Den används bara när
+# liveanropet inte gav några rader. Förnya med docs/ttline-snapshot.md.
+SNAPSHOT_PATH = Path(__file__).resolve().parent / "data" / "ttline_snapshot.json"
+SNAPSHOT_URL = "https://www.ttline.com/en/freight/timetable/"
+SNAPSHOT_MAX_AGE_DAYS = 21
+
+
+class SailingBatch(list):
+    """Lista med avgångar plus vilka rutt-dagar som faktiskt kontrollerats."""
+
+    def __init__(self, rows=(), coverage=()):
+        super().__init__(rows)
+        self.coverage = list(coverage)
+
+
+def snapshot_age_days(snapshot: dict, now: datetime | None = None) -> float | None:
+    try:
+        fetched = datetime.fromisoformat(str(snapshot["fetched_at"]).replace("Z", "+00:00"))
+    except (KeyError, ValueError):
+        return None
+    now = now or datetime.now(timezone.utc)
+    return (now - fetched).total_seconds() / 86400
+
+
+def load_snapshot(date_from: date, date_to: date, path: Path = SNAPSHOT_PATH) -> SailingBatch:
+    try:
+        snapshot = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        log.warning("TT-Line: sparad tidtabell kunde inte läsas (%s)", exc)
+        return SailingBatch()
+    age = snapshot_age_days(snapshot)
+    if age is None:
+        log.warning("TT-Line: sparad tidtabell saknar giltig hämtningstid; används inte.")
+        return SailingBatch()
+    if age > SNAPSHOT_MAX_AGE_DAYS:
+        log.warning("TT-Line: sparad tidtabell är %.0f dagar gammal; förnya den (docs/ttline-snapshot.md).", age)
+    first = max(date_from, date.fromisoformat(snapshot["date_from"]))
+    last = min(date_to, date.fromisoformat(snapshot["date_to"]))
+    if last < first:
+        return SailingBatch()
+    fetched_day = str(snapshot["fetched_at"])[:10]
+    label = f"TT-Line tidtabell (hämtad {fetched_day})"
+    result = SailingBatch()
+    routes = set()
+    for row in snapshot.get("rows", []):
+        routes.add((row["avghamn"], row["ankhamn"]))
+        if not (first.isoformat() <= row["date"] <= last.isoformat()):
+            continue
+        result.append({
+            "date": row["date"],
+            "avghamn": row["avghamn"],
+            "ankhamn": row["ankhamn"],
+            "avgtid": row["avgtid"],
+            "ankomstdatum": row.get("ankomstdatum", ""),
+            "anktid": row.get("anktid", ""),
+            "fartyg": row.get("fartyg", ""),
+            "rederi": "TT-Line",
+            "kalla": snapshot.get("url", SNAPSHOT_URL),
+            "source_label": label,
+            "source_detail": SOURCE_DETAIL,
+            "source_type": "dynamic_schedule",
+            "status": "",
+            "traffic_comment": f"Från TT-Lines officiella tidtabell hämtad {fetched_day}; senare ändringar och förseningar syns inte.",
+        })
+    for avghamn, ankhamn in sorted(routes):
+        result.coverage.append({
+            "date_from": first.isoformat(),
+            "date_to": last.isoformat(),
+            "rederi": "TT-Line",
+            "avghamn": avghamn,
+            "ankhamn": ankhamn,
+            "source_type": "dynamic_schedule",
+            "source_detail": SOURCE_DETAIL,
+        })
+    log.info("TT-Line: %d avgångar från sparad tidtabell (%s–%s).", len(result), first, last)
+    return result
 
 
 if __name__ == "__main__":

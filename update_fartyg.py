@@ -376,7 +376,7 @@ def collect_source(name: str, fetch, start: date, end: date, statuses: dict) -> 
 
 SOURCE_DEFAULTS = {
     "Viking Line": {
-        "kalla": "https://www.sales.vikingline.com/find-trip/timetable/traffic-bulletin/",
+        "kalla": "https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
         "source_label": "Live-tidtabell",
         "source_detail": vl.SOURCE_DETAIL,
         "source_type": "dynamic_schedule",
@@ -679,28 +679,16 @@ def main():
     fresh_sailings: list[dict] = []
 
     def fetch_viking() -> list[dict]:
-        sailings = []
-        for offset in range(0, (dynamic_end - dynamic_start).days + 1, 7):
-            fd = dynamic_start + timedelta(days=offset)
-            for route_sailings in vl.fetch_all_routes(from_date=fd.isoformat()).values():
-                for row in route_sailings:
-                    sailings.append({
-                        "date": row["date"], "avghamn": row["pol"], "ankhamn": row["pod"],
-                        "avgtid": row["departure_time"], "anktid": row.get("arrival_time", ""),
-                        "ankomstdatum": row.get("arrival_date", ""), "fartyg": row["ship_name"],
-                        "rederi": "Viking Line", "kalla": row.get("kalla", ""),
-                        "source_label": row.get("source_label", ""),
-                        "source_detail": row.get("source_detail", ""),
-                        "source_type": row.get("source_type", ""),
-                        "status": row.get("availability", ""),
-                    })
-        return sailings
+        return vl.fetch_all(dynamic_start, dynamic_end)
 
-    if os.getenv("FERRY_ENABLE_VIKING_API", "").strip().lower() in {"1", "true", "yes"}:
-        fresh_sailings.extend(collect_source("Viking Line", fetch_viking, dynamic_start, dynamic_end, source_refresh))
+    # 2026-12-12: Viking Protheus API svarar 200 från GitHub Actions och
+    # stämmer med vikingline.se (inkl. jul- och underhållsundantag). Kan
+    # stängas av med FERRY_DISABLE_VIKING_API=1; veckoschemat är då reserv.
+    if os.getenv("FERRY_DISABLE_VIKING_API", "").strip().lower() in {"1", "true", "yes"}:
+        log.info("Viking Line API avstängt via FERRY_DISABLE_VIKING_API; veckoschemat används som reserv.")
+        source_refresh["Viking Line"] = {"status": "disabled", "reason": "Avstängt via FERRY_DISABLE_VIKING_API"}
     else:
-        log.info("Hoppar över Viking Line API; officiellt veckoschema är primärkälla tills API:t är återverifierat.")
-        source_refresh["Viking Line"] = {"status": "disabled", "reason": "Officiellt veckoschema används"}
+        fresh_sailings.extend(collect_source("Viking Line", fetch_viking, dynamic_start, dynamic_end, source_refresh))
 
     collectors = [
         ("Tallink Silja", lambda: tl.fetch_all(dynamic_start, dynamic_end)),
@@ -715,6 +703,17 @@ def main():
     for name, fetch in collectors:
         log.info("=== %s ===", name)
         fresh_sailings.extend(collect_source(name, fetch, dynamic_start, dynamic_end, source_refresh))
+
+    # TT-Lines liveanrop nekas av Cloudflare från GitHub Actions. Utan
+    # liverader används den sparade officiella tidtabellen; "TT-Line" står
+    # kvar som öppen livekälla i övervakningen.
+    if not source_refresh.get("TT-Line", {}).get("accepted_rows"):
+        log.info("=== TT-Line (sparad tidtabell) ===")
+        fresh_sailings.extend(collect_source(
+            "TT-Line sparad tidtabell",
+            lambda: ttline.load_snapshot(dynamic_start, dynamic_end),
+            dynamic_start, dynamic_end, source_refresh,
+        ))
 
     normalize_sailing_ports(cached_sailings)
     normalize_sailing_ports(fresh_sailings)

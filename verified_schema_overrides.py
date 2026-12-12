@@ -37,9 +37,13 @@ SUNDBUSSERNE_NOTE = (
     "gällande från 2026-03-20. Restiden anges till cirka 18 minuter."
 )
 
+TTLINE_TRA_2027_PDF = "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/1.-timetable_standard_2027_w.3_tt.pdf"
+
 TTLINE_ROUTE_SOURCES = {
-    ("Trelleborg", "Travemünde"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_tra.pdf",
-    ("Travemünde", "Trelleborg"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_tra.pdf",
+    # 2026-12-12: 2026-PDF:en var en sommartidtabell (v.28–33). Ersatt av
+    # standardtidtabell 2027 v.3–12 (länkad från ttline.com/en/freight/routes/travemunde-trelleborg).
+    ("Trelleborg", "Travemünde"): TTLINE_TRA_2027_PDF,
+    ("Travemünde", "Trelleborg"): TTLINE_TRA_2027_PDF,
     ("Trelleborg", "Świnoujście"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_swi.pdf",
     ("Świnoujście", "Trelleborg"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_swi.pdf",
     ("Travemünde", "Karlshamn"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026-karcon.pdf",
@@ -48,9 +52,21 @@ TTLINE_ROUTE_SOURCES = {
 }
 
 TTLINE_ROUTE_VALIDITY = {
+    # Standardtidtabell 2027 gäller v.3–12. V.52–53 2026 och v.1–2 2027 är
+    # helgtidtabell som bara finns i livetidtabellen (data/ttline_snapshot.json).
+    ("Trelleborg", "Travemünde"): ("2027-01-18", "2027-03-28"),
+    ("Travemünde", "Trelleborg"): ("2027-01-18", "2027-03-28"),
     ("Travemünde", "Karlshamn"): ("2026-01-01", "2026-12-31"),
     ("Karlshamn", "Travemünde"): ("2026-01-01", "2026-12-31"),
     ("Rostock", "Karlshamn"): ("2026-01-01", "2026-12-31"),
+}
+
+TTLINE_ROUTE_DETAILS = {
+    ("Travemünde", "Karlshamn"): "TT-Line Standard Timetable 2026 Karlshamn Routes",
+    ("Karlshamn", "Travemünde"): "TT-Line Standard Timetable 2026 Karlshamn Routes",
+    ("Rostock", "Karlshamn"): "TT-Line Standard Timetable 2026 Karlshamn Routes",
+    ("Trelleborg", "Travemünde"): "TT-Line Standard Timetable 2027 v.3–12",
+    ("Travemünde", "Trelleborg"): "TT-Line Standard Timetable 2027 v.3–12",
 }
 
 TTLINE_ROUTE_FLEETS = {
@@ -66,23 +82,24 @@ TTLINE_ROUTE_FLEETS = {
 }
 
 TTLINE_ROUTE_TIMETABLES = {
+    # TT-Line Standard Timetable 2027, Travemünde–Trelleborg v.v., v.3–12.
     ("Trelleborg", "Travemünde"): {
         "Mån": [("16:00", "00:45+1"), ("22:00", "07:30+1")],
-        "Tis": [("09:30", "20:15"), ("16:00", "00:45+1"), ("22:00", "07:00+1")],
-        "Ons": [("06:30", "14:15"), ("09:30", "20:15"), ("13:00", "22:30"), ("16:00", "00:45+1"), ("22:00", "07:00+1")],
+        "Tis": [("09:30", "19:30"), ("16:15", "01:00+1"), ("22:00", "07:00+1")],
+        "Ons": [("06:15", "14:00"), ("09:30", "19:30"), ("12:30", "21:45"), ("16:00", "00:45+1"), ("22:00", "07:00+1")],
         "Tor": [("09:30", "20:15"), ("16:00", "01:00+1"), ("22:30", "07:15+1")],
-        "Fre": [("09:30", "20:15"), ("16:00", "00:45+1"), ("22:00", "07:45+1")],
-        "Lör": [("10:00", "20:00"), ("22:00", "08:15+1")],
-        "Sön": [("16:00", "01:00+1"), ("23:15", "08:15+1")],
+        "Fre": [("09:30", "19:30"), ("16:00", "00:45+1"), ("22:00", "07:15+1")],
+        "Lör": [("10:00", "20:15"), ("22:00", "08:30+1")],
+        "Sön": [("15:30", "00:30+1"), ("21:30", "06:30+1")],
     },
     ("Travemünde", "Trelleborg"): {
-        "Mån": [("03:00", "11:45"), ("10:30", "21:30"), ("22:00", "07:00+1")],
-        "Tis": [("02:30", "11:15"), ("09:30", "19:30"), ("22:00", "07:00+1")],
-        "Ons": [("02:30", "11:15"), ("09:30", "19:30"), ("15:30", "23:00"), ("22:00", "07:00+1")],
-        "Tor": [("01:00", "14:40"), ("02:30", "11:15"), ("09:30", "19:30"), ("15:15", "22:45"), ("22:00", "07:00+1")],
-        "Fre": [("03:00", "11:45"), ("09:30", "19:30"), ("22:30", "07:45+1")],
-        "Lör": [("02:30", "11:15"), ("10:00", "20:00"), ("22:00", "09:15+1")],
-        "Sön": [("01:00", "09:15"), ("21:30", "06:15+1")],
+        "Mån": [("03:00", "11:45"), ("10:15", "21:30"), ("22:00", "07:00+1")],
+        "Tis": [("02:45", "11:30"), ("09:30", "19:30"), ("22:00", "07:00+1")],
+        "Ons": [("02:45", "11:30"), ("09:30", "19:30"), ("15:30", "23:00"), ("22:00", "07:00+1")],
+        "Tor": [("02:45", "11:30"), ("09:30", "19:15"), ("15:00", "22:30"), ("22:00", "06:45+1")],
+        "Fre": [("02:45", "11:30"), ("09:30", "19:30"), ("22:30", "07:15+1")],
+        "Lör": [("02:45", "11:30"), ("09:30", "20:15"), ("22:00", "09:15+1")],
+        "Sön": [("01:00", "09:15"), ("21:15", "06:00+1")],
     },
     ("Trelleborg", "Świnoujście"): {
         "Mån": [("07:45", "14:00"), ("23:55", "07:00+1")],
@@ -400,7 +417,7 @@ def _build_ttline_rows() -> list[dict]:
     for (avghamn, ankhamn), weekday_map in TTLINE_ROUTE_TIMETABLES.items():
         source_url = TTLINE_ROUTE_SOURCES[(avghamn, ankhamn)]
         validity = TTLINE_ROUTE_VALIDITY.get((avghamn, ankhamn), ("", ""))
-        source_detail = "TT-Line Standard Timetable 2026 Karlshamn Routes" if validity[0] else ""
+        source_detail = TTLINE_ROUTE_DETAILS.get((avghamn, ankhamn), "")
         fleet = TTLINE_ROUTE_FLEETS.get((avghamn, ankhamn), "")
         for veckodag, sailings in weekday_map.items():
             for avgtid, anktid in sailings:

@@ -22,8 +22,10 @@ import base64
 import json
 import logging
 import sys
-from datetime import date
+import time
+from datetime import date, datetime, timedelta
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -57,6 +59,25 @@ ROUTES = [
     ("STO", "TKU"),
     ("TKU", "STO"),
 ]
+
+OPERATOR = "Viking Line"
+# Officiella tidtabellssidor (samma data som API:t; länkas från sajten).
+TIMETABLE_PAGES = {
+    frozenset({"STO", "HEL"}): "https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
+    frozenset({"STO", "TKU"}): "https://www.sales.vikingline.com/timetable/stockholm-turku/",
+}
+# "OTHER" används av API:t för turer som inte går i ordinarie linjetrafik:
+# julkryssningar, underhållsdagar och redan avgångna turer. Verifierat
+# 2026-12-12 mot tidtabellssidornas "Planned changes in the timetable".
+NON_REGULAR_AVAILABILITY = {"OTHER"}
+
+
+class SailingBatch(list):
+    """Lista med avgångar plus vilka rutt-dagar API:t faktiskt svarat för."""
+
+    def __init__(self, rows=(), coverage=()):
+        super().__init__(rows)
+        self.coverage = list(coverage)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -196,6 +217,101 @@ def fetch_all_routes(from_date=None):
         log.info("  %d avganger hittade.", len(sailings))
         results[label] = sailings
     return results
+
+
+PORT_TZ = {"STO": "Europe/Stockholm", "KAP": "Europe/Stockholm"}
+
+
+def already_departed(s: dict, dep: str, now: datetime | None = None) -> bool:
+    tz = ZoneInfo(PORT_TZ.get(dep, "Europe/Helsinki"))
+    now = now or datetime.now(tz)
+    try:
+        departure = datetime.fromisoformat(f"{s['date']}T{s['departure_time'][:5]}").replace(tzinfo=tz)
+    except (KeyError, ValueError):
+        return False
+    return departure <= now.astimezone(tz)
+
+
+def to_update_rows(sailings: list, dep: str, arr: str, now: datetime | None = None) -> list[dict]:
+    """Gör om API-rader till update_fartyg-format och tar bort icke-ordinarie turer."""
+    rows = []
+    for s in sailings:
+        availability = str(s.get("availability") or "").upper()
+        # Redan avgångna turer får också OTHER; de behålls så att dagens
+        # lista inte tappar morgonens avgång.
+        if availability in NON_REGULAR_AVAILABILITY and not already_departed(s, dep, now):
+            continue
+        rows.append({
+            "date": s["date"],
+            "avghamn": s["pol"],
+            "ankhamn": s["pod"],
+            "avgtid": s["departure_time"][:5],
+            "anktid": (s.get("arrival_time") or "")[:5],
+            "ankomstdatum": s.get("arrival_date", ""),
+            "fartyg": s["ship_name"],
+            "rederi": OPERATOR,
+            "kalla": TIMETABLE_PAGES.get(frozenset({dep, arr}), BASE_URL),
+            "source_label": "Live-tidtabell",
+            "source_detail": SOURCE_DETAIL,
+            "source_type": "dynamic_schedule",
+            "status": "",
+        })
+    return rows
+
+
+def coverage_periods(days: list[str], dep: str, arr: str) -> list[dict]:
+    periods: list[dict] = []
+    for ds in sorted(set(days)):
+        day = date.fromisoformat(ds)
+        if periods and date.fromisoformat(periods[-1]["date_to"]) + timedelta(days=1) == day:
+            periods[-1]["date_to"] = ds
+            continue
+        periods.append({
+            "date_from": ds,
+            "date_to": ds,
+            "rederi": OPERATOR,
+            "avghamn": PORT_NAMES[dep],
+            "ankhamn": PORT_NAMES[arr],
+            "source_type": "dynamic_schedule",
+            "source_detail": SOURCE_DETAIL,
+        })
+    return periods
+
+
+def fetch_all(date_from: date | None = None, date_to: date | None = None) -> SailingBatch:
+    """Hämtar alla fyra riktningar vecka för vecka.
+
+    Varje datum i API:ts dateHits räknas som kontrollerat, även när det saknar
+    avgångar (t.ex. underhåll), så att veckoschemat inte fyller i inställda dagar.
+    """
+    today = datetime.now(ZoneInfo("Europe/Stockholm")).date()
+    start = max(date_from or today, today)
+    end = date_to or (start + timedelta(days=92))
+    result = SailingBatch()
+    seen: set[tuple[str, str, str, str]] = set()
+    for dep, arr in ROUTES:
+        label = f"{dep}->{arr}"
+        checked_days: list[str] = []
+        current = start
+        while current <= end:
+            data = fetch_week(current.isoformat(), dep, arr)
+            current += timedelta(days=7)
+            if data is None or not validate_response(data, label):
+                continue
+            for hit in data["result"]["dateHits"]:
+                ds = str(hit.get("date") or "")
+                if start.isoformat() <= ds <= end.isoformat():
+                    checked_days.append(ds)
+            sailings = [s for s in extract_sailings(data, dep, arr) if start.isoformat() <= s["date"] <= end.isoformat()]
+            for row in to_update_rows(sailings, dep, arr):
+                key = (row["date"], row["avghamn"], row["ankhamn"], row["avgtid"])
+                if key not in seen:
+                    seen.add(key)
+                    result.append(row)
+            time.sleep(0.2)
+        result.coverage.extend(coverage_periods(checked_days, dep, arr))
+        log.info("Viking Line %s: %d dagar kontrollerade", label, len(set(checked_days)))
+    return result
 
 
 # ── CLI ────────────────────────────────────────────────────────────────────────
