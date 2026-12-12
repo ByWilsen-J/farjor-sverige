@@ -1,0 +1,40 @@
+name: Diagnos livekällor (tillfällig)
+on:
+  push:
+    branches: [diag/livekallor]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Testa Viking Line API och TT-Line
+        shell: python
+        run: |
+          import base64, json, requests
+          UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          def show(label, r):
+              h = {k: v for k, v in r.headers.items() if k.lower() in ("server", "cf-mitigated", "cf-ray", "content-type")}
+              print(label, r.status_code, h, r.text[:200].replace("\n", " "))
+          p = {"searchDate": "2026-12-21", "departurePort": "STO", "arrivalPort": "HEL", "numberOfAdults": 1,
+               "childrenAges": [], "vehicle": {"code": "NONE", "quantity": 1}, "club": "NONE"}
+          u = "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en/search-ferry/week/" + base64.b64encode(json.dumps(p, separators=(",", ":")).encode()).decode()
+          for hdr in ({"Accept": "application/json"}, {"Accept": "application/json", "User-Agent": UA}):
+              try:
+                  r = requests.get(u, headers=hdr, timeout=20)
+                  show("VIKING API " + str(list(hdr)), r)
+                  if r.ok:
+                      j = r.json()
+                      print("  dagar:", [(d["date"], len(d.get("hits", []))) for d in j["result"]["dateHits"]])
+              except Exception as e:
+                  print("VIKING API fel", e)
+          for url in ["https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
+                      "https://www.ttline.com/en/freight/timetable/",
+                      "https://www.ttline.com/en/timetables/",
+                      "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_tra.pdf"]:
+              try:
+                  show(url, requests.get(url, headers={"User-Agent": UA}, timeout=20))
+              except Exception as e:
+                  print(url, "fel", e)
