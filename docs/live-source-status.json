@@ -1,10 +1,10 @@
 {
-  "assessed_at": "2026-12-13T20:25:42+00:00",
+  "assessed_at": "2026-12-14T23:31:25+00:00",
   "issues": [
     {
       "source": "TT-Line",
       "status": "empty",
-      "checked_at": "2026-12-13T20:25:21Z",
+      "checked_at": "2026-12-14T23:30:55Z",
       "reason": "Ingen fullständigt godkänd livehämtning; fortsatt felsökning behövs."
     }
   ]
