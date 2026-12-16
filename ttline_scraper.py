@@ -538,6 +538,8 @@ def load_snapshot(date_from: date, date_to: date, path: Path = SNAPSHOT_PATH) ->
             "source_label": label,
             "source_detail": SOURCE_DETAIL,
             "source_type": "dynamic_schedule",
+            # Sparad ögonblicksbild, inte livehämtning.
+            "is_live": False,
             "status": "",
             "traffic_comment": f"Från TT-Lines officiella tidtabell hämtad {fetched_day}; senare ändringar och förseningar syns inte.",
         })

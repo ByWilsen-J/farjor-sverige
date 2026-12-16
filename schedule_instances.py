@@ -250,6 +250,8 @@ def make_schema_instance(row: dict, dep_date: date) -> dict:
         "traffic_comment": "",
         "template_id": row.get("id"),
     }
+    if row.get("preliminar"):
+        instance["preliminar"] = True
     if instance["nasta_dag"] and parse_time_minutes(instance["anktid"]) is not None:
         instance["ankomstdatum"] = (dep_date + timedelta(days=1)).isoformat()
     instance["id"] = instance_id(instance)

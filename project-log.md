@@ -16,6 +16,10 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 
 ## Senaste ändringar
 
+- 2026-12-16 (sent): Åtgärder efter månadskollens testkörning (Jane bad om rättning och direkt publicering).
+  - **DFDS Karlshamn–Klaipėda reservschema:** de gamla raderna (19:00 från Karlshamn, 21:00 från Klaipėda, varje dag) stämde varken med DFDS PDF Schedule-KLJ-KAN-2026 eller med DFDS API. Ersatta med veckomönstret som återkommer i DFDS API för 30/11 2026–23/1 2027 (9 avgångar per vecka och riktning, ingen avgång fredagar från Klaipėda), se `DFDS_ROUTE_TIMETABLES` i `verified_schema_overrides.py`. PDF:en har samma mönster men delvis äldre tider och fartyg (Optima Seaways i stället för Ciudad de Valencia), så API-mönstret valdes (Janes beslut). Raderna används bara efter API:ts horisont och är märkta preliminära (`preliminar` i veckoschemat räknas i `meta.preliminara_avgangar`). Länk: DFDS ruttsida för Klaipėda–Karlshamn. Öppet: byt till DFDS 2027-tidtabell när den publiceras.
+  - **TT-Line sparad tidtabell:** raderna från `data/ttline_snapshot.json` fick `is_live: true` som standard. Nu `is_live: false`. Påverkar inte sidans visning (flaggan används bara i datan). TT-Line live är fortfarande öppen: Cloudflare-utmaningen kringgås inte; en godkänd åtkomstväg (t.ex. fråga TT-Line Freight) behövs.
+
 - 2026-12-16 (kväll): Luckvarningen omfattar nu alla luckor, inte bara när en linjes data tar slut (Jane ville bli uppmärksammad på glapp). En lucka är en period utan avgångar som är minst 7 dagar och minst 2,5 gånger linjens vanliga avstånd mellan avgångsdagar, i början (t.ex. TT-Line Trelleborg–Travemünde före 12/12), mitt i (Eckerö 7–28/1) eller slutet av datan (Polferries Gdańsk–Karlshamn efter 10/1). Gul ruta ovanför tabellen för luckor i vald period och urval, och nytt sidopanelkort "Luckor i tidtabellerna" med alla luckor från idag, sorterat per rederi. Texten säger att det kan vara uppehåll (jul, varvsbesök) eller opublicerad tidtabell.
 
 - 2026-12-16: Översyn (Jane bad om översyn, rättning och publicering utan förhandsfråga).

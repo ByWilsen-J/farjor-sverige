@@ -303,6 +303,10 @@ def mark_beyond_annual_timetables(instances_by_date: dict[str, list[dict]]) -> d
         for inst in entries or []:
             if str(inst.get("source_type") or "") != "weekly_schedule":
                 continue
+            if inst.get("preliminar"):
+                # Reservschema som redan är märkt preliminärt i veckoschemat.
+                counts[normalize_operator(inst.get("rederi"))] += 1
+                continue
             found = ANNUAL_PDF_YEAR.search(str(inst.get("kalla") or ""))
             if not found or int(found.group(1)) >= int(ds[:4]):
                 continue

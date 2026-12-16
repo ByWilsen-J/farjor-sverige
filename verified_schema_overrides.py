@@ -186,6 +186,37 @@ STENA_ROUTE_TIMETABLES = {
     },
 }
 
+DFDS_KLAIPEDA_SOURCE = "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn"
+DFDS_KLAIPEDA_DETAIL = "Veckomönster ur DFDS timetable API, december 2026–januari 2027"
+DFDS_KLAIPEDA_NOTE = (
+    "Preliminär: veckomönster härlett 2026-12-16 ur DFDS timetable API (avgångar december 2026–"
+    "januari 2027), används bara efter API:ts horisont. DFDS PDF Schedule-KLJ-KAN-2026 har samma "
+    "veckomönster men delvis äldre tider och fartyg. Fartyg varierar (DFDS och TT-Line i samtrafik)."
+)
+
+# 2026-12-16: ersätter tidigare reservrader 19:00 (från Karlshamn) och 21:00 (från
+# Klaipėda) varje dag, som inte stämde med vare sig DFDS PDF eller DFDS API.
+# Mönstret är det som återkommer i API-svaret för veckorna 30/11–23/1.
+DFDS_ROUTE_TIMETABLES = {
+    ("Karlshamn", "Klaipėda"): {
+        "Mån": [("18:00", "09:30+1")],
+        "Tis": [("19:00", "09:30+1")],
+        "Ons": [("18:00", "09:30+1"), ("20:00", "11:30+1")],
+        "Tor": [("19:00", "09:30+1")],
+        "Fre": [("18:00", "09:45+1"), ("20:00", "10:30+1")],
+        "Lör": [("19:00", "10:30+1")],
+        "Sön": [("17:00", "09:30+1")],
+    },
+    ("Klaipėda", "Karlshamn"): {
+        "Mån": [("21:00", "09:30+1")],
+        "Tis": [("19:00", "08:30+1"), ("21:30", "10:30+1")],
+        "Ons": [("20:00", "09:15+1")],
+        "Tor": [("18:00", "08:30+1"), ("20:00", "10:00+1")],
+        "Lör": [("20:00", "10:30+1")],
+        "Sön": [("17:30", "06:30+1"), ("20:00", "09:00+1")],
+    },
+}
+
 FINNLINES_ROUTE_SOURCES = {
     ("Malmö", "Świnoujście"): "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/",
     ("Świnoujście", "Malmö"): "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/",
@@ -362,6 +393,7 @@ def override_route_keys() -> set[tuple[str, str, str]]:
     route_keys = {("TT-Line", avghamn, ankhamn) for avghamn, ankhamn in TTLINE_ROUTE_TIMETABLES}
     route_keys.update({("Stena Line", avghamn, ankhamn) for avghamn, ankhamn in STENA_ROUTE_TIMETABLES})
     route_keys.update({("Finnlines", avghamn, ankhamn) for avghamn, ankhamn in FINNLINES_ROUTE_TIMETABLES})
+    route_keys.update({("DFDS", avghamn, ankhamn) for avghamn, ankhamn in DFDS_ROUTE_TIMETABLES})
     route_keys.update({
         ("Wasaline", "Umeå", "Vasa"), ("Wasaline", "Vasa", "Umeå"),
         ("Eckerö Linjen", "Grisslehamn", "Eckerö"), ("Eckerö Linjen", "Eckerö", "Grisslehamn"),
@@ -476,6 +508,19 @@ def _build_stena_rows() -> list[dict]:
             for avgtid, anktid in sailings:
                 note = STENA_ROUTE_NOTES.get((avghamn, ankhamn), STENA_NYVE_NOTE)
                 rows.append(_make_row("Stena Line", avghamn, ankhamn, veckodag, avgtid, anktid, source_url, note))
+    return rows
+
+
+def _build_dfds_rows() -> list[dict]:
+    rows: list[dict] = []
+    for (avghamn, ankhamn), weekday_map in DFDS_ROUTE_TIMETABLES.items():
+        for veckodag, sailings in weekday_map.items():
+            for avgtid, anktid in sailings:
+                row = _make_row("DFDS", avghamn, ankhamn, veckodag, avgtid, anktid,
+                                DFDS_KLAIPEDA_SOURCE, DFDS_KLAIPEDA_NOTE,
+                                source_detail=DFDS_KLAIPEDA_DETAIL)
+                row["preliminar"] = True
+                rows.append(row)
     return rows
 
 
@@ -683,6 +728,7 @@ def apply_verified_schema_overrides(schema: list[dict]) -> list[dict]:
         preserved
         + _build_ttline_rows()
         + _build_stena_rows()
+        + _build_dfds_rows()
         + _build_finnlines_rows()
         + _build_polsca_trelleborg_rows()
         + _build_polsca_gdansk_karlshamn_rows()

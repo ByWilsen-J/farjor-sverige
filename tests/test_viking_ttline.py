@@ -77,6 +77,10 @@ class TTLineSnapshotTests(unittest.TestCase):
         route = ACTIVE_BY_ROUTE[("TT-Line", "Trelleborg", "Travemünde")]
         self.assertTrue(source_matches(batch[0], route))
         self.assertIn("hämtad", batch[0]["source_label"])
+        # Sparad ögonblicksbild ska inte märkas som live (granskning 2026-12-16).
+        self.assertFalse(batch[0]["is_live"])
+        from schedule_instances import make_dynamic_instance
+        self.assertFalse(make_dynamic_instance(batch[0])["is_live"])
         days = coverage_route_days(batch.coverage, date(2026, 12, 20), date(2027, 3, 1))
         # Julafton saknar avgång i bilden och ska därför inte fyllas med veckoschema.
         self.assertIn(("2026-12-24", "TT-Line", "Trelleborg", "Travemünde"), days)
