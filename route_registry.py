@@ -300,7 +300,7 @@ def iter_sweden_instances(instances_by_date: dict[str, list[dict]]) -> Iterable[
                 yield inst
 
 
-def dense_coverage_period(departure_days: list[str], earliest: date, max_gap_days: int = 7) -> tuple[str, str] | None:
+def dense_coverage_period(departure_days: list[str], earliest: date, max_gap_days: int = 10) -> tuple[str, str] | None:
     """Perioden där en källas avgångar är sammanhängande nog att räknas som täckning.
 
     Används för källor som bara anger avgångar (DFDS, Stena Freight): en dag utan
@@ -309,6 +309,10 @@ def dense_coverage_period(departure_days: list[str], earliest: date, max_gap_day
     svaret) och slutar vid sista avgången före första uppehåll på minst
     `max_gap_days` dagar. Längre fram kan svaret vara glest eftersom avgångar
     ännu inte lagts in, och där får reservschemat fortsätta gälla.
+
+    10 dagar: juluppehåll är upp till 7 dagar (Kapellskär→Paldiski 23/12–30/12
+    2026 enligt DFDS julschema) och ska täckas; glesa framtida svar har haft
+    uppehåll på 16 dagar (Klaipėda→Karlshamn 10/1–26/1 2027).
     """
     days = sorted({d for d in departure_days if d >= earliest.isoformat()})
     if not days:
