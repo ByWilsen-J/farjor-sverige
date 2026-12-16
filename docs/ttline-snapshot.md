@@ -90,8 +90,6 @@ webbläsaren. Den förs därför över i kompakt form, i delar, och kontrolleras
 5. **Återskapa exporten i molnmiljön** utanför repot:
    `python3 ttline_export_rebuild.py del1.txt del2.txt … --sha256 <summa från sidan> -o ttline-export.json`
    Skriptet kontrollerar summan, att alla nio riktningar finns och att varje rad är giltig.
-   *Skriptet ligger 2026-12-16 ännu bara i Janes Claude-mapp på Macen och läggs in i repots
-   rot (bredvid `ttline_snapshot_build.py`) när det har granskats.*
    Kör sedan `ttline_snapshot_build.py` som vanligt.
 
 Kända fartygskoder finns i skriptet (AK, HF, MP, ND, NH, PP, RH, TB, TS, TT = Kombi-Schiffe).
