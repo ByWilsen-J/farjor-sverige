@@ -51,6 +51,58 @@ a.download = 'ttline-export.json'; a.click();
 
 Passagerar- och fraktläget gav samma avgångar vid kontroll 2026-12-12; fraktläget används.
 
+## Schemalagd förnyelse (från 2027-01-01)
+
+Två schemalagda Claude-uppgifter, den 1:a och 15:e varje månad:
+
+1. **"TT-Line: exportera tidtabell (Mac)"**, kl. 19.47 på Janes Mac. Kör exporten i den
+   inbyggda webbläsaren (ingen kringgång av Cloudflare; vid utmaning avbryts körningen med
+   avisering), för över den enligt avsnittet nedan och sparar `ttline-export.json` i Dropbox
+   `/10_Claude_Project_Files/Farjor-Sverige/ttline-export/ttline-export_ÅÅÅÅ-MM-DD.json`
+   (eller uppdelad i `.partN.json` plus `.sha256`). Den körningen kan inte pusha.
+2. **"TT-Line: bygg och pusha tidtabell"**, kl. 21.17 i molnet med repot kopplat. Hämtar
+   exporten från Dropbox, kontrollerar SHA-256, kör `ttline_snapshot_build.py` och
+   `check_route_coverage.py` och pushar `data/ttline_snapshot.json` plus en rad i
+   `project-log.md` till main. Saknas exporten eller avviker datan skickas en avisering i
+   stället.
+
+Första fullständiga körning: 2026-12-16 (manuell). 1 317 avgångar, 2026-12-16–2027-03-19.
+
+## Överföring från webbläsaren till molnmiljön (schemalagd körning)
+
+Exporten (~120 kB) är för stor för att föras över i ett stycke från den inbyggda
+webbläsaren. Den förs därför över i kompakt form, i delar, och kontrolleras med SHA-256.
+
+1. **Kör exportskriptet i bakgrunden.** Lägg resultatet i `window.__tt` (`{done, n, err, out}`)
+   i stället för att ladda ner en fil, och kontrollera `done` och `n` med några minuters
+   mellanrum (423 anrop, ca 4 min). Avbryt vid svar som inte är 200 (`if (!resp.ok) throw …`).
+2. **Ta bort exakta dubbletter per riktning.** Svaret täcker dagen före och efter, så
+   ungefär en tredjedel av raderna förekommer två gånger. (`ttline_snapshot_build.py` tar
+   också bort dubbletter, men steget minskar mängden som ska föras över.)
+3. **Koda kompakt i sidan.** En rubrikrad per riktning, `#TRA;TRE|Travemünde - Trelleborg`,
+   och sedan en rad per avgång: `MMDDHHMM` för avgång, `MMDDHHMM` för ankomst och fartygets
+   kod, t.ex. `1216220012170700NH`. Vid `Old: … New: …` används Old-tiden, som i
+   `ttline_snapshot_build.py`. Statusfältet tas inte med, eftersom bygget inte använder det.
+   Räkna ut SHA-256 för hela texten och spara den i `window.__ttc`.
+4. **Hämta texten i delar** om ca 12 700 tecken (`window.__ttc.slice(…)`), tillsammans med
+   SHA-256 för varje del. Spara delarna som filer i molnmiljön och kontrollera dem med
+   `sha256sum`, både var för sig och sammanslagna. Fortsätt bara om alla summor stämmer.
+5. **Återskapa exporten i molnmiljön** utanför repot:
+   `python3 ttline_export_rebuild.py del1.txt del2.txt … --sha256 <summa från sidan> -o ttline-export.json`
+   Skriptet kontrollerar summan, att alla nio riktningar finns och att varje rad är giltig.
+   *Skriptet ligger 2026-12-16 ännu bara i Janes Claude-mapp på Macen och läggs in i repots
+   rot (bredvid `ttline_snapshot_build.py`) när det har granskats.*
+   Kör sedan `ttline_snapshot_build.py` som vanligt.
+
+Kända fartygskoder finns i skriptet (AK, HF, MP, ND, NH, PP, RH, TB, TS, TT = Kombi-Schiffe).
+En okänd kod stoppar återskapandet. Lägg då till en rad `!KOD=Fartygsnamn` först i den
+kompakta texten, med namnet från sidans `abbr`-titel.
+
+Oprövat (2026-12-16): om exportskriptet hinner klart inom ett enda verktygsanrop; det kördes
+i bakgrunden direkt. `ttline_export_rebuild.py` har testats mot kvällens överföring (byte för
+byte samma export, samma 1 317 avgångar) men ännu inte i en schemalagd körning från början
+till slut.
+
 ## Reservschema
 
 Om bilden saknas används veckoschemat i `verified_schema_overrides.py`. För Trelleborg ↔
