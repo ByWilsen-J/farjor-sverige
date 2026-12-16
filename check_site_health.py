@@ -24,7 +24,31 @@ def route_counts(data, today):
     return Counter(route_key_from_instance(row) for day, rows in data.get("avgangsinstanser", {}).items() if today.isoformat() <= day <= end.isoformat() for row in rows)
 
 
-def check_data(data, now=None, baseline=None, max_age_hours=48):
+APPROVED_DROPS_PATH = ROOT / "docs" / "godkanda-tapp.json"
+
+
+def approved_drops(today, path=APPROVED_DROPS_PATH):
+    """Granskade, avsiktliga tapp som inte ska stoppa publiceringen.
+
+    Varje post gäller en linje (rederi, avgångshamn, ankomsthamn) från
+    `galler_fran` till och med `galler_till` och ska ha ett skäl. Efter första lyckade publiceringen är
+    det nya antalet baslinje, så posterna behöver bara gälla någon dag.
+    """
+    try:
+        entries = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    approved = set()
+    for item in entries if isinstance(entries, list) else []:
+        try:
+            if item.get("skal") and date.fromisoformat(item["galler_fran"]) <= today <= date.fromisoformat(item["galler_till"]):
+                approved.add((item["rederi"], item["avghamn"], item["ankhamn"]))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+    return approved
+
+
+def check_data(data, now=None, baseline=None, max_age_hours=48, approved=None):
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(ZoneInfo("Europe/Stockholm")).date()
     errors, warnings = [], []
@@ -45,9 +69,13 @@ def check_data(data, now=None, baseline=None, max_age_hours=48):
     counts = route_counts(data, today)
     if not counts:
         errors.append("Inga avgångsinstanser för idag/kommande 14 dagar.")
+    approved = approved_drops(today) if approved is None else approved
     for key, old in route_counts(baseline or {}, today).items():
         current = counts[key]
         if (old > 0 and current == 0) or (old >= 10 and current < old * 0.5):
+            if key in approved:
+                warnings.append(f"Granskat tapp för {' / '.join(key)}: {old} → {current} avgångar kommande 14 dagar (docs/godkanda-tapp.json).")
+                continue
             errors.append(f"Kraftigt tapp för {' / '.join(key)}: {old} → {current} avgångar kommande 14 dagar. Kräver granskning.")
     refresh = meta.get("source_refresh", {})
     entries = list(refresh.values()) if isinstance(refresh, dict) else refresh

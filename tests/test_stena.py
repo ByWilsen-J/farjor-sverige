@@ -6,11 +6,15 @@ from unittest import mock
 import stena_line_scraper as stena
 
 
-def page(direction: str, rows: list[tuple[str, str, str, str, str]]) -> str:
+def page(direction: str, rows: list[tuple]) -> str:
     parts = [f"<h3>{direction}</h3>"]
-    for day, dep, arr, vessel, status in rows:
-        parts.append(f'<div class="date">{day}</div>')
-        for value in (dep, arr, vessel, status):
+    current = None
+    for row in rows:
+        day, cells = row[0], row[1:]
+        if day != current:
+            parts.append(f'<div class="date">{day}</div>')
+            current = day
+        for value in cells:
             parts.append(f'<div class="Rtable-cell">{value}</div>')
     return "".join(parts)
 
@@ -40,6 +44,22 @@ class StenaShipTests(unittest.TestCase):
         self.assertEqual([r["date"] for r in rows], ["2026-12-23", "2026-12-28", "2027-01-05", "2027-01-06"])
         self.assertEqual([r["fartyg"] for r in rows], ["Stena Danica", "Stena Danica", "", "Stena Vinga"])
         self.assertEqual({(r["avghamn"], r["ankhamn"]) for r in rows}, {("Göteborg", "Frederikshavn")})
+
+    def test_no_sailings_day_does_not_shift_following_days(self):
+        # Stena visar "No Sailings this day" som en enda cell (25/12 2026).
+        html_text = page("Gothenburg Masthugget – Frederikshavn", [
+            ("THURSDAY 2026-12-24", "07:30", "11:05", "STENA JUTLANDICA", ""),
+            ("FRIDAY 2026-12-25", "No Sailings this day"),
+            ("SATURDAY 2026-12-26", "09:00", "12:35", "STENA DANICA", ""),
+            ("SATURDAY 2026-12-26", "15:45", "19:20", "STENA JUTLANDICA", ""),
+        ])
+        rows = self.run_fetch("GOFR", html_text)
+        self.assertEqual([(r["date"], r["avgtid"], r["anktid"], r["fartyg"]) for r in rows], [
+            ("2026-12-24", "07:30", "11:05", "Stena Jutlandica"),
+            ("2026-12-26", "09:00", "12:35", "Stena Danica"),
+            ("2026-12-26", "15:45", "19:20", "Stena Jutlandica"),
+        ])
+        self.assertEqual([(c["date_from"], c["date_to"]) for c in rows.coverage], [("2026-12-20", "2026-12-26")])
 
     def test_trelleborg_rostock_still_excludes_ttline(self):
         html_text = page("Trelleborg – Rostock", [

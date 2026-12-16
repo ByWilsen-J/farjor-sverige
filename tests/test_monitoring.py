@@ -78,6 +78,23 @@ class PublicationTests(unittest.TestCase):
         errors, _ = check_data(self.data(4), self.now, self.data(20))
         self.assertTrue(any("Kraftigt tapp" in error for error in errors))
 
+    def test_reviewed_drop_is_a_warning_only_within_its_dates(self):
+        approved = {("DFDS", "Klaipėda", "Karlshamn")}
+        errors, warnings = check_data(self.data(4), self.now, self.data(20), approved=approved)
+        self.assertFalse(any("Kraftigt tapp" in error for error in errors))
+        self.assertTrue(any("Granskat tapp" in w for w in warnings))
+        import json, tempfile
+        from datetime import date
+        from pathlib import Path
+        from check_site_health import approved_drops
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "t.json"
+            path.write_text(json.dumps([{"rederi": "DFDS", "avghamn": "A", "ankhamn": "B", "skal": "x",
+                                          "galler_fran": "2026-12-16", "galler_till": "2026-12-18"}]))
+            self.assertEqual(approved_drops(date(2026, 12, 17), path), {("DFDS", "A", "B")})
+            self.assertEqual(approved_drops(date(2026, 12, 19), path), set())
+            self.assertEqual(approved_drops(date(2026, 12, 15), path), set())
+
     def test_even_a_single_removed_low_frequency_departure_is_gated(self):
         data = self.data(1)
         baseline = self.data(1)

@@ -101,10 +101,14 @@ logging.basicConfig(
 log = logging.getLogger("stena")
 
 
+NO_SAILINGS_RE = re.compile(r"no\s+sailings?", re.I)
+
+
 class StenaTimetableParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.rows: list[dict] = []
+        self.misaligned_dates: list[str] = []
         self.current_date = ""
         self.direction = ""
         self._target = None
@@ -152,16 +156,29 @@ class StenaTimetableParser(HTMLParser):
         return " ".join(html.unescape("".join(self._buf)).split())
 
     def _flush_cells(self):
-        for i in range(0, len(self._cells) - 3, 4):
-            dep_parts = self._cells[i][1].split()
-            self.rows.append({
-                "direction": self.direction,
-                "date_label": self._cells[i][0],
-                "dep": dep_parts[0] if dep_parts else "",
-                "arr": self._cells[i + 1][1],
-                "vessel": self._cells[i + 2][1],
-                "status": self._cells[i + 3][1],
-            })
+        # Varje avgång är fyra celler (avgång, ankomst, fartyg, status). En dag
+        # utan avgångar har i stället en enda cell "No Sailings this day". Den
+        # sköt tidigare alla följande celler ett steg, så att avgångstiden
+        # hamnade i fel kolumn och allt efter första sådana dag (t.ex. 25/12)
+        # föll bort. Cellerna delas därför upp per datum.
+        groups: dict[str, list[str]] = {}
+        for date_label, text in self._cells:
+            groups.setdefault(date_label, []).append(text)
+        for date_label, cells in groups.items():
+            cells = [c for c in cells if not NO_SAILINGS_RE.search(c)]
+            if len(cells) % 4:
+                self.misaligned_dates.append(date_label)
+                continue
+            for i in range(0, len(cells), 4):
+                dep_parts = cells[i].split()
+                self.rows.append({
+                    "direction": self.direction,
+                    "date_label": date_label,
+                    "dep": dep_parts[0] if dep_parts else "",
+                    "arr": cells[i + 1],
+                    "vessel": cells[i + 2],
+                    "status": cells[i + 3],
+                })
         self._cells = []
 
 
@@ -255,6 +272,8 @@ def parse_timetable(html_text: str) -> list[dict]:
     parser = StenaTimetableParser()
     parser.feed(html_text or "")
     parser.close()
+    if parser.misaligned_dates:
+        log.warning("Stena: oväntat antal celler, dagar hoppas över: %s", parser.misaligned_dates[:10])
     return parser.rows
 
 
@@ -283,7 +302,7 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
         for row in rows:
             ds = parse_date_label(row.get("date_label", ""))
             avghamn, ankhamn = split_direction(row.get("direction", ""))
-            if not ds or not avghamn or not ankhamn or not row.get("dep"):
+            if not ds or not avghamn or not ankhamn or not re.fullmatch(r"\d{1,2}:\d{2}", row.get("dep") or ""):
                 dropped["ofullständig rad"] += 1
                 if dropped["ofullständig rad"] <= 3:
                     log.info("  Stena %s: ofullständig rad %r", route_code, row)

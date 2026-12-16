@@ -1,0 +1,18 @@
+[
+  {"rederi": "DFDS", "avghamn": "Göteborg", "ankhamn": "Immingham", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning stoppar veckoschemats påhittade ons/sön-avgångar och jul/nyår. DFDS API har inga ons/sön-avgångar i december."},
+  {"rederi": "DFDS", "avghamn": "Immingham", "ankhamn": "Göteborg", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning, veckoschemat fyllde i måndagar och jul/nyår som DFDS API saknar."},
+  {"rederi": "DFDS", "avghamn": "Ghent", "ankhamn": "Göteborg", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning, veckoschemat fyllde i måndagar och jul/nyår som DFDS API saknar."},
+  {"rederi": "DFDS", "avghamn": "Göteborg", "ankhamn": "Ghent", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning, veckoschemat fyllde i jul/nyår som DFDS API saknar."},
+  {"rederi": "DFDS", "avghamn": "Paldiski", "ankhamn": "Kapellskär", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning. DFDS julschema 20/12–2/1 (Sirena Seaways) stämmer med API:t; veckoschemat fyllde i 21/12, 24–27/12, 29–31/12, 1/1."},
+  {"rederi": "DFDS", "avghamn": "Kapellskär", "ankhamn": "Paldiski", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning. DFDS julschema 20/12–2/1 stämmer med API:t; veckoschemat fyllde i dagar utan trafik."},
+  {"rederi": "DFDS", "avghamn": "Karlshamn", "ankhamn": "Klaipėda", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning. XMAS-NY-KLJ-KAN-2026-UPDATED.pdf har inga avgångar 24–27/12, 31/12–1/1."},
+  {"rederi": "DFDS", "avghamn": "Klaipėda", "ankhamn": "Karlshamn", "galler_fran": "2026-12-16", "galler_till": "2026-12-18",
+   "skal": "2026-12-16: DFDS-täckning. XMAS-NY-KLJ-KAN-2026-UPDATED.pdf har inga avgångar 23–26/12, 30/12–1/1, 8/1."}
+]
