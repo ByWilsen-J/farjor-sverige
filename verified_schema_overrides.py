@@ -6,7 +6,7 @@ from datetime import date
 from route_registry import DISCONTINUED_BY_ROUTE, SUPPRESSED_BY_ROUTE, normalize_operator
 
 TTLINE_STANDARD_NOTE = (
-    "Officiell TT-Line standardtidtabell 2026. "
+    "Officiell TT-Line standardtidtabell 2027 (v.3–12, 18/1–28/3 2027). "
     "Standardtidtabellen är en avgångsrekommendation; aktuell bindande tidtabell finns hos TT-Line Freight."
 )
 
@@ -38,33 +38,43 @@ SUNDBUSSERNE_NOTE = (
 )
 
 TTLINE_TRA_2027_PDF = "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/1.-timetable_standard_2027_w.3_tt.pdf"
+TTLINE_SWI_2027_PDF = "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/3.-timetable_standard_2027_w.3_ts.pdf"
+TTLINE_KAR_2027_PDF = "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf"
+TTLINE_2027_VALIDITY = ("2027-01-18", "2027-03-28")
 
 TTLINE_ROUTE_SOURCES = {
     # 2026-12-12: 2026-PDF:en var en sommartidtabell (v.28–33). Ersatt av
     # standardtidtabell 2027 v.3–12 (länkad från ttline.com/en/freight/routes/travemunde-trelleborg).
     ("Trelleborg", "Travemünde"): TTLINE_TRA_2027_PDF,
     ("Travemünde", "Trelleborg"): TTLINE_TRA_2027_PDF,
-    ("Trelleborg", "Świnoujście"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_swi.pdf",
-    ("Świnoujście", "Trelleborg"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_swi.pdf",
-    ("Travemünde", "Karlshamn"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026-karcon.pdf",
-    ("Karlshamn", "Travemünde"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026-karcon.pdf",
-    ("Rostock", "Karlshamn"): "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026-karcon.pdf",
+    # 2026-12-16: 2026-PDF:erna för Świnoujście och Karlshamn avvek från TT-Lines
+    # livetidtabell i december. Ersatta av standardtidtabell 2027 v.3–12 (länkade
+    # från ruttsidorna swinoujscie-trelleborg och travemuende-rostock-karlshamn).
+    ("Trelleborg", "Świnoujście"): TTLINE_SWI_2027_PDF,
+    ("Świnoujście", "Trelleborg"): TTLINE_SWI_2027_PDF,
+    ("Travemünde", "Karlshamn"): TTLINE_KAR_2027_PDF,
+    ("Karlshamn", "Travemünde"): TTLINE_KAR_2027_PDF,
+    ("Rostock", "Karlshamn"): TTLINE_KAR_2027_PDF,
 }
 
 TTLINE_ROUTE_VALIDITY = {
     # Standardtidtabell 2027 gäller v.3–12. V.52–53 2026 och v.1–2 2027 är
     # helgtidtabell som bara finns i livetidtabellen (data/ttline_snapshot.json).
-    ("Trelleborg", "Travemünde"): ("2027-01-18", "2027-03-28"),
-    ("Travemünde", "Trelleborg"): ("2027-01-18", "2027-03-28"),
-    ("Travemünde", "Karlshamn"): ("2026-01-01", "2026-12-31"),
-    ("Karlshamn", "Travemünde"): ("2026-01-01", "2026-12-31"),
-    ("Rostock", "Karlshamn"): ("2026-01-01", "2026-12-31"),
+    ("Trelleborg", "Travemünde"): TTLINE_2027_VALIDITY,
+    ("Travemünde", "Trelleborg"): TTLINE_2027_VALIDITY,
+    ("Trelleborg", "Świnoujście"): TTLINE_2027_VALIDITY,
+    ("Świnoujście", "Trelleborg"): TTLINE_2027_VALIDITY,
+    ("Travemünde", "Karlshamn"): TTLINE_2027_VALIDITY,
+    ("Karlshamn", "Travemünde"): TTLINE_2027_VALIDITY,
+    ("Rostock", "Karlshamn"): TTLINE_2027_VALIDITY,
 }
 
 TTLINE_ROUTE_DETAILS = {
-    ("Travemünde", "Karlshamn"): "TT-Line Standard Timetable 2026 Karlshamn Routes",
-    ("Karlshamn", "Travemünde"): "TT-Line Standard Timetable 2026 Karlshamn Routes",
-    ("Rostock", "Karlshamn"): "TT-Line Standard Timetable 2026 Karlshamn Routes",
+    ("Travemünde", "Karlshamn"): "TT-Line Standard Timetable 2027 v.3–12",
+    ("Karlshamn", "Travemünde"): "TT-Line Standard Timetable 2027 v.3–12",
+    ("Rostock", "Karlshamn"): "TT-Line Standard Timetable 2027 v.3–12",
+    ("Trelleborg", "Świnoujście"): "TT-Line Standard Timetable 2027 v.3–12",
+    ("Świnoujście", "Trelleborg"): "TT-Line Standard Timetable 2027 v.3–12",
     ("Trelleborg", "Travemünde"): "TT-Line Standard Timetable 2027 v.3–12",
     ("Travemünde", "Trelleborg"): "TT-Line Standard Timetable 2027 v.3–12",
 }
@@ -101,29 +111,33 @@ TTLINE_ROUTE_TIMETABLES = {
         "Lör": [("02:45", "11:30"), ("09:30", "20:15"), ("22:00", "09:15+1")],
         "Sön": [("01:00", "09:15"), ("21:15", "06:00+1")],
     },
+    # TT-Line Standard Timetable 2027, Świnoujście–Trelleborg v.v., v.3–12.
+    # Kontrollerad 2026-12-16 mot PDF:en och mot TT-Lines livetidtabell v.3–10
+    # (data/ttline_snapshot.json), där samtliga veckor följer mönstret.
     ("Trelleborg", "Świnoujście"): {
-        "Mån": [("07:45", "14:00"), ("23:55", "07:00+1")],
-        "Tis": [("07:00", "13:30"), ("16:30", "23:55")],
-        "Ons": [("10:00", "16:00")],
-        "Tor": [("02:30", "09:30"), ("22:00", "05:00+1")],
-        "Fre": [("07:30", "14:00"), ("16:30", "23:10")],
+        "Mån": [("07:30", "14:00"), ("23:00", "06:30+1")],
+        "Tis": [("07:15", "13:30"), ("16:00", "23:10")],
+        "Ons": [("09:30", "16:30")],
+        "Tor": [("03:00", "10:10"), ("22:00", "05:00+1")],
+        "Fre": [("07:00", "14:00"), ("17:00", "23:10")],
         "Lör": [("09:00", "16:30")],
-        "Sön": [("08:30", "14:30"), ("15:00", "23:15")],
+        "Sön": [("07:00", "14:00"), ("15:00", "23:15")],
     },
     ("Świnoujście", "Trelleborg"): {
         "Mån": [("01:00", "08:30"), ("16:00", "23:00")],
-        "Tis": [("08:30", "15:00"), ("15:30", "22:30")],
-        "Ons": [("02:00", "09:00"), ("18:05", "01:05+1")],
-        "Tor": [("14:30", "20:30")],
-        "Fre": [("06:30", "14:00"), ("15:00", "22:15")],
-        "Lör": [("00:30", "07:45")],
-        "Sön": [("00:30", "07:30"), ("16:00", "22:00")],
+        "Tis": [("08:00", "14:15"), ("15:30", "22:30")],
+        "Ons": [("01:00", "08:00"), ("18:30", "01:15+1")],
+        "Tor": [("14:00", "20:30")],
+        "Fre": [("06:30", "14:30"), ("15:15", "22:15")],
+        "Lör": [("00:30", "07:30")],
+        "Sön": [("01:00", "09:30"), ("16:00", "22:15")],
     },
+    # TT-Line Standard Timetable 2027, Travemünde/Rostock–Karlshamn, v.3–12.
     ("Travemünde", "Karlshamn"): {
         "Fre": [("22:20", "17:30+1")],
     },
     ("Karlshamn", "Travemünde"): {
-        "Mån": [("07:30", "20:15")],
+        "Mån": [("08:00", "20:15")],
     },
     ("Rostock", "Karlshamn"): {
         "Fre": [("23:45", "17:30+1")],
@@ -133,6 +147,19 @@ TTLINE_ROUTE_TIMETABLES = {
 STENA_ROUTE_SOURCES = {
     ("Nynäshamn", "Ventspils"): "https://stenalinefreight.com/timetable/NYVE/",
     ("Ventspils", "Nynäshamn"): "https://stenalinefreight.com/timetable/NYVE/",
+    ("Göteborg", "Kiel"): "https://stenalinefreight.com/timetable/",
+    ("Kiel", "Göteborg"): "https://stenalinefreight.com/timetable/",
+}
+
+STENA_KIEL_NOTE = (
+    "Verifierat 2026-12-16: Stena Freight LiveView (GOKI) visar 17:45 alla dagar i båda "
+    "riktningarna 16/11–24/12 2026, och Port of Kiel anger daglig 17:45 från 1 maj 2026. "
+    "Ankomst 09:15 nästa dag. Varvsperioder kan ge avvikelser."
+)
+
+STENA_ROUTE_NOTES = {
+    ("Göteborg", "Kiel"): STENA_KIEL_NOTE,
+    ("Kiel", "Göteborg"): STENA_KIEL_NOTE,
 }
 
 STENA_ROUTE_TIMETABLES = {
@@ -145,6 +172,9 @@ STENA_ROUTE_TIMETABLES = {
         "Lör": [("21:15", "07:45+1")],
         "Sön": [("21:15", "07:45+1")],
     },
+    # 2026-12-16: tidigare reservrad 18:45 tis–lör från Göteborg gällde före 1/5 2026.
+    ("Göteborg", "Kiel"): {dag: [("17:45", "09:15+1")] for dag in ("Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön")},
+    ("Kiel", "Göteborg"): {dag: [("17:45", "09:15+1")] for dag in ("Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön")},
     ("Ventspils", "Nynäshamn"): {
         "Mån": [("23:00", "07:30+1")],
         "Tis": [("23:00", "07:30+1")],
@@ -444,7 +474,8 @@ def _build_stena_rows() -> list[dict]:
         source_url = STENA_ROUTE_SOURCES[(avghamn, ankhamn)]
         for veckodag, sailings in weekday_map.items():
             for avgtid, anktid in sailings:
-                rows.append(_make_row("Stena Line", avghamn, ankhamn, veckodag, avgtid, anktid, source_url, STENA_NYVE_NOTE))
+                note = STENA_ROUTE_NOTES.get((avghamn, ankhamn), STENA_NYVE_NOTE)
+                rows.append(_make_row("Stena Line", avghamn, ankhamn, veckodag, avgtid, anktid, source_url, note))
     return rows
 
 

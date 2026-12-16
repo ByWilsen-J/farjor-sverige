@@ -53,6 +53,33 @@ RUTTER = [
     ("BEZEE","SEGOT"), ("SEGOT","BEZEE"),
 ]
 
+class SailingBatch(list):
+    """Lista med avgångar plus vilka rutt-dagar svaret gäller för."""
+
+    def __init__(self, rows=(), coverage=()):
+        super().__init__(rows)
+        self.coverage = list(coverage)
+
+
+def coverage_period(date_from: date, last_day: str, avghamn: str, ankhamn: str) -> dict:
+    """Dagar från första hämtade dag till rutten sista publicerade avgång.
+
+    Inom den perioden är en dag utan avgång i API:t en dag utan trafik
+    (t.ex. jul och nyår 2026, kontrollerat mot DFDS XMAS-NY-KLJ-KAN-2026).
+    Veckoschemat får då inte fylla i påhittade avgångar. Efter sista
+    avgången gäller fortfarande reservschemat.
+    """
+    return {
+        "date_from": date_from.isoformat(),
+        "date_to": last_day,
+        "rederi": "DFDS",
+        "avghamn": avghamn,
+        "ankhamn": ankhamn,
+        "source_type": "dynamic_schedule",
+        "source_detail": SOURCE_DETAIL,
+    }
+
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)-8s  %(message)s",
@@ -91,7 +118,7 @@ def fetch_route(pol: str, pod: str, date_from: date, date_to: date) -> Optional[
         return None
 
 
-def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
+def fetch_all(date_from: date = None, date_to: date = None) -> SailingBatch:
     """
     Hämta alla rutter. Returnerar platt lista av:
       { date, avghamn, ankhamn, avgtid, fartyg, rederi }
@@ -101,13 +128,14 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
     if date_to is None:
         date_to = date_from + timedelta(days=14)
 
-    all_sailings = []
+    all_sailings = SailingBatch()
     for pol, pod in RUTTER:
         log.info("Hämtar DFDS %s→%s (%s – %s)…", pol, pod,
                  date_from.isoformat(), date_to.isoformat())
         data = fetch_route(pol, pod, date_from, date_to)
         if not data:
             continue
+        route_days: list[str] = []
         for avg in data:
             dep_str = avg.get("scheduledDeparture","")
             arr_str = avg.get("scheduledArrival","") or avg.get("estimatedArrival","")
@@ -116,6 +144,7 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
             ankdatum, anktid = parse_local_time(arr_str)
             if not ds or not avgtid:
                 continue
+            route_days.append(ds)
             fartyg = avg.get("vehicleName","") or ""
             traffic_comment = ""
             if status and status.upper() not in {"TALLIED"}:
@@ -136,7 +165,10 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
                 "status": status,
                 "traffic_comment": traffic_comment,
             })
-        log.info("  %d avgångar.", sum(1 for a in all_sailings if a.get("avghamn")==PORT_NAMES.get(pol,pol)))
+        if route_days:
+            all_sailings.coverage.append(coverage_period(
+                date_from, max(route_days), PORT_NAMES.get(pol, pol), PORT_NAMES.get(pod, pod)))
+        log.info("  %d avgångar%s.", len(route_days), f" t.o.m. {max(route_days)}" if route_days else "")
     return all_sailings
 
 

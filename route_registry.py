@@ -180,7 +180,7 @@ ACTIVE_ROUTES: tuple[RouteSource, ...] = (
         "TT-Line",
         "Rostock",
         "Karlshamn",
-        ("weekly_schedule", None, "https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026-karcon.pdf"),
+        ("weekly_schedule", None, "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf"),
     ),
 
     # Polferries / POLSCA

@@ -10,6 +10,7 @@ Returnerar samma format som övriga skrapare:
 import html
 import logging
 import re
+from collections import Counter
 import time
 from datetime import date, timedelta
 from html.parser import HTMLParser
@@ -68,6 +69,8 @@ SHIP_NAMES = {
     "SKÅNE": "Skåne",
 }
 
+# Kända fartyg per rutt. Används bara för loggning, utom där rutten delas med
+# ett annat rederi i Stena Freights lista (ROUTE_STRICT_SHIPS).
 ROUTE_ALLOWED_SHIPS = {
     "GOFR": {"Stena Danica", "Stena Jutlandica"},
     "GDKA": {"Stena Ebba", "Stena Estelle", "Stena Spirit"},
@@ -75,6 +78,20 @@ ROUTE_ALLOWED_SHIPS = {
     "GOKI": {"Stena Germanica", "Stena Scandinavica"},
     "TGRO": {"Mecklenburg-Vorpommern", "Skåne"},
 }
+
+# Trelleborg–Rostock: Stena Freight listar även TT-Lines avgångar, som redan
+# publiceras från TT-Lines egen källa. Där filtreras på Stenas egna fartyg.
+# Övriga rutter behåller avgången även när fartyget är nytt, ersättningsfartyg
+# eller ännu inte satt (2026-12-16: allt efter 24/12 försvann annars).
+ROUTE_STRICT_SHIPS = {"TGRO"}
+
+class SailingBatch(list):
+    """Lista med avgångar plus vilka rutt-dagar svaret gäller för."""
+
+    def __init__(self, rows=(), coverage=()):
+        super().__init__(rows)
+        self.coverage = list(coverage)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -155,7 +172,11 @@ def normalize_port(port: str) -> str:
 
 def normalize_ship(name: str) -> str:
     name = " ".join((name or "").split())
-    return SHIP_NAMES.get(name, name.title() if name.isupper() else name)
+    # Stena märker ibland fartyget med t.ex. "(C)"; det är samma fartyg.
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    if name.upper() in {"", "-", "TBA", "TBN", "N/A"}:
+        return ""
+    return SHIP_NAMES.get(name.upper(), name.title() if name.isupper() else name)
 
 
 def split_direction(direction: str) -> tuple[str, str]:
@@ -248,17 +269,24 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
         log.error("Ingen Stena nonce hittades.")
         return []
 
-    all_sailings = []
+    all_sailings = SailingBatch()
     for route_code, route_name in ROUTES.items():
         log.info("Hämtar Stena %s (%s – %s)…", route_name, date_from, date_to)
         html_text = fetch_route(route_code, date_from, date_to, nonce)
         if not html_text:
             continue
         rows = parse_timetable(html_text)
+        dropped: Counter = Counter()
+        unknown_ships: Counter = Counter()
+        kept_dates: list[str] = []
+        last_by_direction: dict[tuple[str, str], str] = {}
         for row in rows:
             ds = parse_date_label(row.get("date_label", ""))
             avghamn, ankhamn = split_direction(row.get("direction", ""))
             if not ds or not avghamn or not ankhamn or not row.get("dep"):
+                dropped["ofullständig rad"] += 1
+                if dropped["ofullständig rad"] <= 3:
+                    log.info("  Stena %s: ofullständig rad %r", route_code, row)
                 continue
             anktid = parse_time_only(row.get("arr", ""))
             ankomstdatum = infer_arrival_date(ds, row["dep"], anktid)
@@ -266,8 +294,13 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
             vessel = normalize_ship(row.get("vessel", ""))
             allowed_ships = ROUTE_ALLOWED_SHIPS.get(route_code)
             if allowed_ships and vessel not in allowed_ships:
-                log.debug("Hoppar över %s på %s; inte Stena-fartyg för rutten.", vessel, route_code)
-                continue
+                if route_code in ROUTE_STRICT_SHIPS:
+                    dropped[f"annat rederis fartyg ({vessel or 'okänt'})"] += 1
+                    continue
+                unknown_ships[vessel or "(inget fartyg angivet)"] += 1
+            kept_dates.append(ds)
+            if ds > last_by_direction.get((avghamn, ankhamn), ""):
+                last_by_direction[(avghamn, ankhamn)] = ds
             all_sailings.append({
                 "date": ds,
                 "avghamn": avghamn,
@@ -284,7 +317,24 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
                 "status": status,
                 "traffic_comment": build_traffic_comment(status),
             })
-        log.info("  %d avgångar.", len(rows))
+        # Inom svarets period är en dag utan avgång en dag utan trafik, så
+        # veckoschemat får inte fylla i den. Efter sista avgången gäller reserven.
+        for (avghamn, ankhamn), last_day in last_by_direction.items():
+            all_sailings.coverage.append({
+                "date_from": date_from.isoformat(),
+                "date_to": last_day,
+                "rederi": "Stena Line",
+                "avghamn": avghamn,
+                "ankhamn": ankhamn,
+                "source_type": "dynamic_schedule",
+                "source_detail": SOURCE_DETAIL,
+            })
+        log.info("  %d avgångar i svaret, %d behållna%s.", len(rows), len(kept_dates),
+                 f" ({min(kept_dates)} – {max(kept_dates)})" if kept_dates else "")
+        if dropped:
+            log.info("  Stena %s bortfiltrerade: %s", route_code, dict(dropped))
+        if unknown_ships:
+            log.warning("Stena %s: fartyg utanför känd lista behålls: %s", route_code, dict(unknown_ships))
         time.sleep(1)
     return all_sailings
 

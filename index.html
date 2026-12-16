@@ -276,6 +276,10 @@
     .dag-rad td{background:var(--yta-dämpad);font-size:.76rem;font-weight:600;color:var(--text-mjuk);padding:8px 14px;letter-spacing:.01em}
     .dag-rad td span{font-weight:400;color:var(--dim)}
     .tom-rad td{padding:28px 20px;text-align:center;color:var(--dim);font-size:.88rem}
+    .luckor{padding:10px 22px;font-size:.8rem;line-height:1.5;color:#6b4a00;background:#fff8e6;border-bottom:1px solid #f0dca8}
+    .luckor strong{font-weight:600}
+    .luckor a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+    .luckor ul{margin:4px 0 0;padding-left:18px}
     .begränsad{padding:10px 22px;font-size:.78rem;color:var(--mot-mörk);background:var(--mot-ljus);border-top:1px solid var(--linje-mjuk)}
     .export-not{font-size:.74rem;color:var(--dim);line-height:1.5;margin-top:9px}
     .ej-i-listan{background:#fffbf3}
@@ -353,6 +357,7 @@
       <div class="sektion" id="sek-filter">
         <div class="sek-hdr"><h2 id="filter-rubrik">–</h2><span class="cnt" id="cnt-filter">0</span><span class="sub" id="filter-sub"></span></div>
         <div class="aktiva-filter" id="aktiva-filter"></div>
+        <div class="luckor" id="luckor" role="note" style="display:none"></div>
         <div class="tbl-wrap">
           <table><thead><tr>
             <th class="lnk-c">&#8599;</th><th class="rikt-c">Riktning</th><th>Rederi</th>
@@ -1460,6 +1465,64 @@ function initAvgangsinstanser(){
 function avgangsinstanserFörDatum(depDs){
   return (AVGANGSINSTANSER_PER_DATUM||{})[depDs] || [];
 }
+// Sista datum med avgångar per linje. Vissa källor (t.ex. Stena Line och
+// Molslinjen) publicerar bara några veckor framåt. Utan varning ser en senare
+// period ut att sakna trafik på linjen, fast det är tidtabellen som saknas.
+let SISTA_DATUM_PER_RUTT = new Map();
+const LUCKA_MIN_DAGAR = 7;
+function byggSistaDatumPerRutt(){
+  const map = new Map();
+  Object.entries(AVGANGSINSTANSER_PER_DATUM||{}).forEach(([ds, rader])=>{
+    (rader||[]).forEach(rad=>{
+      const nyckel = ruttNyckel(rad.rederi, normHamn(rad.avghamn), normHamn(rad.ankhamn));
+      if(!map.has(nyckel) || map.get(nyckel) < ds) map.set(nyckel, ds);
+    });
+  });
+  SISTA_DATUM_PER_RUTT = map;
+}
+// Linjer i urvalet vars data tar slut mer än en vecka före periodens slut.
+function linjerUtanTidtabell(u = URVAL){
+  if(!HAR_AVGANGSINSTANSER || !DATUM_MAX) return [];
+  const slut = u.till < DATUM_MAX ? u.till : DATUM_MAX;
+  const träffar = new Map();
+  SISTA_DATUM_PER_RUTT.forEach((sista, nyckel)=>{
+    if(isoPlusDagar(sista, LUCKA_MIN_DAGAR) >= slut) return;
+    const [rederi, avghamn, ankhamn] = nyckel.split('|');
+    if(!rederiTillåtet(rederi, u)) return;
+    const motSe = SVENSKA_HAMNAR.has(ankhamn) && !SVENSKA_HAMNAR.has(avghamn);
+    const frånSe = SVENSKA_HAMNAR.has(avghamn) && !SVENSKA_HAMNAR.has(ankhamn);
+    if(!((u.riktningar.has('mot') || u.riktningar.has('ank')) && motSe || u.riktningar.has('fran') && frånSe)) return;
+    if(u.facetter.avghamn.size && !u.facetter.avghamn.has(avghamn)) return;
+    if(u.facetter.ankhamn.size && !u.facetter.ankhamn.has(ankhamn)) return;
+    // Båda riktningarna av samma linje visas som en rad.
+    const par = [avghamn, ankhamn].sort((a,b)=>a.localeCompare(b,'sv'));
+    const parNyckel = `${rederi}|${par.join('|')}`;
+    const bef = träffar.get(parNyckel);
+    if(bef){
+      bef.riktningar.push([avghamn, ankhamn]);
+      if(sista > bef.sista) bef.sista = sista;
+    } else {
+      träffar.set(parNyckel, {rederi, riktningar:[[avghamn, ankhamn]], sista});
+    }
+  });
+  return [...träffar.values()].sort((a,b)=>a.rederi.localeCompare(b.rederi,'sv') || a.sista.localeCompare(b.sista));
+}
+function renderaLuckor(){
+  const el = document.getElementById('luckor');
+  const linjer = linjerUtanTidtabell();
+  if(!linjer.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  const kort = iso => parseDate(iso).toLocaleDateString('sv-SE',{day:'numeric',month:'short'});
+  const poster = linjer.map(l=>{
+    const namn = l.riktningar.length > 1
+      ? l.riktningar[0].join(' ↔ ')
+      : l.riktningar[0].join(' → ');
+    const lnk = getLnk(l.rederi);
+    const rederi = lnk ? `<a href="${esc(lnk)}" target="_blank" rel="noopener">${esc(l.rederi)}</a>` : esc(l.rederi);
+    return `<li>${rederi} ${esc(namn)}: avgångar finns t.o.m. ${esc(kort(l.sista))}</li>`;
+  }).join('');
+  el.innerHTML = `<strong>Tidtabell saknas för en del av perioden.</strong> Rederiets källa har inte publicerat avgångar längre fram för:<ul>${poster}</ul>Kontrollera de datumen hos rederiet.`;
+  el.style.display = '';
+}
 function byggDynamiskaRuttFallbacks(){
   const map = new Map();
   const läggTill = (rederi, avghamn, ankhamn, fartyg) => {
@@ -1966,6 +2029,7 @@ async function init(){
   document.getElementById('upd').textContent = (updLocal ? 'Data: ' + updLocal + ' · ' : '') + 'Laddad ' + tid;
 
   initAvgangsinstanser();
+  byggSistaDatumPerRutt();
   byggDynamiskaRuttFallbacks();
   const dagar = Object.keys(AVGANGSINSTANSER_PER_DATUM || {}).sort();
   DATUM_MIN = dagar[0] || '';
@@ -2471,6 +2535,7 @@ function rendera(){
   byggRederiOversikt(alla.filter(o=>o._depDate >= URVAL.från && o._depDate <= URVAL.till));
   renderaFacetter(iPeriod);
   renderaAktivaFilter();
+  renderaLuckor();
   uppdateraHeaderInfo();
   uppdateraSorteringUI();
 

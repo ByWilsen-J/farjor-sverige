@@ -27,6 +27,11 @@ jobs:
     steps:
       - name: Checka ut kod
         uses: actions/checkout@v4
+        with:
+          # Senaste main när jobbet startar, inte commit vid start av kön.
+          # Annars avvisas pushen om en annan körning hann pusha medan
+          # denna väntade i kön (två röda körningar 15/12 2026).
+          ref: ${{ github.ref }}
 
       - name: Sätt upp Python 3.11
         uses: actions/setup-python@v5
@@ -91,5 +96,9 @@ jobs:
           else
             FROM="${{ steps.start.outputs.from }}"
             git commit -m "Auto: dynamiska avgångar uppdaterade $FROM (hourly) [skip ci]"
-            git push
+            if ! git push; then
+              # Någon annan pushade under körningen. Nästa timkörning hämtar
+              # om allt, så denna data behöver inte tvingas in.
+              echo "::warning::Pushen avvisades eftersom main ändrats under körningen; nästa timkörning tar över."
+            fi
           fi

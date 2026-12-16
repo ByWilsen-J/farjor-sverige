@@ -1,0 +1,54 @@
+"""Stena Freight: avgångar får inte försvinna för att fartyget är nytt eller saknas (2026-12-16)."""
+import unittest
+from datetime import date
+from unittest import mock
+
+import stena_line_scraper as stena
+
+
+def page(direction: str, rows: list[tuple[str, str, str, str, str]]) -> str:
+    parts = [f"<h3>{direction}</h3>"]
+    for day, dep, arr, vessel, status in rows:
+        parts.append(f'<div class="date">{day}</div>')
+        for value in (dep, arr, vessel, status):
+            parts.append(f'<div class="Rtable-cell">{value}</div>')
+    return "".join(parts)
+
+
+class StenaShipTests(unittest.TestCase):
+    def test_normalize_ship_strips_markers(self):
+        self.assertEqual(stena.normalize_ship("STENA DANICA (C)"), "Stena Danica")
+        self.assertEqual(stena.normalize_ship("SKAANE (C)"), "Skåne")
+        self.assertEqual(stena.normalize_ship("TBA"), "")
+        self.assertEqual(stena.normalize_ship("STENA VINGA"), "Stena Vinga")
+
+    def run_fetch(self, code: str, html_text: str) -> list[dict]:
+        with mock.patch.object(stena, "ROUTES", {code: "test"}), \
+             mock.patch.object(stena, "get_nonce", return_value="abc"), \
+             mock.patch.object(stena, "fetch_route", return_value=html_text), \
+             mock.patch.object(stena.time, "sleep"):
+            return stena.fetch_all(date(2026, 12, 20), date(2027, 1, 10))
+
+    def test_unknown_or_missing_ship_is_kept_on_own_routes(self):
+        html_text = page("Gothenburg Masthugget – Frederikshavn", [
+            ("2026-12-23", "09:00", "12:35", "STENA DANICA", ""),
+            ("2026-12-28", "09:00", "12:35", "STENA DANICA (C)", ""),
+            ("2027-01-05", "09:00", "12:35", "", ""),
+            ("2027-01-06", "09:00", "12:35", "STENA VINGA", ""),
+        ])
+        rows = self.run_fetch("GOFR", html_text)
+        self.assertEqual([r["date"] for r in rows], ["2026-12-23", "2026-12-28", "2027-01-05", "2027-01-06"])
+        self.assertEqual([r["fartyg"] for r in rows], ["Stena Danica", "Stena Danica", "", "Stena Vinga"])
+        self.assertEqual({(r["avghamn"], r["ankhamn"]) for r in rows}, {("Göteborg", "Frederikshavn")})
+
+    def test_trelleborg_rostock_still_excludes_ttline(self):
+        html_text = page("Trelleborg – Rostock", [
+            ("2026-12-23", "07:30", "13:15", "SKAANE (C)", ""),
+            ("2026-12-23", "09:00", "15:00", "HUCKLEBERRY FINN", ""),
+        ])
+        rows = self.run_fetch("TGRO", html_text)
+        self.assertEqual([r["fartyg"] for r in rows], ["Skåne"])
+
+
+if __name__ == "__main__":
+    unittest.main()

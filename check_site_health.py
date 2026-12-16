@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from route_registry import route_key_from_instance
+from route_registry import active_route_keys, route_key_from_instance
 
 ROOT = Path(__file__).resolve().parent
 
@@ -56,6 +56,7 @@ def check_data(data, now=None, baseline=None, max_age_hours=48):
     for name, item in (refresh.items() if isinstance(refresh, dict) else []):
         if item.get("status") in {"empty", "error", "partial"}:
             warnings.append(f"{name}: {item.get('status')}; kontrollera reservkällans giltighet.")
+    warnings.extend(horizon_warnings(data, today))
     tt_saved = refresh.get("TT-Line sparad tidtabell") if isinstance(refresh, dict) else None
     if tt_saved and tt_saved.get("accepted_rows"):
         try:
@@ -70,6 +71,28 @@ def check_data(data, now=None, baseline=None, max_age_hours=48):
         except (OSError, KeyError, ValueError, TypeError):
             warnings.append("TT-Line: sparad tidtabell kunde inte läsas.")
     return errors, warnings
+
+
+def horizon_warnings(data, today, min_days=28):
+    """Aktiva linjer vars avgångar tar slut långt före publiceringsfönstrets slut.
+
+    Fångar källor som bara publicerar några veckor framåt eller tappar rader
+    efter ett visst datum (Stena Line 2026-12-16: inget efter 24/12).
+    """
+    days = sorted(data.get("avgangsinstanser", {}))
+    if not days:
+        return []
+    limit = min(date.fromisoformat(days[-1]), today + timedelta(days=min_days)).isoformat()
+    last: dict = {}
+    for day in days:
+        for row in data["avgangsinstanser"][day]:
+            last[route_key_from_instance(row)] = day
+    messages = []
+    for key in sorted(active_route_keys(required_only=False)):
+        end = last.get(key)
+        if end and today.isoformat() <= end < limit:
+            messages.append(f"{' / '.join(key)}: inga avgångar i datan efter {end}; kontrollera källans horisont eller reservschema.")
+    return messages
 
 
 LIVE_SOURCE_NAMES = ("Viking Line", "Tallink Silja", "DFDS", "Finnlines", "Stena Line", "TT-Line", "Polferries (POLSCA)", "Molslinjen")
