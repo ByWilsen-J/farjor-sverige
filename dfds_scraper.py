@@ -21,6 +21,8 @@ import requests
 from datetime import date, timedelta, timezone, datetime
 from typing import Optional
 
+from route_registry import dense_coverage_period
+
 BASE_URL = "https://www.dfds.com/api/timetable"
 HEADERS  = {"Accept": "application/json"}
 SOURCE_DETAIL = "DFDS timetable API"
@@ -61,17 +63,17 @@ class SailingBatch(list):
         self.coverage = list(coverage)
 
 
-def coverage_period(date_from: date, last_day: str, avghamn: str, ankhamn: str) -> dict:
-    """Dagar från första hämtade dag till rutten sista publicerade avgång.
+def coverage_period(period: tuple[str, str], avghamn: str, ankhamn: str) -> dict:
+    """Täckning från idag till sista avgång före första längre uppehåll.
 
     Inom den perioden är en dag utan avgång i API:t en dag utan trafik
-    (t.ex. jul och nyår 2026, kontrollerat mot DFDS XMAS-NY-KLJ-KAN-2026).
-    Veckoschemat får då inte fylla i påhittade avgångar. Efter sista
-    avgången gäller fortfarande reservschemat.
+    (t.ex. jul och nyår 2026, kontrollerat mot DFDS XMAS-NY-KLJ-KAN-2026 och
+    DFDS julschema Paldiski–Kapellskär 20/12–2/1). Veckoschemat får då inte
+    fylla i påhittade avgångar. Efter perioden gäller reservschemat.
     """
     return {
-        "date_from": date_from.isoformat(),
-        "date_to": last_day,
+        "date_from": period[0],
+        "date_to": period[1],
         "rederi": "DFDS",
         "avghamn": avghamn,
         "ankhamn": ankhamn,
@@ -165,10 +167,12 @@ def fetch_all(date_from: date = None, date_to: date = None) -> SailingBatch:
                 "status": status,
                 "traffic_comment": traffic_comment,
             })
-        if route_days:
-            all_sailings.coverage.append(coverage_period(
-                date_from, max(route_days), PORT_NAMES.get(pol, pol), PORT_NAMES.get(pod, pod)))
-        log.info("  %d avgångar%s.", len(route_days), f" t.o.m. {max(route_days)}" if route_days else "")
+        period = dense_coverage_period(route_days, max(date_from, date.today()))
+        if period:
+            all_sailings.coverage.append(coverage_period(period, PORT_NAMES.get(pol, pol), PORT_NAMES.get(pod, pod)))
+        log.info("  %d avgångar%s%s.", len(route_days),
+                 f" t.o.m. {max(route_days)}" if route_days else "",
+                 f", täckning {period[0]}–{period[1]}" if period else "")
     return all_sailings
 
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, replace
+from datetime import date
 from typing import Iterable
 
 
@@ -297,3 +298,24 @@ def iter_sweden_instances(instances_by_date: dict[str, list[dict]]) -> Iterable[
         for inst in entries or []:
             if route_touches_sweden(str(inst.get("avghamn") or ""), str(inst.get("ankhamn") or "")):
                 yield inst
+
+
+def dense_coverage_period(departure_days: list[str], earliest: date, max_gap_days: int = 7) -> tuple[str, str] | None:
+    """Perioden där en källas avgångar är sammanhängande nog att räknas som täckning.
+
+    Används för källor som bara anger avgångar (DFDS, Stena Freight): en dag utan
+    avgång inom perioden betyder ingen trafik, så veckoschemat ska inte fylla i den.
+    Perioden börjar tidigast `earliest` (dagens datum; passerade dagar kan saknas i
+    svaret) och slutar vid sista avgången före första uppehåll på minst
+    `max_gap_days` dagar. Längre fram kan svaret vara glest eftersom avgångar
+    ännu inte lagts in, och där får reservschemat fortsätta gälla.
+    """
+    days = sorted({d for d in departure_days if d >= earliest.isoformat()})
+    if not days:
+        return None
+    last = days[0]
+    for day in days[1:]:
+        if (date.fromisoformat(day) - date.fromisoformat(last)).days >= max_gap_days:
+            break
+        last = day
+    return earliest.isoformat(), last

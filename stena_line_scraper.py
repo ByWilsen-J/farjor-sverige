@@ -18,7 +18,7 @@ from typing import Optional
 
 import requests
 
-from route_registry import normalize_port as registry_normalize_port
+from route_registry import dense_coverage_period, normalize_port as registry_normalize_port
 
 BASE_URL = "https://stenalinefreight.com"
 TIMETABLE_URL = f"{BASE_URL}/timetable/"
@@ -298,7 +298,7 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
         dropped: Counter = Counter()
         unknown_ships: Counter = Counter()
         kept_dates: list[str] = []
-        last_by_direction: dict[tuple[str, str], str] = {}
+        days_by_direction: dict[tuple[str, str], list[str]] = {}
         for row in rows:
             ds = parse_date_label(row.get("date_label", ""))
             avghamn, ankhamn = split_direction(row.get("direction", ""))
@@ -318,8 +318,7 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
                     continue
                 unknown_ships[vessel or "(inget fartyg angivet)"] += 1
             kept_dates.append(ds)
-            if ds > last_by_direction.get((avghamn, ankhamn), ""):
-                last_by_direction[(avghamn, ankhamn)] = ds
+            days_by_direction.setdefault((avghamn, ankhamn), []).append(ds)
             all_sailings.append({
                 "date": ds,
                 "avghamn": avghamn,
@@ -336,12 +335,15 @@ def fetch_all(date_from: date = None, date_to: date = None) -> list[dict]:
                 "status": status,
                 "traffic_comment": build_traffic_comment(status),
             })
-        # Inom svarets period är en dag utan avgång en dag utan trafik, så
-        # veckoschemat får inte fylla i den. Efter sista avgången gäller reserven.
-        for (avghamn, ankhamn), last_day in last_by_direction.items():
+        # Inom svarets sammanhängande period är en dag utan avgång en dag utan
+        # trafik, så veckoschemat får inte fylla i den. Därefter gäller reserven.
+        for (avghamn, ankhamn), days in days_by_direction.items():
+            period = dense_coverage_period(days, max(date_from, date.today()))
+            if not period:
+                continue
             all_sailings.coverage.append({
-                "date_from": date_from.isoformat(),
-                "date_to": last_day,
+                "date_from": period[0],
+                "date_to": period[1],
                 "rederi": "Stena Line",
                 "avghamn": avghamn,
                 "ankhamn": ankhamn,

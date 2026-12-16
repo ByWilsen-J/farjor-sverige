@@ -6,6 +6,12 @@ from unittest import mock
 import stena_line_scraper as stena
 
 
+class FakeDate(date):
+    @classmethod
+    def today(cls):
+        return cls(2026, 12, 16)
+
+
 def page(direction: str, rows: list[tuple]) -> str:
     parts = [f"<h3>{direction}</h3>"]
     current = None
@@ -30,7 +36,8 @@ class StenaShipTests(unittest.TestCase):
         with mock.patch.object(stena, "ROUTES", {code: "test"}), \
              mock.patch.object(stena, "get_nonce", return_value="abc"), \
              mock.patch.object(stena, "fetch_route", return_value=html_text), \
-             mock.patch.object(stena.time, "sleep"):
+             mock.patch.object(stena.time, "sleep"), \
+             mock.patch.object(stena, "date", FakeDate):
             return stena.fetch_all(date(2026, 12, 20), date(2027, 1, 10))
 
     def test_unknown_or_missing_ship_is_kept_on_own_routes(self):
