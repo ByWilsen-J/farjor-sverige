@@ -279,7 +279,10 @@
     .luckor{padding:10px 22px;font-size:.8rem;line-height:1.5;color:#6b4a00;background:#fff8e6;border-bottom:1px solid #f0dca8}
     .luckor strong{font-weight:600}
     .luckor a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-    .luckor ul{margin:4px 0 0;padding-left:18px}
+    .luckor ul{margin:4px 0 4px;padding-left:18px}
+    .luck-lista{margin:0;padding:10px 18px 4px 34px;font-size:.78rem;line-height:1.5;color:#6b4a00;background:#fff8e6}
+    .luck-lista li{margin-bottom:4px}
+    .luck-lista a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     .begränsad{padding:10px 22px;font-size:.78rem;color:var(--mot-mörk);background:var(--mot-ljus);border-top:1px solid var(--linje-mjuk)}
     .export-not{font-size:.74rem;color:var(--dim);line-height:1.5;margin-top:9px}
     .ej-i-listan{background:#fffbf3}
@@ -419,6 +422,11 @@
         <button class="apply-btn" id="export-knapp" type="button">&#8659; Exportera vald lista till Excel</button>
         <div class="export-not" id="export-not">Period, riktning och filter skrivs ut överst i filen.</div>
       </div>
+    </div>
+
+    <div class="sb-kort">
+      <div class="sb-hdr">Luckor i tidtabellerna</div>
+      <div id="luckor-oversikt"></div>
     </div>
 
     <div class="sb-kort">
@@ -1465,63 +1473,101 @@ function initAvgangsinstanser(){
 function avgangsinstanserFörDatum(depDs){
   return (AVGANGSINSTANSER_PER_DATUM||{})[depDs] || [];
 }
-// Sista datum med avgångar per linje. Vissa källor (t.ex. Stena Line och
-// Molslinjen) publicerar bara några veckor framåt. Utan varning ser en senare
-// period ut att sakna trafik på linjen, fast det är tidtabellen som saknas.
-let SISTA_DATUM_PER_RUTT = new Map();
-const LUCKA_MIN_DAGAR = 7;
-function byggSistaDatumPerRutt(){
-  const map = new Map();
+// Luckor i datan per linje: perioder utan avgångar som är tydligt längre än
+// linjens vanliga uppehåll. Fångar källor som bara publicerar några veckor
+// framåt (Polferries, Molslinjen), som saknar uppgifter för en tid
+// (TT-Line Trelleborg–Travemünde 12/11–11/12 2026) eller längre uppehåll
+// (varvsbesök, jul). Utan varning ser en sådan period ut att sakna trafik.
+let LUCKOR_PER_RUTT = new Map();
+function byggLuckorPerRutt(){
+  const dagarPerRutt = new Map();
   Object.entries(AVGANGSINSTANSER_PER_DATUM||{}).forEach(([ds, rader])=>{
     (rader||[]).forEach(rad=>{
       const nyckel = ruttNyckel(rad.rederi, normHamn(rad.avghamn), normHamn(rad.ankhamn));
-      if(!map.has(nyckel) || map.get(nyckel) < ds) map.set(nyckel, ds);
+      if(!dagarPerRutt.has(nyckel)) dagarPerRutt.set(nyckel, new Set());
+      dagarPerRutt.get(nyckel).add(ds);
     });
   });
-  SISTA_DATUM_PER_RUTT = map;
-}
-// Linjer i urvalet vars data tar slut mer än en vecka före periodens slut.
-function linjerUtanTidtabell(u = URVAL){
-  if(!HAR_AVGANGSINSTANSER || !DATUM_MAX) return [];
-  const slut = u.till < DATUM_MAX ? u.till : DATUM_MAX;
-  const träffar = new Map();
-  SISTA_DATUM_PER_RUTT.forEach((sista, nyckel)=>{
-    if(isoPlusDagar(sista, LUCKA_MIN_DAGAR) >= slut) return;
-    const [rederi, avghamn, ankhamn] = nyckel.split('|');
-    if(!rederiTillåtet(rederi, u)) return;
-    const motSe = SVENSKA_HAMNAR.has(ankhamn) && !SVENSKA_HAMNAR.has(avghamn);
-    const frånSe = SVENSKA_HAMNAR.has(avghamn) && !SVENSKA_HAMNAR.has(ankhamn);
-    if(!((u.riktningar.has('mot') || u.riktningar.has('ank')) && motSe || u.riktningar.has('fran') && frånSe)) return;
-    if(u.facetter.avghamn.size && !u.facetter.avghamn.has(avghamn)) return;
-    if(u.facetter.ankhamn.size && !u.facetter.ankhamn.has(ankhamn)) return;
-    // Båda riktningarna av samma linje visas som en rad.
-    const par = [avghamn, ankhamn].sort((a,b)=>a.localeCompare(b,'sv'));
-    const parNyckel = `${rederi}|${par.join('|')}`;
-    const bef = träffar.get(parNyckel);
-    if(bef){
-      bef.riktningar.push([avghamn, ankhamn]);
-      if(sista > bef.sista) bef.sista = sista;
-    } else {
-      träffar.set(parNyckel, {rederi, riktningar:[[avghamn, ankhamn]], sista});
+  const karta = new Map();
+  if(!DATUM_MIN || !DATUM_MAX) { LUCKOR_PER_RUTT = karta; return; }
+  dagarPerRutt.forEach((mängd, nyckel)=>{
+    const dagar = [...mängd].sort();
+    const avstånd = dagar.slice(1).map((d,i)=>dagIndex(d) - dagIndex(dagar[i])).sort((a,b)=>a-b);
+    const median = avstånd.length >= 2 ? avstånd[Math.floor(avstånd.length/2)] : 7;
+    // Minst en vecka, och minst 2,5 gånger linjens vanliga avstånd mellan avgångsdagar.
+    const gräns = Math.max(7, Math.ceil(2.5 * median));
+    const punkter = [isoPlusDagar(DATUM_MIN, -1), ...dagar, isoPlusDagar(DATUM_MAX, 1)];
+    const luckor = [];
+    for(let i = 1; i < punkter.length; i++){
+      const tomma = dagIndex(punkter[i]) - dagIndex(punkter[i-1]) - 1;
+      if(tomma >= gräns) luckor.push({från:isoPlusDagar(punkter[i-1], 1), till:isoPlusDagar(punkter[i], -1)});
     }
+    if(luckor.length) karta.set(nyckel, luckor);
   });
-  return [...träffar.values()].sort((a,b)=>a.rederi.localeCompare(b.rederi,'sv') || a.sista.localeCompare(b.sista));
+  LUCKOR_PER_RUTT = karta;
+}
+function linjeMatcharUrval(rederi, avghamn, ankhamn, u){
+  if(!rederiTillåtet(rederi, u)) return false;
+  const motSe = SVENSKA_HAMNAR.has(ankhamn) && !SVENSKA_HAMNAR.has(avghamn);
+  const frånSe = SVENSKA_HAMNAR.has(avghamn) && !SVENSKA_HAMNAR.has(ankhamn);
+  if(!((u.riktningar.has('mot') || u.riktningar.has('ank')) && motSe || u.riktningar.has('fran') && frånSe)) return false;
+  if(u.facetter.avghamn.size && !u.facetter.avghamn.has(avghamn)) return false;
+  if(u.facetter.ankhamn.size && !u.facetter.ankhamn.has(ankhamn)) return false;
+  return true;
+}
+// Luckor som berör en period, med båda riktningarna av en linje på en rad
+// när luckan är densamma.
+function samladeLuckor(från, till, filter){
+  const träffar = new Map();
+  LUCKOR_PER_RUTT.forEach((luckor, nyckel)=>{
+    const [rederi, avghamn, ankhamn] = nyckel.split('|');
+    if(filter && !filter(rederi, avghamn, ankhamn)) return;
+    luckor.filter(l=>l.från <= till && l.till >= från).forEach(l=>{
+      const par = [avghamn, ankhamn].sort((a,b)=>a.localeCompare(b,'sv')).join('|');
+      const k = `${rederi}|${par}|${l.från}|${l.till}`;
+      if(träffar.has(k)) träffar.get(k).båda = true;
+      else träffar.set(k, {rederi, avghamn, ankhamn, från:l.från, till:l.till, båda:false});
+    });
+  });
+  return [...träffar.values()].sort((a,b)=>a.från.localeCompare(b.från) || a.rederi.localeCompare(b.rederi,'sv'));
+}
+function luckText(l){
+  const kort = iso => parseDate(iso).toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.', '');
+  const linje = `${l.avghamn} ${l.båda ? '↔' : '→'} ${l.ankhamn}`;
+  let när;
+  if(l.till >= DATUM_MAX) när = `inga avgångar efter ${kort(isoPlusDagar(l.från, -1))}`;
+  else if(l.från <= DATUM_MIN) när = `inga avgångar före ${kort(isoPlusDagar(l.till, 1))}`;
+  else när = `inga avgångar ${kort(l.från)}–${kort(l.till)}`;
+  return {linje, när};
+}
+function luckLista(luckor){
+  return luckor.map(l=>{
+    const {linje, när} = luckText(l);
+    const lnk = getLnk(l.rederi);
+    const rederi = lnk ? `<a href="${esc(lnk)}" target="_blank" rel="noopener">${esc(l.rederi)}</a>` : esc(l.rederi);
+    return `<li>${rederi} ${esc(linje)}: ${esc(när)}</li>`;
+  }).join('');
 }
 function renderaLuckor(){
   const el = document.getElementById('luckor');
-  const linjer = linjerUtanTidtabell();
-  if(!linjer.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
-  const kort = iso => parseDate(iso).toLocaleDateString('sv-SE',{day:'numeric',month:'short'});
-  const poster = linjer.map(l=>{
-    const namn = l.riktningar.length > 1
-      ? l.riktningar[0].join(' ↔ ')
-      : l.riktningar[0].join(' → ');
-    const lnk = getLnk(l.rederi);
-    const rederi = lnk ? `<a href="${esc(lnk)}" target="_blank" rel="noopener">${esc(l.rederi)}</a>` : esc(l.rederi);
-    return `<li>${rederi} ${esc(namn)}: avgångar finns t.o.m. ${esc(kort(l.sista))}</li>`;
-  }).join('');
-  el.innerHTML = `<strong>Tidtabell saknas för en del av perioden.</strong> Rederiets källa har inte publicerat avgångar längre fram för:<ul>${poster}</ul>Kontrollera de datumen hos rederiet.`;
-  el.style.display = '';
+  const luckor = HAR_AVGANGSINSTANSER ? samladeLuckor(URVAL.från, URVAL.till, (r,a,b)=>linjeMatcharUrval(r,a,b,URVAL)) : [];
+  if(!luckor.length){ el.style.display = 'none'; el.innerHTML = ''; }
+  else {
+    el.innerHTML = `<strong>&#9888; Uppgifter kan saknas i vald period.</strong> Sidans data har inga avgångar för en del av perioden på:<ul>${luckLista(luckor)}</ul>Det kan vara ett uppehåll (t.ex. jul eller varvsbesök) eller att rederiet inte har publicerat tidtabellen än. Kontrollera hos rederiet.`;
+    el.style.display = '';
+  }
+  renderaLuckorÖversikt();
+}
+// Sidopanelen: alla luckor från idag och framåt, oavsett urval.
+function renderaLuckorÖversikt(){
+  const el = document.getElementById('luckor-oversikt');
+  if(!el) return;
+  const idag = dStr(stockholmNu().date);
+  const luckor = (HAR_AVGANGSINSTANSER ? samladeLuckor(idag < DATUM_MIN ? DATUM_MIN : idag, DATUM_MAX) : [])
+    .sort((a,b)=>a.rederi.localeCompare(b.rederi,'sv') || a.från.localeCompare(b.från));
+  el.innerHTML = luckor.length
+    ? `<ul class="luck-lista">${luckLista(luckor)}</ul><div class="sb-hint" style="margin:0 18px 14px">Perioder utan avgångar i sidans data, från idag till ${esc(parseDate(DATUM_MAX).toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.', ''))}. Kontrollera dem hos rederiet.</div>`
+    : '<div class="sb-hint" style="margin:12px 18px 14px">Inga kända luckor i tidtabellerna.</div>';
 }
 function byggDynamiskaRuttFallbacks(){
   const map = new Map();
@@ -2029,11 +2075,11 @@ async function init(){
   document.getElementById('upd').textContent = (updLocal ? 'Data: ' + updLocal + ' · ' : '') + 'Laddad ' + tid;
 
   initAvgangsinstanser();
-  byggSistaDatumPerRutt();
   byggDynamiskaRuttFallbacks();
   const dagar = Object.keys(AVGANGSINSTANSER_PER_DATUM || {}).sort();
   DATUM_MIN = dagar[0] || '';
   DATUM_MAX = dagar[dagar.length-1] || '';
+  byggLuckorPerRutt();
 
   URVAL = läsUrvalFrånUrl(window.location.search, dStr(nuInfo.date));
   sättPeriod(URVAL.från, URVAL.till);
