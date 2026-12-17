@@ -16,6 +16,8 @@ Timvis uppdatering och daglig backfill har nu kvalitetsgrind. Ny daglig felsökn
 
 ## Senaste ändringar
 
+- 2026-12-17: Integritet för besökare. `<meta name="referrer" content="no-referrer">` i index.html och farjor.html, så länkade sajter inte ser att besökare kommer från sidan. SheetJS 0.18.5 ligger nu lokalt i `vendor/` (byte för byte samma som cdnjs, sha256 c9506197…; licens i `vendor/xlsx-LICENSE`) i stället för att laddas från cdnjs.cloudflare.com. Kontrollerat i headless Chromium: XLSX-export fungerar, inga JS-fel, 94 tester passerar. Kvar: sidan anropar Viking Lines och DFDS API:er direkt från besökarens webbläsare (fartygsnamn); DFDS-anropen blockeras av CORS men når ändå DFDS. Samma fartygsnamn finns redan i farjor_data.json.
+
 - 2026-12-16 (natt): TT-Line-förnyelse schemalagd i två steg: Mac-uppgift (inbyggd webbläsare, export till Dropbox) och molnuppgift (bygger och pushar), den 1:a och 15:e. Beskrivning av överföringen webbläsare → molnmiljö (kompakt form, delar, SHA-256) inlagd i `docs/ttline-snapshot.md`. `ttline_export_rebuild.py` inlagt (testat: rundresa export → kompakt text i 3 delar → export ger identisk JSON; fel SHA-256, fel delordning, okänd fartygskod och saknad del stoppar; `!KOD=Namn` fungerar).
   - TT-Line sparad tidtabell förnyad från Mac-exporten 2026-12-16 (~22:55 UTC): 1 317 avgångar (förut 1 289), 2026-12-16–2027-03-19. Per riktning: Travemünde→Trelleborg 260, Trelleborg→Travemünde 234, Rostock→Trelleborg 250, Trelleborg→Rostock 242, Świnoujście→Trelleborg 148, Trelleborg→Świnoujście 147, Travemünde→Karlshamn 12, Karlshamn→Travemünde 13, Rostock→Karlshamn 11.
 
