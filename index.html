@@ -464,6 +464,7 @@
     <div class="sb-kort">
       <div class="sb-hdr">Om sidan</div>
       <div class="sb-liten">
+        Färjor Sverige är en privat, ideell sida som samlar aktuella tidtabeller för färjelinjer till och från Sverige på ett ställe. Uppgifterna hämtas från rederiernas egna tidtabeller och kan avvika från verkligheten. Kontrollera alltid hos rederiet inför resa eller bokning. Sidan har ingen koppling till något rederi.<br><br>
         Fartygsnamn hämtas från rederiernas aktuella dagskällor när sådana finns. När exakt fartyg saknas visas i stället tydligt markerad ruttrotation eller verifierad standardfärja för rutten.<br><br>
         Alla tider visas i svensk tid. Valen sparas i adressfältet, så en vy kan sparas som bokmärke.
       </div>
@@ -696,25 +697,6 @@ const TIDZON_MARKOR = {
   'GB':-60,
   'UK':-60,
 };
-// Viking Line port codes (portnamn → VL-kod).
-// Mariehamn ('MAR') stannar i mapen som referens men ingår inte i VL_RUTTER
-// eftersom rutterna mot/från Mariehamn är destinationsskifte i samma färja
-// (Stockholm–Mariehamn–Helsingfors) och hanteras som STO↔HEL.
-const VL_PORTER = {
-  'Stockholm':'STO','Helsingfors':'HEL','Åbo':'TKU',
-  'Kapellskär':'KAP','Mariehamn':'MAR',
-};
-const VL_RUTTER = [
-  ['STO','HEL'],['HEL','STO'],['STO','TKU'],['TKU','STO'],
-  ['KAP','HEL'],['HEL','KAP'],['KAP','TKU'],['TKU','KAP'],
-];
-// DFDS port codes (portnamn → DFDS 5-char-kod)
-const DFDS_PORTER = {
-  'Paldiski':'EEPLN','Kapellskär':'SEKPS',
-  'Klaipėda':'LTKLJ','Karlshamn':'SEKAN','Trelleborg':'SETRG',
-  'Göteborg':'SEGOT','Gent':'BEGNE','Immingham':'GBIMM',
-  'Ghent':'BEGNE',
-};
 const ROUTE_FLEETS = {
   'Viking Line|Stockholm|Helsingfors':'Viking Cinderella / Gabriella',
   'Viking Line|Helsingfors|Stockholm':'Viking Cinderella / Gabriella',
@@ -806,10 +788,6 @@ let HAR_AVGANGSINSTANSER = false;
 let AVGANGSINSTANSER_PER_DATUM = {};
 
 // ── Ship-caches (live API) ──
-let vlCache = {};  // key: 'STO→HEL:16:00' → fartygsnamn
-let vlHämtadDatum = '';
-let dfdsCache = {}; // key: 'EEPLN→SEKPS:2026-05-20:19:00' → fartygsnamn
-let dfdsFetchedDate = '';
 
 // ── Helpers ──
 function normRederi(r){
@@ -1826,18 +1804,11 @@ function getShipInfo(rad, depDate = valdDat){
   const fdKey=`${r}:${rad.avghamn}→${rad.ankhamn}:${avgt}`;
   const fromFD=DATA.fartyg_datum?.[ds]?.[fdKey];
   if(fromFD) return skapa(fromFD, 'exact', true);
-  // 4. Viking Line live browser-cache (fallback)
+  // 4. Viking Line: fartyg ur anmärkning eller ruttrotation (webbläsaranrop borttagna 2026-12-17)
   if(r==='Viking Line'){
-    const dep=VL_PORTER[rad.avghamn],arr=VL_PORTER[rad.ankhamn];
-    if(dep&&arr){const vl=vlCache[`${dep}→${arr}:${avgt}`];if(vl) return skapa(vl, 'exact', true);}
     const frånAnm = namnetFrånAnm(rad.anmarkning||'');
     if(frånAnm) return skapa(frånAnm, splitFartygLista(frånAnm).length > 1 ? 'rotation' : 'expected', splitFartygLista(frånAnm).length === 1);
     return skapa(routeFleetFallback(rad, r), 'rotation', false);
-  }
-  // 5. DFDS live browser-cache (fallback)
-  if(r==='DFDS'){
-    const dep=DFDS_PORTER[rad.avghamn],arr=DFDS_PORTER[rad.ankhamn];
-    if(dep&&arr){const dk=dfdsCache[`${dep}→${arr}:${ds}:${avgt}`];if(dk) return skapa(dk, 'exact', true);}
   }
   if(r==='TT-Line'){
     const fallback = komprimeraTtLineFallback(namnetFrånAnm(rad.anmarkning||'') || routeFleetFallback(rad, r));
@@ -1992,71 +1963,8 @@ function normaliseraOperatörText(rad){
   return `${operator} (visas som ${display})`;
 }
 
-// Begränsa externa anrop så en långsam källa inte låser datumvalet.
-async function fetchMedTimeout(url, options = {}){
-  const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(), 5000);
-  try { return await fetch(url, {...options, signal:controller.signal}); }
-  finally { clearTimeout(timeout); }
-}
-
-// ── Viking Line live-hämtning ──
-async function hämtaVLFartyg(dateStr){
-  if(vlHämtadDatum === dateStr) return;
-  vlCache = {};
-  vlHämtadDatum = dateStr;
-  const BASE = 'https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en/search-ferry/day/';
-  for(const [dep,arr] of VL_RUTTER){
-    try{
-      const p = {searchDate:dateStr,departurePort:dep,arrivalPort:arr,numberOfAdults:1,childrenAges:[],vehicle:{code:'NONE',quantity:1},club:'NONE'};
-      const enc = btoa(JSON.stringify(p));
-      const r = await fetchMedTimeout(BASE+enc, {headers:{Accept:'application/json'}});
-      if(!r.ok) continue;
-      const data = await r.json();
-      for(const dh of data.result?.dateHits||[]){
-        for(const hit of dh.hits||[]){
-          const oj = hit.booking?.outwardJourney;
-          if(!oj) continue;
-          const avgt = oj.departureDate?.localTime||'';
-          const key  = `${dep}→${arr}:${avgt}`;
-          vlCache[key] = FKODER[oj.ship]||oj.ship||'';
-        }
-      }
-    }catch(e){ /* CORS/nät-fel: fortsätt tyst */ }
-  }
-}
-
-// ── DFDS live-hämtning ──
-async function hämtaDFDSFartyg(dateStr){
-  if(dfdsFetchedDate === dateStr) return;
-  dfdsCache = {};
-  dfdsFetchedDate = dateStr;
-  // Rutter mot/från Sverige
-  const DFDS_RUTTER = [
-    ['EEPLN','SEKPS'],['SEKPS','EEPLN'], // Paldiski↔Kapellskär
-    ['LTKLJ','SEKAN'],['SEKAN','LTKLJ'], // Klaipeda↔Karlshamn
-    ['LTKLJ','SETRG'],['SETRG','LTKLJ'], // Klaipeda↔Trelleborg
-    ['GBIMM','SEGOT'],['SEGOT','GBIMM'], // Immingham↔Göteborg
-    ['BEGNE','SEGOT'],['SEGOT','BEGNE'], // Ghent/Gent↔Göteborg
-  ];
-  const dFran = new Date(dateStr+'T00:00:00Z').toISOString();
-  const dTill = new Date(dateStr+'T23:59:59Z').toISOString();
-  for(const [pol,pod] of DFDS_RUTTER){
-    try{
-      const url = `https://www.dfds.com/api/timetable?portOfLoading=${pol}&portOfDischarge=${pod}&dateFrom=${dFran}&dateTo=${dTill}`;
-      const r = await fetchMedTimeout(url, {headers:{Accept:'application/json'}});
-      if(!r.ok) continue;
-      const arr = await r.json();
-      if(!Array.isArray(arr)) continue;
-      for(const avg of arr){
-        if(!avg.scheduledDeparture) continue;
-        const avgt = avg.scheduledDeparture.slice(11,16); // "HH:MM" lokal tid
-        const key  = `${pol}→${pod}:${dateStr}:${avgt}`;
-        dfdsCache[key] = avg.vehicleName||'';
-      }
-    }catch(e){ /* CORS/nät-fel */ }
-  }
-}
+// Sidan gör inga anrop till rederiernas servrar från besökarens webbläsare (borttaget 2026-12-17).
+// Fartygsnamn kommer från farjor_data.json, som uppdateras varje timme.
 
 // ── Initiering ──
 async function init(){
@@ -2090,7 +1998,6 @@ async function init(){
   document.getElementById('view-filter').style.display='';
 
   rendera();
-  if(URVAL.från === URVAL.till) hämtaFartyg(URVAL.från).then(()=>rendera()).catch(()=>{});
 }
 
 function parseDate(s){
@@ -2113,13 +2020,6 @@ function begränsaDatum(iso){
   return iso;
 }
 
-async function hämtaFartyg(dateStr){
-  await Promise.all([
-    hämtaVLFartyg(dateStr),
-    hämtaDFDSFartyg(dateStr),
-  ]);
-  FARTYG_VERSION++;
-}
 
 // ── Urval i adressfältet ──
 function läsUrvalFrånUrl(sökdel, idag){
@@ -2189,7 +2089,6 @@ function snabbPeriod(typ){
 }
 function periodÄndrad(){
   rendera();
-  if(URVAL.från === URVAL.till) hämtaFartyg(URVAL.från).then(()=>rendera()).catch(()=>{});
 }
 function kopplaKontroller(){
   const från = document.getElementById('period-fran');
