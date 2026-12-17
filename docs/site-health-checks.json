@@ -2,22 +2,22 @@
   "checks": [
     {
       "url": "https://farjor.axling.nu/",
-      "checked_at": "2026-12-16T16:20:09+00:00",
+      "checked_at": "2026-12-17T11:56:21+00:00",
       "http_status": 200,
       "final_url": "https://farjor.axling.nu/"
     },
     {
       "url": "https://farjor.axling.nu/farjor.html",
-      "checked_at": "2026-12-16T16:20:10+00:00",
+      "checked_at": "2026-12-17T11:56:21+00:00",
       "http_status": 200,
       "final_url": "https://farjor.axling.nu/farjor.html"
     },
     {
       "url": "https://farjor.axling.nu/farjor_data.json",
-      "checked_at": "2026-12-16T16:20:10+00:00",
+      "checked_at": "2026-12-17T11:56:21+00:00",
       "http_status": 200,
       "final_url": "https://farjor.axling.nu/farjor_data.json",
-      "data_updated_at": "2026-12-16T16:03:15Z",
+      "data_updated_at": "2026-12-17T11:03:18Z",
       "data_errors": []
     }
   ],
