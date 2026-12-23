@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T01:04:23+00:00",
+  "generated_at": "2026-12-23T01:23:37+00:00",
   "pages": {
     "index.html": {
       "description": "farjor_data.json → avgangsinstanser; reservvisning från schema. Live-/datumdata hämtas av Python-jobben nedan; frontend har även direkta API-anrop som komplettering.",
@@ -339,7 +339,7 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
-      "last_successful_data_at": "2026-12-23T01:03:24Z",
+      "last_successful_data_at": "2026-12-23T01:22:44Z",
       "cached_rows": 119,
       "sources": [
         {
@@ -382,7 +382,7 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
-      "last_successful_data_at": "2026-12-23T01:03:24Z",
+      "last_successful_data_at": "2026-12-23T01:22:44Z",
       "cached_rows": 118,
       "sources": [
         {
@@ -425,7 +425,7 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.colorline.se/tidtabeller",
-      "last_successful_data_at": "2026-12-23T01:03:31Z",
+      "last_successful_data_at": "2026-12-23T01:22:50Z",
       "cached_rows": 28,
       "sources": [
         {
@@ -453,7 +453,7 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.colorline.se/tidtabeller",
-      "last_successful_data_at": "2026-12-23T01:03:31Z",
+      "last_successful_data_at": "2026-12-23T01:22:50Z",
       "cached_rows": 28,
       "sources": [
         {
@@ -481,7 +481,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -508,7 +508,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -551,7 +551,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -578,7 +578,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -621,7 +621,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -664,7 +664,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -691,7 +691,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -734,7 +734,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -777,7 +777,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -820,7 +820,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 8,
       "sources": [
         {
@@ -863,7 +863,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -890,7 +890,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -933,7 +933,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -960,7 +960,7 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-23T01:02:33Z",
+      "last_successful_data_at": "2026-12-23T01:21:56Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1043,7 +1043,7 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-23T01:02:55Z",
+      "last_successful_data_at": "2026-12-23T01:22:18Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1090,7 +1090,7 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-23T01:02:55Z",
+      "last_successful_data_at": "2026-12-23T01:22:18Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1165,7 +1165,7 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-23T01:02:55Z",
+      "last_successful_data_at": "2026-12-23T01:22:18Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1212,7 +1212,7 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-23T01:02:55Z",
+      "last_successful_data_at": "2026-12-23T01:22:18Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1287,7 +1287,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 6,
       "sources": [
         {
@@ -1315,7 +1315,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 7,
       "sources": [
         {
@@ -1343,7 +1343,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 5,
       "sources": [
         {
@@ -1371,7 +1371,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 7,
       "sources": [
         {
@@ -1399,7 +1399,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 19,
       "sources": [
         {
@@ -1427,7 +1427,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 26,
       "sources": [
         {
@@ -1455,7 +1455,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 19,
       "sources": [
         {
@@ -1483,7 +1483,7 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
-      "last_successful_data_at": "2026-12-23T01:03:13Z",
+      "last_successful_data_at": "2026-12-23T01:22:35Z",
       "cached_rows": 27,
       "sources": [
         {
@@ -1511,7 +1511,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1539,7 +1539,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1567,7 +1567,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1595,7 +1595,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1623,7 +1623,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1651,7 +1651,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1679,7 +1679,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1723,7 +1723,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1767,7 +1767,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1811,7 +1811,7 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-23T01:02:57Z",
+      "last_successful_data_at": "2026-12-23T01:22:21Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -1911,7 +1911,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 1,
       "sources": [
         {
@@ -1970,7 +1970,7 @@
       "source_type": "weekly_schedule",
       "importer": "farjor_data.json:schema + verified_schema_overrides.py → update_fartyg.py (verifierat reservschema)",
       "registry_url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -2014,7 +2014,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 11,
       "sources": [
         {
@@ -2073,7 +2073,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 0,
       "sources": [
         {
@@ -2132,7 +2132,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 11,
       "sources": [
         {
@@ -2191,7 +2191,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 10,
       "sources": [
         {
@@ -2250,7 +2250,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 8,
       "sources": [
         {
@@ -2309,7 +2309,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 7,
       "sources": [
         {
@@ -2368,7 +2368,7 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-23T01:03:41Z",
+      "last_successful_data_at": "2026-12-23T01:22:57Z",
       "cached_rows": 6,
       "sources": [
         {
@@ -2427,7 +2427,7 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-23T01:02:21Z",
+      "last_successful_data_at": "2026-12-23T01:21:45Z",
       "cached_rows": 30,
       "sources": [
         {
@@ -2454,7 +2454,7 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-23T01:02:21Z",
+      "last_successful_data_at": "2026-12-23T01:21:45Z",
       "cached_rows": 30,
       "sources": [
         {
@@ -2481,7 +2481,7 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-23T01:02:21Z",
+      "last_successful_data_at": "2026-12-23T01:21:45Z",
       "cached_rows": 30,
       "sources": [
         {
@@ -2508,7 +2508,7 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-23T01:02:21Z",
+      "last_successful_data_at": "2026-12-23T01:21:45Z",
       "cached_rows": 30,
       "sources": [
         {
@@ -2535,7 +2535,7 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-23T01:02:21Z",
+      "last_successful_data_at": "2026-12-23T01:21:45Z",
       "cached_rows": 30,
       "sources": [
         {
@@ -2562,7 +2562,7 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-23T01:02:21Z",
+      "last_successful_data_at": "2026-12-23T01:21:45Z",
       "cached_rows": 29,
       "sources": [
         {
@@ -2589,7 +2589,7 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-23T01:01:30Z",
+      "last_successful_data_at": "2026-12-23T01:20:57Z",
       "cached_rows": 11,
       "sources": [
         {
@@ -2631,7 +2631,7 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-23T01:01:30Z",
+      "last_successful_data_at": "2026-12-23T01:20:57Z",
       "cached_rows": 11,
       "sources": [
         {
@@ -2673,7 +2673,7 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-23T01:01:30Z",
+      "last_successful_data_at": "2026-12-23T01:20:57Z",
       "cached_rows": 11,
       "sources": [
         {
@@ -2715,7 +2715,7 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-23T01:01:30Z",
+      "last_successful_data_at": "2026-12-23T01:20:57Z",
       "cached_rows": 11,
       "sources": [
         {
@@ -2813,7 +2813,7 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
-      "last_successful_data_at": "2026-12-23T01:03:24Z",
+      "last_successful_data_at": "2026-12-23T01:22:44Z",
       "cached_rows": 1528,
       "sources": [
         {
@@ -2856,7 +2856,7 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
-      "last_successful_data_at": "2026-12-23T01:03:24Z",
+      "last_successful_data_at": "2026-12-23T01:22:44Z",
       "cached_rows": 1529,
       "sources": [
         {
