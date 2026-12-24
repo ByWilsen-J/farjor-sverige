@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:03:57+00:00",
+  "generated_at": "2026-12-24T12:51:25+00:00",
   "pages": {
     "index.html": {
       "description": "farjor_data.json → avgangsinstanser; reservvisning från schema. Live-/datumdata hämtas av Python-jobben nedan; frontend har även direkta API-anrop som komplettering.",
@@ -9,7 +9,7 @@
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -18,14 +18,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:23+00:00"
+            "last_ok_at": "2026-12-24T12:49:08+00:00"
           }
         },
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -34,14 +34,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         },
         {
           "url": "https://sundbusserne.dk/fartplan/",
           "check": {
             "url": "https://sundbusserne.dk/fartplan/",
-            "checked_at": "2026-12-23T12:42:30+00:00",
+            "checked_at": "2026-12-24T12:49:14+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -50,14 +50,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:30+00:00"
+            "last_ok_at": "2026-12-24T12:49:14+00:00"
           }
         },
         {
           "url": "https://www.colorline.se/tidtabeller",
           "check": {
             "url": "https://www.colorline.se/tidtabeller",
-            "checked_at": "2026-12-23T12:42:31+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -66,14 +66,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:31+00:00"
+            "last_ok_at": "2026-12-24T12:49:16+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-trelleborg",
           "check": {
             "url": "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-trelleborg",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:17+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -82,14 +82,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:32+00:00"
+            "last_ok_at": "2026-12-24T12:49:17+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/sv-se/fraktfarjor-och-logistik/rutter-och-tidtabeller",
           "check": {
             "url": "https://www.dfds.com/sv-se/fraktfarjor-och-logistik/rutter-och-tidtabeller",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:17+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -98,14 +98,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:32+00:00"
+            "last_ok_at": "2026-12-24T12:49:17+00:00"
           }
         },
         {
           "url": "https://www.eckerolinjen.se/turlista",
           "check": {
             "url": "https://www.eckerolinjen.se/turlista",
-            "checked_at": "2026-12-23T12:42:33+00:00",
+            "checked_at": "2026-12-24T12:49:17+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -114,14 +114,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:33+00:00"
+            "last_ok_at": "2026-12-24T12:49:17+00:00"
           }
         },
         {
           "url": "https://www.finnlines.com/freight/schedules/",
           "check": {
             "url": "https://www.finnlines.com/freight/schedules/",
-            "checked_at": "2026-12-23T12:42:33+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -130,14 +130,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:33+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         },
         {
           "url": "https://www.marinetraffic.com/en/ais/home/centerx:11.97/centery:57.7/zoom:10",
           "check": {
             "url": "https://www.marinetraffic.com/en/ais/home/centerx:11.97/centery:57.7/zoom:10",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -146,14 +146,14 @@
             "redirect_statuses": [],
             "content_type": "text/html",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         },
         {
           "url": "https://www.marinetraffic.com/en/ais/home/centerx:13.15/centery:55.55/zoom:10",
           "check": {
             "url": "https://www.marinetraffic.com/en/ais/home/centerx:13.15/centery:55.55/zoom:10",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -162,14 +162,14 @@
             "redirect_statuses": [],
             "content_type": "text/html",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.marinetraffic.com/en/ais/home/centerx:18/centery:59/zoom:7",
           "check": {
             "url": "https://www.marinetraffic.com/en/ais/home/centerx:18/centery:59/zoom:7",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -178,14 +178,14 @@
             "redirect_statuses": [],
             "content_type": "text/html",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.portofgothenburg.com/maritime/arrivals-departures/",
           "check": {
             "url": "https://www.portofgothenburg.com/maritime/arrivals-departures/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -194,14 +194,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.sales.vikingline.com/find-trip/timetable/traffic-bulletin/",
           "check": {
             "url": "https://www.sales.vikingline.com/find-trip/timetable/traffic-bulletin/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -216,7 +216,7 @@
           "url": "https://www.stockholmshamnar.se/fartygsanloep/",
           "check": {
             "url": "https://www.stockholmshamnar.se/fartygsanloep/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -225,14 +225,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.tallink.com/sv/tidtabeller",
           "check": {
             "url": "https://www.tallink.com/sv/tidtabeller",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -241,14 +241,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.trelleborgshamn.se/en/english/about-the-port/arrivals-and-departures/",
           "check": {
             "url": "https://www.trelleborgshamn.se/en/english/about-the-port/arrivals-and-departures/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -257,14 +257,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -280,7 +280,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -295,23 +295,23 @@
           "url": "https://www.vesselfinder.com/vessels",
           "check": {
             "url": "https://www.vesselfinder.com/vessels",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
-            "http_status": 200,
+            "http_status": 206,
             "final_url": "https://www.vesselfinder.com/vessels",
             "redirect_statuses": [],
             "content_type": "text/html;charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         },
         {
           "url": "https://www.wasaline.com/tidtabell/",
           "check": {
             "url": "https://www.wasaline.com/tidtabell/",
-            "checked_at": "2026-12-23T12:42:36+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -320,7 +320,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:36+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -339,14 +339,14 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
-      "last_successful_data_at": "2026-12-24T12:03:04Z",
+      "last_successful_data_at": "2026-12-24T12:51:10Z",
       "cached_rows": 120,
       "sources": [
         {
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
-            "checked_at": "2026-12-23T12:42:22+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -361,7 +361,7 @@
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2&routeId=BOR7",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2&routeId=BOR7",
-            "checked_at": "2026-12-23T12:42:22+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "ok",
@@ -370,7 +370,7 @@
             "redirect_statuses": [],
             "content_type": "application/json; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:22+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         }
       ]
@@ -382,14 +382,14 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
-      "last_successful_data_at": "2026-12-24T12:03:04Z",
-      "cached_rows": 118,
+      "last_successful_data_at": "2026-12-24T12:51:10Z",
+      "cached_rows": 119,
       "sources": [
         {
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2",
-            "checked_at": "2026-12-23T12:42:22+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -404,7 +404,7 @@
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2&routeId=SVE7",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=2&routeId=SVE7",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "ok",
@@ -413,7 +413,7 @@
             "redirect_statuses": [],
             "content_type": "application/json; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:23+00:00"
+            "last_ok_at": "2026-12-24T12:49:08+00:00"
           }
         }
       ]
@@ -425,14 +425,14 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.colorline.se/tidtabeller",
-      "last_successful_data_at": "2026-12-24T12:03:10Z",
+      "last_successful_data_at": "2026-12-24T12:51:15Z",
       "cached_rows": 30,
       "sources": [
         {
           "url": "https://www.colorline.se/tidtabeller",
           "check": {
             "url": "https://www.colorline.se/tidtabeller",
-            "checked_at": "2026-12-23T12:42:31+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -441,7 +441,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:31+00:00"
+            "last_ok_at": "2026-12-24T12:49:16+00:00"
           }
         }
       ]
@@ -453,14 +453,14 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.colorline.se/tidtabeller",
-      "last_successful_data_at": "2026-12-24T12:03:10Z",
+      "last_successful_data_at": "2026-12-24T12:51:15Z",
       "cached_rows": 30,
       "sources": [
         {
           "url": "https://www.colorline.se/tidtabeller",
           "check": {
             "url": "https://www.colorline.se/tidtabeller",
-            "checked_at": "2026-12-23T12:42:31+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -469,7 +469,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:31+00:00"
+            "last_ok_at": "2026-12-24T12:49:16+00:00"
           }
         }
       ]
@@ -481,14 +481,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -508,14 +508,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://assets.ctfassets.net/z860498abl84/01D0W1MrnT10NhdISdd2zx/f156510b3637e58142e76b1fd3d7d76d/Passagiersinformatie_2026_GOTBVK_NL.pdf",
           "check": {
             "url": "https://assets.ctfassets.net/z860498abl84/01D0W1MrnT10NhdISdd2zx/f156510b3637e58142e76b1fd3d7d76d/Passagiersinformatie_2026_GOTBVK_NL.pdf",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -524,14 +524,14 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:21+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -551,14 +551,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -578,14 +578,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://assets.ctfassets.net/z860498abl84/01D0W1MrnT10NhdISdd2zx/f156510b3637e58142e76b1fd3d7d76d/Passagiersinformatie_2026_GOTBVK_NL.pdf",
           "check": {
             "url": "https://assets.ctfassets.net/z860498abl84/01D0W1MrnT10NhdISdd2zx/f156510b3637e58142e76b1fd3d7d76d/Passagiersinformatie_2026_GOTBVK_NL.pdf",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -594,14 +594,14 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:21+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -621,14 +621,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://assets.ctfassets.net/mivicpf5zews/4xB5MDHvlrEsStONC9WAFA/22f3c9600417989e2bb8bf7463d24b68/Got-Bvk-Imm-W525-526.pdf",
           "check": {
             "url": "https://assets.ctfassets.net/mivicpf5zews/4xB5MDHvlrEsStONC9WAFA/22f3c9600417989e2bb8bf7463d24b68/Got-Bvk-Imm-W525-526.pdf",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -637,14 +637,14 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:21+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -664,14 +664,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -691,14 +691,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://assets.ctfassets.net/mivicpf5zews/4xB5MDHvlrEsStONC9WAFA/22f3c9600417989e2bb8bf7463d24b68/Got-Bvk-Imm-W525-526.pdf",
           "check": {
             "url": "https://assets.ctfassets.net/mivicpf5zews/4xB5MDHvlrEsStONC9WAFA/22f3c9600417989e2bb8bf7463d24b68/Got-Bvk-Imm-W525-526.pdf",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -707,14 +707,14 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:21+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -734,14 +734,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://laevagraafik.ee/en/Kapellskar-Paldiski/",
           "check": {
             "url": "https://laevagraafik.ee/en/Kapellskar-Paldiski/",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -750,14 +750,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:21+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -777,14 +777,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -799,7 +799,7 @@
           "url": "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn",
           "check": {
             "url": "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -808,7 +808,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:32+00:00"
+            "last_ok_at": "2026-12-24T12:49:16+00:00"
           }
         }
       ]
@@ -820,14 +820,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 8,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -842,7 +842,7 @@
           "url": "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn",
           "check": {
             "url": "https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -851,7 +851,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:32+00:00"
+            "last_ok_at": "2026-12-24T12:49:16+00:00"
           }
         }
       ]
@@ -863,14 +863,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -890,14 +890,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://laevagraafik.ee/en/Paldiski-Kapellskar/",
           "check": {
             "url": "https://laevagraafik.ee/en/Paldiski-Kapellskar/",
-            "checked_at": "2026-12-23T12:42:22+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -906,14 +906,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:22+00:00"
+            "last_ok_at": "2026-12-24T12:49:07+00:00"
           }
         },
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -933,14 +933,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -960,14 +960,14 @@
       "source_type": "dynamic_schedule",
       "importer": "dfds_scraper.py → update_fartyg.py",
       "registry_url": "https://www.dfds.com/api/timetable",
-      "last_successful_data_at": "2026-12-24T12:02:16Z",
+      "last_successful_data_at": "2026-12-24T12:50:23Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.dfds.com/api/timetable",
           "check": {
             "url": "https://www.dfds.com/api/timetable",
-            "checked_at": "2026-12-23T12:42:32+00:00",
+            "checked_at": "2026-12-24T12:49:16+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -994,7 +994,7 @@
           "url": "https://www.eckerolinjen.se/en/timetable",
           "check": {
             "url": "https://www.eckerolinjen.se/en/timetable",
-            "checked_at": "2026-12-23T12:42:33+00:00",
+            "checked_at": "2026-12-24T12:49:17+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1003,7 +1003,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:33+00:00"
+            "last_ok_at": "2026-12-24T12:49:17+00:00"
           }
         }
       ]
@@ -1022,7 +1022,7 @@
           "url": "https://www.eckerolinjen.se/en/timetable",
           "check": {
             "url": "https://www.eckerolinjen.se/en/timetable",
-            "checked_at": "2026-12-23T12:42:33+00:00",
+            "checked_at": "2026-12-24T12:49:17+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1031,7 +1031,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:33+00:00"
+            "last_ok_at": "2026-12-24T12:49:17+00:00"
           }
         }
       ]
@@ -1043,14 +1043,14 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-24T12:02:36Z",
+      "last_successful_data_at": "2026-12-24T12:50:44Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.finnlines.com/routes/",
           "check": {
             "url": "https://www.finnlines.com/routes/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1061,7 +1061,7 @@
             ],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": true,
-            "last_ok_at": "2026-12-23T12:42:34+00:00",
+            "last_ok_at": "2026-12-24T12:49:18+00:00",
             "auto_replaced_with": "https://www.finnlines.com/passengers/routes/"
           }
         },
@@ -1069,7 +1069,7 @@
           "url": "https://www.finnlines.com/routes/naantali-kapellskar/",
           "check": {
             "url": "https://www.finnlines.com/routes/naantali-kapellskar/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1078,7 +1078,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         }
       ]
@@ -1090,14 +1090,14 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-24T12:02:36Z",
+      "last_successful_data_at": "2026-12-24T12:50:44Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.finnlines.com/routes/",
           "check": {
             "url": "https://www.finnlines.com/routes/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1108,7 +1108,7 @@
             ],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": true,
-            "last_ok_at": "2026-12-23T12:42:34+00:00",
+            "last_ok_at": "2026-12-24T12:49:18+00:00",
             "auto_replaced_with": "https://www.finnlines.com/passengers/routes/"
           }
         },
@@ -1116,7 +1116,7 @@
           "url": "https://www.finnlines.com/routes/malmo-travemunde/",
           "check": {
             "url": "https://www.finnlines.com/routes/malmo-travemunde/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1125,7 +1125,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         }
       ]
@@ -1144,7 +1144,7 @@
           "url": "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/",
           "check": {
             "url": "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1153,7 +1153,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         }
       ]
@@ -1165,14 +1165,14 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-24T12:02:36Z",
+      "last_successful_data_at": "2026-12-24T12:50:44Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.finnlines.com/routes/",
           "check": {
             "url": "https://www.finnlines.com/routes/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1183,7 +1183,7 @@
             ],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": true,
-            "last_ok_at": "2026-12-23T12:42:34+00:00",
+            "last_ok_at": "2026-12-24T12:49:18+00:00",
             "auto_replaced_with": "https://www.finnlines.com/passengers/routes/"
           }
         },
@@ -1191,7 +1191,7 @@
           "url": "https://www.finnlines.com/routes/naantali-kapellskar/",
           "check": {
             "url": "https://www.finnlines.com/routes/naantali-kapellskar/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1200,7 +1200,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         }
       ]
@@ -1212,14 +1212,14 @@
       "source_type": "date_table",
       "importer": "finnlines_scraper.py → update_fartyg.py",
       "registry_url": "https://www.finnlines.com/routes/",
-      "last_successful_data_at": "2026-12-24T12:02:36Z",
+      "last_successful_data_at": "2026-12-24T12:50:44Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.finnlines.com/routes/",
           "check": {
             "url": "https://www.finnlines.com/routes/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1230,7 +1230,7 @@
             ],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": true,
-            "last_ok_at": "2026-12-23T12:42:34+00:00",
+            "last_ok_at": "2026-12-24T12:49:18+00:00",
             "auto_replaced_with": "https://www.finnlines.com/passengers/routes/"
           }
         },
@@ -1238,7 +1238,7 @@
           "url": "https://www.finnlines.com/routes/malmo-travemunde/",
           "check": {
             "url": "https://www.finnlines.com/routes/malmo-travemunde/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1247,7 +1247,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         }
       ]
@@ -1266,7 +1266,7 @@
           "url": "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/",
           "check": {
             "url": "https://www.finnlines.com/sv/rutter/malmo-swinoujscie/",
-            "checked_at": "2026-12-23T12:42:34+00:00",
+            "checked_at": "2026-12-24T12:49:18+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1275,7 +1275,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:34+00:00"
+            "last_ok_at": "2026-12-24T12:49:18+00:00"
           }
         }
       ]
@@ -1287,14 +1287,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 6,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1303,7 +1303,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:23+00:00"
+            "last_ok_at": "2026-12-24T12:49:08+00:00"
           }
         }
       ]
@@ -1315,14 +1315,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 6,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
-            "checked_at": "2026-12-23T12:42:24+00:00",
+            "checked_at": "2026-12-24T12:49:09+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1331,7 +1331,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:24+00:00"
+            "last_ok_at": "2026-12-24T12:49:09+00:00"
           }
         }
       ]
@@ -1343,14 +1343,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 5,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gh",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1359,7 +1359,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:23+00:00"
+            "last_ok_at": "2026-12-24T12:49:08+00:00"
           }
         }
       ]
@@ -1371,14 +1371,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 6,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=gn",
-            "checked_at": "2026-12-23T12:42:24+00:00",
+            "checked_at": "2026-12-24T12:49:09+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1387,7 +1387,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:24+00:00"
+            "last_ok_at": "2026-12-24T12:49:09+00:00"
           }
         }
       ]
@@ -1399,14 +1399,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 16,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
-            "checked_at": "2026-12-23T12:42:25+00:00",
+            "checked_at": "2026-12-24T12:49:10+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1415,7 +1415,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:25+00:00"
+            "last_ok_at": "2026-12-24T12:49:10+00:00"
           }
         }
       ]
@@ -1427,14 +1427,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 23,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
-            "checked_at": "2026-12-23T12:42:26+00:00",
+            "checked_at": "2026-12-24T12:49:11+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1443,7 +1443,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:26+00:00"
+            "last_ok_at": "2026-12-24T12:49:11+00:00"
           }
         }
       ]
@@ -1455,14 +1455,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 16,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=st",
-            "checked_at": "2026-12-23T12:42:25+00:00",
+            "checked_at": "2026-12-24T12:49:10+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1471,7 +1471,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:25+00:00"
+            "last_ok_at": "2026-12-24T12:49:10+00:00"
           }
         }
       ]
@@ -1483,14 +1483,14 @@
       "source_type": "date_table",
       "importer": "polferries_scraper.py → update_fartyg.py",
       "registry_url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
-      "last_successful_data_at": "2026-12-24T12:02:53Z",
+      "last_successful_data_at": "2026-12-24T12:50:59Z",
       "cached_rows": 24,
       "sources": [
         {
           "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
           "check": {
             "url": "https://polferries.com/prices-i-timetable/ferries-to-sweden-timetable.html?code=ys",
-            "checked_at": "2026-12-23T12:42:26+00:00",
+            "checked_at": "2026-12-24T12:49:11+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1499,7 +1499,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:26+00:00"
+            "last_ok_at": "2026-12-24T12:49:11+00:00"
           }
         }
       ]
@@ -1511,14 +1511,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1527,7 +1527,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1539,14 +1539,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1555,7 +1555,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1567,14 +1567,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1583,7 +1583,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1595,14 +1595,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1611,7 +1611,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1623,14 +1623,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1639,7 +1639,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1651,14 +1651,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1667,7 +1667,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1679,14 +1679,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1695,14 +1695,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         },
         {
           "url": "https://stenalinefreight.com/timetable/NYVE/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/NYVE/",
-            "checked_at": "2026-12-23T12:42:29+00:00",
+            "checked_at": "2026-12-24T12:49:14+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1711,7 +1711,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:29+00:00"
+            "last_ok_at": "2026-12-24T12:49:14+00:00"
           }
         }
       ]
@@ -1723,14 +1723,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://rostocktrelleborg.com/timetable/",
           "check": {
             "url": "https://rostocktrelleborg.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1739,14 +1739,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         },
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1755,7 +1755,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         }
       ]
@@ -1767,14 +1767,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1783,14 +1783,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         },
         {
           "url": "https://www.trelleborgshamn.se/en/english/about-the-port/arrivals-and-departures/",
           "check": {
             "url": "https://www.trelleborgshamn.se/en/english/about-the-port/arrivals-and-departures/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1799,7 +1799,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         }
       ]
@@ -1811,14 +1811,14 @@
       "source_type": "dynamic_schedule",
       "importer": "stena_line_scraper.py → update_fartyg.py",
       "registry_url": "https://stenalinefreight.com/timetable/",
-      "last_successful_data_at": "2026-12-24T12:02:38Z",
+      "last_successful_data_at": "2026-12-24T12:50:45Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://stenalinefreight.com/timetable/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1827,14 +1827,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         },
         {
           "url": "https://stenalinefreight.com/timetable/NYVE/",
           "check": {
             "url": "https://stenalinefreight.com/timetable/NYVE/",
-            "checked_at": "2026-12-23T12:42:29+00:00",
+            "checked_at": "2026-12-24T12:49:14+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1843,7 +1843,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:29+00:00"
+            "last_ok_at": "2026-12-24T12:49:14+00:00"
           }
         }
       ]
@@ -1862,7 +1862,7 @@
           "url": "https://sundbusserne.dk/fartplan/",
           "check": {
             "url": "https://sundbusserne.dk/fartplan/",
-            "checked_at": "2026-12-23T12:42:30+00:00",
+            "checked_at": "2026-12-24T12:49:14+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1871,7 +1871,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:30+00:00"
+            "last_ok_at": "2026-12-24T12:49:14+00:00"
           }
         }
       ]
@@ -1890,7 +1890,7 @@
           "url": "https://sundbusserne.dk/fartplan/",
           "check": {
             "url": "https://sundbusserne.dk/fartplan/",
-            "checked_at": "2026-12-23T12:42:30+00:00",
+            "checked_at": "2026-12-24T12:49:14+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1899,7 +1899,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:30+00:00"
+            "last_ok_at": "2026-12-24T12:49:14+00:00"
           }
         }
       ]
@@ -1911,14 +1911,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 1,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -1934,7 +1934,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -1949,7 +1949,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -1958,7 +1958,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -1970,14 +1970,14 @@
       "source_type": "weekly_schedule",
       "importer": "farjor_data.json:schema + verified_schema_overrides.py → update_fartyg.py (verifierat reservschema)",
       "registry_url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -1993,7 +1993,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2002,7 +2002,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2014,14 +2014,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 11,
       "sources": [
         {
           "url": "https://rostocktrelleborg.com/timetable/",
           "check": {
             "url": "https://rostocktrelleborg.com/timetable/",
-            "checked_at": "2026-12-23T12:42:27+00:00",
+            "checked_at": "2026-12-24T12:49:12+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2030,14 +2030,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:27+00:00"
+            "last_ok_at": "2026-12-24T12:49:12+00:00"
           }
         },
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2053,7 +2053,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2073,14 +2073,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 0,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2096,7 +2096,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2111,7 +2111,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/8.-timetable_standard_2027_w.3_sc.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2120,7 +2120,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2132,14 +2132,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 11,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2155,7 +2155,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2170,7 +2170,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/1.-timetable_standard_2027_w.3_tt.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/1.-timetable_standard_2027_w.3_tt.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2179,7 +2179,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2191,14 +2191,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 10,
       "sources": [
         {
           "url": "https://www.trelleborgshamn.se/en/english/about-the-port/arrivals-and-departures/",
           "check": {
             "url": "https://www.trelleborgshamn.se/en/english/about-the-port/arrivals-and-departures/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2207,14 +2207,14 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:19+00:00"
           }
         },
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2230,7 +2230,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2250,14 +2250,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 8,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2273,7 +2273,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2288,7 +2288,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/1.-timetable_standard_2027_w.3_tt.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/1.-timetable_standard_2027_w.3_tt.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2297,7 +2297,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2309,14 +2309,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 7,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2332,7 +2332,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2347,7 +2347,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/3.-timetable_standard_2027_w.3_ts.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/3.-timetable_standard_2027_w.3_ts.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2356,7 +2356,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2368,14 +2368,14 @@
       "source_type": "dynamic_schedule",
       "importer": "ttline_scraper.py → update_fartyg.py",
       "registry_url": "https://www.ttline.com/en/timetables/",
-      "last_successful_data_at": "2026-12-24T12:03:17Z",
+      "last_successful_data_at": "2026-12-24T12:51:21Z",
       "cached_rows": 6,
       "sources": [
         {
           "url": "https://www.ttline.com/en/freight/timetable/",
           "check": {
             "url": "https://www.ttline.com/en/freight/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2391,7 +2391,7 @@
           "url": "https://www.ttline.com/en/timetables/",
           "check": {
             "url": "https://www.ttline.com/en/timetables/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2406,7 +2406,7 @@
           "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/3.-timetable_standard_2027_w.3_ts.pdf",
           "check": {
             "url": "https://www.ttline.com/globalassets/freight/blocks/timetables-freight/3.-timetable_standard_2027_w.3_ts.pdf",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2415,7 +2415,7 @@
             "redirect_statuses": [],
             "content_type": "application/pdf",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2427,14 +2427,14 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-24T12:02:03Z",
-      "cached_rows": 30,
+      "last_successful_data_at": "2026-12-24T12:50:10Z",
+      "cached_rows": 31,
       "sources": [
         {
           "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
           "check": {
             "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_request_or_server_error",
@@ -2454,14 +2454,14 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-24T12:02:03Z",
+      "last_successful_data_at": "2026-12-24T12:50:10Z",
       "cached_rows": 30,
       "sources": [
         {
           "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
           "check": {
             "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_request_or_server_error",
@@ -2481,14 +2481,14 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-24T12:02:03Z",
+      "last_successful_data_at": "2026-12-24T12:50:10Z",
       "cached_rows": 30,
       "sources": [
         {
           "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
           "check": {
             "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_request_or_server_error",
@@ -2508,14 +2508,14 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-24T12:02:03Z",
+      "last_successful_data_at": "2026-12-24T12:50:10Z",
       "cached_rows": 29,
       "sources": [
         {
           "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
           "check": {
             "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_request_or_server_error",
@@ -2535,14 +2535,14 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-24T12:02:03Z",
+      "last_successful_data_at": "2026-12-24T12:50:10Z",
       "cached_rows": 30,
       "sources": [
         {
           "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
           "check": {
             "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_request_or_server_error",
@@ -2562,14 +2562,14 @@
       "source_type": "dynamic_schedule",
       "importer": "tallink_scraper.py → update_fartyg.py",
       "registry_url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-      "last_successful_data_at": "2026-12-24T12:02:03Z",
+      "last_successful_data_at": "2026-12-24T12:50:10Z",
       "cached_rows": 28,
       "sources": [
         {
           "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
           "check": {
             "url": "https://cms-web-api-nx.tallink.com/api/seaweb/timetables",
-            "checked_at": "2026-12-23T12:42:21+00:00",
+            "checked_at": "2026-12-24T12:49:07+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_request_or_server_error",
@@ -2589,14 +2589,14 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-24T12:01:16Z",
+      "last_successful_data_at": "2026-12-24T12:49:24Z",
       "cached_rows": 12,
       "sources": [
         {
           "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
           "check": {
             "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -2611,7 +2611,7 @@
           "url": "https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
           "check": {
             "url": "https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2631,14 +2631,14 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-24T12:01:16Z",
+      "last_successful_data_at": "2026-12-24T12:49:24Z",
       "cached_rows": 12,
       "sources": [
         {
           "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
           "check": {
             "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -2653,7 +2653,7 @@
           "url": "https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
           "check": {
             "url": "https://www.sales.vikingline.com/timetable/stockholm-helsinki/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2673,14 +2673,14 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-24T12:01:16Z",
+      "last_successful_data_at": "2026-12-24T12:49:24Z",
       "cached_rows": 13,
       "sources": [
         {
           "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
           "check": {
             "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -2695,7 +2695,7 @@
           "url": "https://www.sales.vikingline.com/timetable/stockholm-turku/",
           "check": {
             "url": "https://www.sales.vikingline.com/timetable/stockholm-turku/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2715,14 +2715,14 @@
       "source_type": "dynamic_schedule",
       "importer": "update_fartyg.py → update_fartyg.py",
       "registry_url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-      "last_successful_data_at": "2026-12-24T12:01:16Z",
+      "last_successful_data_at": "2026-12-24T12:49:24Z",
       "cached_rows": 12,
       "sources": [
         {
           "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
           "check": {
             "url": "https://www.sales.vikingline.com/protheus-api/v1/ferry/eng/en",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -2737,7 +2737,7 @@
           "url": "https://www.sales.vikingline.com/timetable/stockholm-turku/",
           "check": {
             "url": "https://www.sales.vikingline.com/timetable/stockholm-turku/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:19+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "blocked_or_limited",
@@ -2764,7 +2764,7 @@
           "url": "https://www.wasaline.com/en/timetable/",
           "check": {
             "url": "https://www.wasaline.com/en/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2773,7 +2773,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2792,7 +2792,7 @@
           "url": "https://www.wasaline.com/en/timetable/",
           "check": {
             "url": "https://www.wasaline.com/en/timetable/",
-            "checked_at": "2026-12-23T12:42:35+00:00",
+            "checked_at": "2026-12-24T12:49:20+00:00",
             "method": "GET",
             "api_endpoint": false,
             "status": "ok",
@@ -2801,7 +2801,7 @@
             "redirect_statuses": [],
             "content_type": "text/html; charset=UTF-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:35+00:00"
+            "last_ok_at": "2026-12-24T12:49:20+00:00"
           }
         }
       ]
@@ -2813,14 +2813,14 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
-      "last_successful_data_at": "2026-12-24T12:03:04Z",
-      "cached_rows": 1551,
+      "last_successful_data_at": "2026-12-24T12:51:10Z",
+      "cached_rows": 1553,
       "sources": [
         {
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -2835,7 +2835,7 @@
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7&routeId=SVE22",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7&routeId=SVE22",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "ok",
@@ -2844,7 +2844,7 @@
             "redirect_statuses": [],
             "content_type": "application/json; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:23+00:00"
+            "last_ok_at": "2026-12-24T12:49:08+00:00"
           }
         }
       ]
@@ -2856,14 +2856,14 @@
       "source_type": "dynamic_schedule",
       "importer": "molslinjen_scraper.py → update_fartyg.py",
       "registry_url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
-      "last_successful_data_at": "2026-12-24T12:03:04Z",
+      "last_successful_data_at": "2026-12-24T12:51:10Z",
       "cached_rows": 1552,
       "sources": [
         {
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "api_requires_request",
@@ -2878,7 +2878,7 @@
           "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7&routeId=SJÆ22",
           "check": {
             "url": "https://new.api.molslinjen.dk/api/v1/ai/markup/data-catalog?language=da&line=7&routeId=SJÆ22",
-            "checked_at": "2026-12-23T12:42:23+00:00",
+            "checked_at": "2026-12-24T12:49:08+00:00",
             "method": "GET",
             "api_endpoint": true,
             "status": "ok",
@@ -2887,7 +2887,7 @@
             "redirect_statuses": [],
             "content_type": "application/json; charset=utf-8",
             "safe_redirect": false,
-            "last_ok_at": "2026-12-23T12:42:23+00:00"
+            "last_ok_at": "2026-12-24T12:49:08+00:00"
           }
         }
       ]
