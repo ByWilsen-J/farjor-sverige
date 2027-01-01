@@ -1,10 +1,10 @@
 {
  "source": "TT-Line Freight live timetable",
  "url": "https://www.ttline.com/en/freight/timetable/",
- "fetched_at": "2026-12-16T22:55:00Z",
+ "fetched_at": "2027-01-01T18:47:00Z",
  "method": "Hämtad i vanlig webbläsare (Cloudflare nekar GitHub Actions). Samma anrop som sidans sökformulär, alla nio riktningar, varannan dag; svaret täcker dagen före och efter.",
- "date_from": "2026-12-16",
- "date_to": "2027-03-18",
+ "date_from": "2027-01-01",
+ "date_to": "2027-04-03",
  "rows": [
   {
    "date": "2027-01-04",
@@ -124,13 +124,22 @@
    "fartyg": "Nils Holgersson"
   },
   {
-   "date": "2026-12-18",
-   "avghamn": "Rostock",
-   "ankhamn": "Karlshamn",
-   "avgtid": "23:45",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "17:30",
-   "fartyg": ""
+   "date": "2027-03-22",
+   "avghamn": "Karlshamn",
+   "ankhamn": "Travemünde",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "20:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Karlshamn",
+   "ankhamn": "Travemünde",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "20:15",
+   "fartyg": "Nils Holgersson"
   },
   {
    "date": "2027-01-08",
@@ -145,7 +154,7 @@
    "date": "2027-01-22",
    "avghamn": "Rostock",
    "ankhamn": "Karlshamn",
-   "avgtid": "23:45",
+   "avgtid": "23:35",
    "ankomstdatum": "2027-01-23",
    "anktid": "17:30",
    "fartyg": ""
@@ -223,301 +232,22 @@
    "fartyg": ""
   },
   {
-   "date": "2026-12-16",
+   "date": "2027-03-26",
    "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:55",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "07:30",
-   "fartyg": "Akka"
+   "ankhamn": "Karlshamn",
+   "avgtid": "23:20",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "17:00",
+   "fartyg": ""
   },
   {
-   "date": "2026-12-17",
+   "date": "2027-04-02",
    "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "15:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "14:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "19:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "05:45",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "15:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "21:00",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:55",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "07:15",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "16:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "14:15",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "20:15",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "06:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "08:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "14:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "14:15",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "20:15",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "06:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:00",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "16:15",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "06:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "07:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "14:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "20:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "07:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "07:30",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "14:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "16:30",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "22:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-24",
-   "anktid": "07:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-25",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "06:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-26",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "18:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-26",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "06:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "12:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "19:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "07:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-28",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "18:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-28",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "07:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-29",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "18:30",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-29",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "07:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "18:30",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-31",
-   "anktid": "07:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-31",
-   "avghamn": "Rostock",
-   "ankhamn": "Trelleborg",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-31",
-   "anktid": "17:30",
-   "fartyg": "Tinker Bell"
+   "ankhamn": "Karlshamn",
+   "avgtid": "23:20",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "17:00",
+   "fartyg": ""
   },
   {
    "date": "2027-01-01",
@@ -577,9 +307,9 @@
    "date": "2027-01-04",
    "avghamn": "Rostock",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:30",
    "ankomstdatum": "2027-01-04",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -957,7 +687,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "23:15",
    "ankomstdatum": "2027-01-20",
-   "anktid": "05:30",
+   "anktid": "05:15",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -1021,7 +751,7 @@
    "avgtid": "09:00",
    "ankomstdatum": "2027-01-22",
    "anktid": "15:00",
-   "fartyg": "Tom Sawyer"
+   "fartyg": "Nils Dacke"
   },
   {
    "date": "2027-01-22",
@@ -1036,9 +766,9 @@
    "date": "2027-01-22",
    "avghamn": "Rostock",
    "ankhamn": "Trelleborg",
-   "avgtid": "23:55",
+   "avgtid": "23:45",
    "ankomstdatum": "2027-01-23",
-   "anktid": "07:15",
+   "anktid": "07:30",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -1173,7 +903,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:00",
    "ankomstdatum": "2027-01-28",
-   "anktid": "13:30",
+   "anktid": "15:30",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -2473,13 +2203,418 @@
    "fartyg": "Tom Sawyer"
   },
   {
-   "date": "2026-12-18",
-   "avghamn": "Travemünde",
-   "ankhamn": "Karlshamn",
-   "avgtid": "22:20",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "17:30",
-   "fartyg": "Nils Holgersson"
+   "date": "2027-03-20",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "16:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-20",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:15",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "20:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-20",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "06:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "12:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "19:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "07:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "14:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "21:30",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "06:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:30",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "14:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:15",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "05:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:30",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "14:45",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "07:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "15:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "19:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "05:45",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "15:00",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "19:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "07:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "16:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "16:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:15",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "20:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "06:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "12:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "19:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "07:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "14:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "21:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "06:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:30",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "14:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:15",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "05:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:30",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "14:45",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "07:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "15:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "19:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "05:45",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "15:00",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "19:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "07:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "16:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:15",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "20:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "06:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "12:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "19:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Rostock",
+   "ankhamn": "Trelleborg",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-04-05",
+   "anktid": "07:00",
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-01-01",
@@ -2581,256 +2716,22 @@
    "fartyg": "Nils Holgersson"
   },
   {
-   "date": "2026-12-16",
+   "date": "2027-03-26",
    "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "15:30",
-   "ankomstdatum": "2026-12-16",
-   "anktid": "23:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-16",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "07:00",
+   "ankhamn": "Karlshamn",
+   "avgtid": "22:20",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "17:30",
    "fartyg": "Nils Holgersson"
   },
   {
-   "date": "2026-12-17",
+   "date": "2027-04-02",
    "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "02:45",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "11:30",
-   "fartyg": "Marco Polo"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "19:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "22:30",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "06:45",
+   "ankhamn": "Karlshamn",
+   "avgtid": "22:20",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "17:30",
    "fartyg": "Nils Holgersson"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "02:45",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "11:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "10:30",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "21:00",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "08:00",
-   "fartyg": "Nils Holgersson"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "02:45",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "11:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "20:15",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "06:45",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "20:15",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "08:15",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "03:00",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "11:45",
-   "fartyg": "Robin Hood"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "07:00",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "20:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "07:00",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-24",
-   "anktid": "08:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-25",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "08:15",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-26",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "20:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-26",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "08:15",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "21:30",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "07:45",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-28",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "07:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-29",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "20:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-29",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "07:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "20:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Travemünde",
-   "ankhamn": "Trelleborg",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-31",
-   "anktid": "07:00",
-   "fartyg": "Huckleberry Finn"
   },
   {
    "date": "2027-01-01",
@@ -2883,7 +2784,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-01-04",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -3153,7 +3054,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-01-16",
-   "anktid": "20:15",
+   "anktid": "19:30",
    "fartyg": "Akka"
   },
   {
@@ -3295,10 +3196,10 @@
    "date": "2027-01-21",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-01-21",
-   "anktid": "22:30",
-   "fartyg": "Tom Sawyer"
+   "anktid": "22:15",
+   "fartyg": "Nils Dacke"
   },
   {
    "date": "2027-01-21",
@@ -3316,7 +3217,7 @@
    "avgtid": "02:45",
    "ankomstdatum": "2027-01-22",
    "anktid": "11:30",
-   "fartyg": "Nils Dacke"
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-01-22",
@@ -3396,7 +3297,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-01-25",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -3493,10 +3394,10 @@
    "date": "2027-01-28",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-01-28",
-   "anktid": "22:30",
-   "fartyg": "Tom Sawyer"
+   "anktid": "22:15",
+   "fartyg": "Robin Hood"
   },
   {
    "date": "2027-01-28",
@@ -3514,7 +3415,7 @@
    "avgtid": "02:45",
    "ankomstdatum": "2027-01-29",
    "anktid": "11:30",
-   "fartyg": "Robin Hood"
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-01-29",
@@ -3594,7 +3495,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-02-01",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Robin Hood"
   },
   {
@@ -3684,17 +3585,17 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-02-04",
-   "anktid": "19:00",
+   "anktid": "19:15",
    "fartyg": "Peter Pan"
   },
   {
    "date": "2027-02-04",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-02-04",
-   "anktid": "22:30",
-   "fartyg": "Tom Sawyer"
+   "anktid": "22:15",
+   "fartyg": "Nils Dacke"
   },
   {
    "date": "2027-02-04",
@@ -3712,7 +3613,7 @@
    "avgtid": "02:45",
    "ankomstdatum": "2027-02-05",
    "anktid": "11:30",
-   "fartyg": "Nils Dacke"
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-02-05",
@@ -3792,7 +3693,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-02-08",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -3889,9 +3790,9 @@
    "date": "2027-02-11",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-02-11",
-   "anktid": "22:30",
+   "anktid": "22:15",
    "fartyg": "Robin Hood"
   },
   {
@@ -3990,7 +3891,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-02-15",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Robin Hood"
   },
   {
@@ -4087,9 +3988,9 @@
    "date": "2027-02-18",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-02-18",
-   "anktid": "22:30",
+   "anktid": "22:15",
    "fartyg": "Nils Dacke"
   },
   {
@@ -4188,7 +4089,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-02-22",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -4285,9 +4186,9 @@
    "date": "2027-02-25",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-02-25",
-   "anktid": "22:30",
+   "anktid": "22:15",
    "fartyg": "Robin Hood"
   },
   {
@@ -4366,9 +4267,9 @@
    "date": "2027-02-28",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "21:30",
+   "avgtid": "21:15",
    "ankomstdatum": "2027-03-01",
-   "anktid": "06:15",
+   "anktid": "06:00",
    "fartyg": "Tinker Bell"
   },
   {
@@ -4386,7 +4287,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-03-01",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Robin Hood"
   },
   {
@@ -4483,9 +4384,9 @@
    "date": "2027-03-04",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-03-04",
-   "anktid": "22:30",
+   "anktid": "22:15",
    "fartyg": "Nils Dacke"
   },
   {
@@ -4584,7 +4485,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-03-08",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -4681,9 +4582,9 @@
    "date": "2027-03-11",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-03-11",
-   "anktid": "22:30",
+   "anktid": "22:15",
    "fartyg": "Robin Hood"
   },
   {
@@ -4762,9 +4663,9 @@
    "date": "2027-03-14",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "21:30",
+   "avgtid": "21:15",
    "ankomstdatum": "2027-03-15",
-   "anktid": "06:15",
+   "anktid": "06:00",
    "fartyg": "Tinker Bell"
   },
   {
@@ -4782,7 +4683,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "09:30",
    "ankomstdatum": "2027-03-15",
-   "anktid": "21:30",
+   "anktid": "21:00",
    "fartyg": "Robin Hood"
   },
   {
@@ -4879,9 +4780,9 @@
    "date": "2027-03-18",
    "avghamn": "Travemünde",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "14:45",
    "ankomstdatum": "2027-03-18",
-   "anktid": "22:30",
+   "anktid": "22:15",
    "fartyg": "Nils Dacke"
   },
   {
@@ -4921,301 +4822,436 @@
    "fartyg": "Nils Holgersson"
   },
   {
-   "date": "2026-12-16",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:55",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "08:00",
-   "fartyg": "Huckleberry Finn"
+   "date": "2027-03-20",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "11:30",
+   "fartyg": "Nils Dacke"
   },
   {
-   "date": "2026-12-17",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "09:25",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "15:30",
-   "fartyg": "Nils Holgersson"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "14:30",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "21:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "07:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "09:55",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "16:15",
-   "fartyg": "Nils Holgersson"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "16:30",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "22:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "07:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "09:55",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "15:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "13:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "20:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "06:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "09:25",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "15:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "15:30",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "21:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:45",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "07:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "14:45",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "21:00",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "06:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "07:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "13:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "15:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "21:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "06:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
+   "date": "2027-03-20",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
    "avgtid": "09:30",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "15:00",
-   "fartyg": "Akka"
+   "ankomstdatum": "2027-03-20",
+   "anktid": "20:15",
+   "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-23",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "14:45",
-   "ankomstdatum": "2026-12-23",
+   "date": "2027-03-20",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "09:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "09:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "21:15",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "06:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "03:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "11:45",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-22",
    "anktid": "21:30",
-   "fartyg": "Huckleberry Finn"
+   "fartyg": "Nils Dacke"
   },
   {
-   "date": "2026-12-23",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:55",
-   "ankomstdatum": "2026-12-24",
-   "anktid": "08:00",
-   "fartyg": "Akka"
+   "date": "2027-03-22",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "07:00",
+   "fartyg": "Nils Holgersson"
   },
   {
-   "date": "2026-12-25",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "06:30",
-   "fartyg": "Tinker Bell"
+   "date": "2027-03-23",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "11:30",
+   "fartyg": "Tom Sawyer"
   },
   {
-   "date": "2026-12-26",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "18:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-26",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "07:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "12:00",
-   "ankomstdatum": "2026-12-27",
+   "date": "2027-03-23",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-23",
    "anktid": "19:30",
-   "fartyg": "Akka"
+   "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-27",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:30",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "07:30",
+   "date": "2027-03-23",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "07:00",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "11:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "23:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "07:00",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "11:30",
+   "fartyg": "Marco Polo"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "19:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "22:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "06:45",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "11:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "19:30",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-28",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "18:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-28",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
+   "date": "2027-03-26",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
    "avgtid": "22:30",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "07:30",
-   "fartyg": "Peter Pan"
+   "ankomstdatum": "2027-03-27",
+   "anktid": "07:15",
+   "fartyg": "Nils Holgersson"
   },
   {
-   "date": "2026-12-29",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "18:30",
-   "fartyg": "Akka"
+   "date": "2027-03-27",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "11:30",
+   "fartyg": "Robin Hood"
   },
   {
-   "date": "2026-12-29",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "07:30",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "18:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-31",
-   "anktid": "07:30",
+   "date": "2027-03-27",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "20:15",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-31",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Rostock",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-31",
-   "anktid": "17:30",
-   "fartyg": "Akka"
+   "date": "2027-03-27",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "09:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "09:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "21:30",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "06:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "10:30",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "21:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "07:00",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "11:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "07:00",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "11:30",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "23:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "07:00",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "11:30",
+   "fartyg": "Marco Polo"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "19:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "22:30",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "06:45",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "11:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "19:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "07:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "02:45",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "11:30",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "20:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "09:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "09:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Travemünde",
+   "ankhamn": "Trelleborg",
+   "avgtid": "21:15",
+   "ankomstdatum": "2027-04-05",
+   "anktid": "06:00",
+   "fartyg": "Tinker Bell"
   },
   {
    "date": "2027-01-01",
@@ -5302,6 +5338,15 @@
    "date": "2027-01-05",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-01-05",
+   "anktid": "21:00",
+   "fartyg": "Huckleberry Finn"
+  },
+  {
+   "date": "2027-01-05",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
    "avgtid": "23:55",
    "ankomstdatum": "2027-01-06",
    "anktid": "07:00",
@@ -5701,7 +5746,7 @@
    "avgtid": "23:55",
    "ankomstdatum": "2027-01-22",
    "anktid": "07:30",
-   "fartyg": "Tom Sawyer"
+   "fartyg": "Nils Dacke"
   },
   {
    "date": "2027-01-22",
@@ -5716,9 +5761,9 @@
    "date": "2027-01-22",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "16:30",
+   "avgtid": "15:30",
    "ankomstdatum": "2027-01-22",
-   "anktid": "22:30",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -5872,7 +5917,7 @@
    "avgtid": "23:55",
    "ankomstdatum": "2027-01-29",
    "anktid": "07:30",
-   "fartyg": "Tom Sawyer"
+   "fartyg": "Robin Hood"
   },
   {
    "date": "2027-01-29",
@@ -5887,9 +5932,9 @@
    "date": "2027-01-29",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "16:30",
+   "avgtid": "15:30",
    "ankomstdatum": "2027-01-29",
-   "anktid": "22:30",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -6043,7 +6088,7 @@
    "avgtid": "23:55",
    "ankomstdatum": "2027-02-05",
    "anktid": "07:30",
-   "fartyg": "Tom Sawyer"
+   "fartyg": "Nils Dacke"
   },
   {
    "date": "2027-02-05",
@@ -6058,9 +6103,9 @@
    "date": "2027-02-05",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "16:30",
+   "avgtid": "15:30",
    "ankomstdatum": "2027-02-05",
-   "anktid": "22:30",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -6229,9 +6274,9 @@
    "date": "2027-02-12",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "15:00",
+   "avgtid": "15:30",
    "ankomstdatum": "2027-02-12",
-   "anktid": "21:45",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -6400,18 +6445,18 @@
    "date": "2027-02-19",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "15:00",
+   "avgtid": "16:00",
    "ankomstdatum": "2027-02-19",
-   "anktid": "21:45",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-02-19",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "23:30",
+   "avgtid": "23:45",
    "ankomstdatum": "2027-02-20",
-   "anktid": "06:30",
+   "anktid": "07:30",
    "fartyg": "Akka"
   },
   {
@@ -6571,9 +6616,9 @@
    "date": "2027-02-26",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "15:00",
+   "avgtid": "16:00",
    "ankomstdatum": "2027-02-26",
-   "anktid": "21:45",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -6742,9 +6787,9 @@
    "date": "2027-03-05",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "15:00",
+   "avgtid": "16:00",
    "ankomstdatum": "2027-03-05",
-   "anktid": "21:45",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -6913,9 +6958,9 @@
    "date": "2027-03-12",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "15:00",
+   "avgtid": "16:00",
    "ankomstdatum": "2027-03-12",
-   "anktid": "21:45",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -7084,9 +7129,9 @@
    "date": "2027-03-19",
    "avghamn": "Trelleborg",
    "ankhamn": "Rostock",
-   "avgtid": "15:00",
+   "avgtid": "16:00",
    "ankomstdatum": "2027-03-19",
-   "anktid": "21:45",
+   "anktid": "22:00",
    "fartyg": "Tom Sawyer"
   },
   {
@@ -7099,238 +7144,391 @@
    "fartyg": "Akka"
   },
   {
-   "date": "2026-12-16",
+   "date": "2027-03-20",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "17:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "02:00",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-16",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "07:00",
+   "ankhamn": "Rostock",
+   "avgtid": "09:55",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "15:45",
    "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-17",
+   "date": "2027-03-20",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "20:15",
-   "fartyg": "Nils Holgersson"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "17:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "01:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-17",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "23:55",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "08:30",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "20:30",
-   "fartyg": "Nils Holgersson"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "16:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "01:15",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "07:30",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "20:15",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "07:30",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "20:15",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
+   "ankhamn": "Rostock",
    "avgtid": "15:30",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "00:30",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "21:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-20",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "07:30",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "12:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "19:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "06:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "21:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "07:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "15:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "14:45",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "21:45",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "07:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "15:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "16:15",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "22:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "08:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "15:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "14:30",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "21:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "07:30",
    "fartyg": "Robin Hood"
   },
   {
-   "date": "2026-12-20",
+   "date": "2027-03-26",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-21",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "15:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "21:45",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "06:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:55",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "15:45",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "21:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-03-28",
    "anktid": "08:00",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "12:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "19:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "06:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "21:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "07:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "15:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "14:45",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "21:45",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "07:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "15:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "16:15",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "22:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "08:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "15:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "14:30",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "21:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:55",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "07:30",
    "fartyg": "Nils Dacke"
   },
   {
-   "date": "2026-12-21",
+   "date": "2027-04-02",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "08:15",
+   "ankhamn": "Rostock",
+   "avgtid": "09:25",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "15:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "21:45",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "06:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "09:55",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "15:45",
    "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-22",
+   "date": "2027-04-03",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "20:00",
+   "ankhamn": "Rostock",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "21:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Rostock",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "07:30",
    "fartyg": "Nils Dacke"
   },
   {
-   "date": "2026-12-22",
+   "date": "2027-04-04",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "08:15",
-   "fartyg": "Tinker Bell"
+   "ankhamn": "Rostock",
+   "avgtid": "12:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "19:30",
+   "fartyg": "Tom Sawyer"
   },
   {
-   "date": "2026-12-23",
+   "date": "2027-04-04",
    "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-24",
-   "anktid": "08:15",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-25",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "08:15",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-26",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-26",
-   "anktid": "20:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "11:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "20:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "08:30",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-28",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "21:30",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "07:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-29",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "20:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-29",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "07:30",
-   "fartyg": "Tinker Bell"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "10:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "20:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-30",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Travemünde",
-   "avgtid": "22:00",
-   "ankomstdatum": "2026-12-31",
-   "anktid": "08:30",
-   "fartyg": "Peter Pan"
+   "ankhamn": "Rostock",
+   "avgtid": "23:30",
+   "ankomstdatum": "2027-04-05",
+   "anktid": "06:30",
+   "fartyg": "Akka"
   },
   {
    "date": "2027-01-02",
@@ -7714,18 +7912,18 @@
    "date": "2027-01-20",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "12:30",
+   "avgtid": "13:30",
    "ankomstdatum": "2027-01-20",
-   "anktid": "21:45",
+   "anktid": "22:45",
    "fartyg": "Marco Polo"
   },
   {
    "date": "2027-01-20",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "17:00",
    "ankomstdatum": "2027-01-21",
-   "anktid": "00:45",
+   "anktid": "02:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -7750,10 +7948,10 @@
    "date": "2027-01-21",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "17:00",
    "ankomstdatum": "2027-01-22",
-   "anktid": "01:00",
-   "fartyg": "Nils Dacke"
+   "anktid": "01:30",
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-01-21",
@@ -7777,9 +7975,9 @@
    "date": "2027-01-22",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-01-23",
-   "anktid": "00:45",
+   "anktid": "01:15",
    "fartyg": "Nils Dacke"
   },
   {
@@ -7822,7 +8020,7 @@
    "date": "2027-01-24",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "21:30",
+   "avgtid": "21:00",
    "ankomstdatum": "2027-01-25",
    "anktid": "06:30",
    "fartyg": "Nils Dacke"
@@ -7894,9 +8092,9 @@
    "date": "2027-01-27",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "17:00",
    "ankomstdatum": "2027-01-28",
-   "anktid": "00:45",
+   "anktid": "02:00",
    "fartyg": "Robin Hood"
   },
   {
@@ -7921,10 +8119,10 @@
    "date": "2027-01-28",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "17:00",
    "ankomstdatum": "2027-01-29",
-   "anktid": "01:00",
-   "fartyg": "Robin Hood"
+   "anktid": "01:30",
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-01-28",
@@ -7948,9 +8146,9 @@
    "date": "2027-01-29",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-01-30",
-   "anktid": "00:45",
+   "anktid": "01:15",
    "fartyg": "Robin Hood"
   },
   {
@@ -7993,7 +8191,7 @@
    "date": "2027-01-31",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "21:30",
+   "avgtid": "21:00",
    "ankomstdatum": "2027-02-01",
    "anktid": "06:30",
    "fartyg": "Robin Hood"
@@ -8065,9 +8263,9 @@
    "date": "2027-02-03",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "17:00",
    "ankomstdatum": "2027-02-04",
-   "anktid": "00:45",
+   "anktid": "02:00",
    "fartyg": "Nils Dacke"
   },
   {
@@ -8092,10 +8290,10 @@
    "date": "2027-02-04",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "17:00",
    "ankomstdatum": "2027-02-05",
-   "anktid": "01:00",
-   "fartyg": "Nils Dacke"
+   "anktid": "01:30",
+   "fartyg": "Tom Sawyer"
   },
   {
    "date": "2027-02-04",
@@ -8119,9 +8317,9 @@
    "date": "2027-02-05",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:00",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-02-06",
-   "anktid": "00:45",
+   "anktid": "01:15",
    "fartyg": "Nils Dacke"
   },
   {
@@ -8299,9 +8497,9 @@
    "date": "2027-02-12",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:30",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-02-13",
-   "anktid": "01:45",
+   "anktid": "01:15",
    "fartyg": "Robin Hood"
   },
   {
@@ -8344,7 +8542,7 @@
    "date": "2027-02-14",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "21:30",
+   "avgtid": "21:00",
    "ankomstdatum": "2027-02-15",
    "anktid": "06:30",
    "fartyg": "Robin Hood"
@@ -8479,7 +8677,7 @@
    "date": "2027-02-19",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:30",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-02-20",
    "anktid": "01:15",
    "fartyg": "Nils Dacke"
@@ -8659,7 +8857,7 @@
    "date": "2027-02-26",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:30",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-02-27",
    "anktid": "01:15",
    "fartyg": "Robin Hood"
@@ -8704,7 +8902,7 @@
    "date": "2027-02-28",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "21:30",
+   "avgtid": "21:00",
    "ankomstdatum": "2027-03-01",
    "anktid": "06:30",
    "fartyg": "Robin Hood"
@@ -8839,7 +9037,7 @@
    "date": "2027-03-05",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:30",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-03-06",
    "anktid": "01:15",
    "fartyg": "Nils Dacke"
@@ -8884,9 +9082,9 @@
    "date": "2027-03-07",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "23:55",
+   "avgtid": "21:30",
    "ankomstdatum": "2027-03-08",
-   "anktid": "08:30",
+   "anktid": "06:30",
    "fartyg": "Nils Dacke"
   },
   {
@@ -9010,7 +9208,7 @@
    "date": "2027-03-12",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:30",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-03-13",
    "anktid": "01:15",
    "fartyg": "Robin Hood"
@@ -9055,7 +9253,7 @@
    "date": "2027-03-14",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "21:30",
+   "avgtid": "21:00",
    "ankomstdatum": "2027-03-15",
    "anktid": "06:30",
    "fartyg": "Robin Hood"
@@ -9190,7 +9388,7 @@
    "date": "2027-03-19",
    "avghamn": "Trelleborg",
    "ankhamn": "Travemünde",
-   "avgtid": "16:30",
+   "avgtid": "16:45",
    "ankomstdatum": "2027-03-20",
    "anktid": "01:15",
    "fartyg": "Nils Dacke"
@@ -9201,151 +9399,394 @@
    "ankhamn": "Travemünde",
    "avgtid": "22:00",
    "ankomstdatum": "2027-03-20",
+   "anktid": "07:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-20",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "10:00",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "20:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-20",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "08:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "00:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "21:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "06:30",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "00:45",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "07:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "19:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "16:15",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "01:00",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "07:00",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "06:15",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "14:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "19:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "13:30",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "22:45",
+   "fartyg": "Marco Polo"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "17:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "02:00",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "07:00",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "20:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "17:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "01:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "07:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "19:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "16:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "01:15",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-27",
    "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-17",
+   "date": "2027-03-27",
    "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "02:45",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "10:10",
-   "fartyg": "Tinker Bell"
+   "ankhamn": "Travemünde",
+   "avgtid": "10:00",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "20:15",
+   "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-17",
+   "date": "2027-03-27",
    "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
+   "ankhamn": "Travemünde",
    "avgtid": "22:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "05:00",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "07:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "14:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-18",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "17:00",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "23:10",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-19",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "16:30",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "08:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "14:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "15:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "23:15",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "07:45",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "14:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "23:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "07:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "17:00",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "23:10",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "09:00",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "16:00",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "07:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "14:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "08:30",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-27",
+   "date": "2027-03-28",
    "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "15:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "23:15",
-   "fartyg": "Nils Dacke"
+   "ankhamn": "Travemünde",
+   "avgtid": "21:30",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "06:30",
+   "fartyg": "Robin Hood"
   },
   {
-   "date": "2026-12-28",
+   "date": "2027-03-29",
    "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "23:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "07:00",
-   "fartyg": "Nils Dacke"
+   "ankhamn": "Travemünde",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "00:45",
+   "fartyg": "Tom Sawyer"
   },
   {
-   "date": "2026-12-29",
+   "date": "2027-03-29",
    "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
-   "avgtid": "17:00",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "23:10",
-   "fartyg": "Nils Dacke"
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "07:30",
+   "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-30",
+   "date": "2027-03-30",
    "avghamn": "Trelleborg",
-   "ankhamn": "Świnoujście",
+   "ankhamn": "Travemünde",
    "avgtid": "09:30",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "16:30",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "19:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "16:15",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "01:00",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "07:00",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "06:15",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "14:00",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "19:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "13:30",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "22:45",
+   "fartyg": "Marco Polo"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "17:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "02:00",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "07:00",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "20:15",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "17:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "01:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:30",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "07:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "19:30",
+   "fartyg": "Nils Holgersson"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "16:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "01:15",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "07:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "10:00",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "20:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "08:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-04-05",
+   "anktid": "00:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Travemünde",
+   "avgtid": "21:30",
+   "ankomstdatum": "2027-04-05",
+   "anktid": "06:30",
    "fartyg": "Nils Dacke"
   },
   {
@@ -9622,7 +10063,7 @@
    "date": "2027-01-20",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-01-20",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -9730,7 +10171,7 @@
    "date": "2027-01-27",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-01-27",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -9838,7 +10279,7 @@
    "date": "2027-02-03",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-02-03",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -9946,7 +10387,7 @@
    "date": "2027-02-10",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-02-10",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -10054,7 +10495,7 @@
    "date": "2027-02-17",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-02-17",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -10162,7 +10603,7 @@
    "date": "2027-02-24",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-02-24",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -10270,7 +10711,7 @@
    "date": "2027-03-03",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-03-03",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -10378,7 +10819,7 @@
    "date": "2027-03-10",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-03-10",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -10486,7 +10927,7 @@
    "date": "2027-03-17",
    "avghamn": "Trelleborg",
    "ankhamn": "Świnoujście",
-   "avgtid": "09:30",
+   "avgtid": "09:15",
    "ankomstdatum": "2027-03-17",
    "anktid": "16:30",
    "fartyg": "Tinker Bell"
@@ -10528,148 +10969,247 @@
    "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-16",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "18:05",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "01:05",
+   "date": "2027-03-20",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "09:00",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "16:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "14:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "23:15",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:30",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "14:00",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-17",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "14:00",
-   "ankomstdatum": "2026-12-17",
-   "anktid": "20:30",
+   "date": "2027-03-22",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "06:30",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:15",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "13:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "23:10",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-18",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "06:30",
-   "ankomstdatum": "2026-12-18",
+   "date": "2027-03-24",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "16:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "03:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "10:10",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "05:00",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "14:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "17:00",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "23:10",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "08:30",
+   "ankomstdatum": "2027-03-27",
    "anktid": "14:30",
-   "fartyg": "Peter Pan"
+   "fartyg": "Tom Sawyer"
   },
   {
-   "date": "2026-12-18",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "15:15",
-   "ankomstdatum": "2026-12-18",
-   "anktid": "21:00",
+   "date": "2027-03-28",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "14:00",
    "fartyg": "Akka"
   },
   {
-   "date": "2026-12-19",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "00:30",
-   "ankomstdatum": "2026-12-19",
-   "anktid": "07:30",
+   "date": "2027-03-28",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "23:15",
    "fartyg": "Peter Pan"
   },
   {
-   "date": "2026-12-20",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "01:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "09:30",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-20",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "16:00",
-   "ankomstdatum": "2026-12-20",
-   "anktid": "22:00",
-   "fartyg": "Huckleberry Finn"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "01:00",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "08:30",
-   "fartyg": "Peter Pan"
-  },
-  {
-   "date": "2026-12-21",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "16:00",
-   "ankomstdatum": "2026-12-21",
-   "anktid": "22:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-22",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "08:30",
-   "ankomstdatum": "2026-12-22",
-   "anktid": "15:30",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-23",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "01:00",
-   "ankomstdatum": "2026-12-23",
-   "anktid": "08:00",
-   "fartyg": "Akka"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "01:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "09:30",
-   "fartyg": "Nils Dacke"
-  },
-  {
-   "date": "2026-12-27",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "16:00",
-   "ankomstdatum": "2026-12-27",
-   "anktid": "22:00",
+   "date": "2027-03-29",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:30",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "14:00",
    "fartyg": "Tinker Bell"
   },
   {
-   "date": "2026-12-28",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "01:00",
-   "ankomstdatum": "2026-12-28",
-   "anktid": "08:30",
+   "date": "2027-03-29",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "23:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "06:30",
    "fartyg": "Nils Dacke"
   },
   {
-   "date": "2026-12-29",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "08:30",
-   "ankomstdatum": "2026-12-29",
-   "anktid": "15:30",
-   "fartyg": "Nils Dacke"
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:15",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "13:30",
+   "fartyg": "Akka"
   },
   {
-   "date": "2026-12-30",
-   "avghamn": "Świnoujście",
-   "ankhamn": "Trelleborg",
-   "avgtid": "01:00",
-   "ankomstdatum": "2026-12-30",
-   "anktid": "08:00",
-   "fartyg": "Nils Dacke"
+   "date": "2027-03-30",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "23:10",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "09:30",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "16:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "03:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "10:10",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "22:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "05:00",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "14:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "17:00",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "23:10",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "09:00",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "16:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "07:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "14:00",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Trelleborg",
+   "ankhamn": "Świnoujście",
+   "avgtid": "15:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "23:15",
+   "fartyg": "Peter Pan"
   },
   {
    "date": "2027-01-02",
@@ -10945,7 +11485,7 @@
    "date": "2027-01-19",
    "avghamn": "Świnoujście",
    "ankhamn": "Trelleborg",
-   "avgtid": "16:00",
+   "avgtid": "15:30",
    "ankomstdatum": "2027-01-19",
    "anktid": "22:30",
    "fartyg": "Akka"
@@ -10956,7 +11496,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-01-20",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11064,7 +11604,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-01-27",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11172,7 +11712,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-02-03",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11280,7 +11820,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-02-10",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11314,7 +11854,7 @@
    "date": "2027-02-12",
    "avghamn": "Świnoujście",
    "ankhamn": "Trelleborg",
-   "avgtid": "15:00",
+   "avgtid": "15:15",
    "ankomstdatum": "2027-02-12",
    "anktid": "22:15",
    "fartyg": "Akka"
@@ -11388,7 +11928,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-02-17",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11496,7 +12036,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-02-24",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11604,7 +12144,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-03-03",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11712,7 +12252,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-03-10",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11820,7 +12360,7 @@
    "ankhamn": "Trelleborg",
    "avgtid": "01:00",
    "ankomstdatum": "2027-03-17",
-   "anktid": "08:00",
+   "anktid": "07:45",
    "fartyg": "Tinker Bell"
   },
   {
@@ -11856,6 +12396,249 @@
    "ankhamn": "Trelleborg",
    "avgtid": "15:15",
    "ankomstdatum": "2027-03-19",
+   "anktid": "22:15",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-20",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "00:30",
+   "ankomstdatum": "2027-03-20",
+   "anktid": "07:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "09:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-21",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-21",
+   "anktid": "22:15",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "08:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-22",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-22",
+   "anktid": "23:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "14:15",
+   "fartyg": "Robin Hood"
+  },
+  {
+   "date": "2027-03-23",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-23",
+   "anktid": "22:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-24",
+   "anktid": "08:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-24",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "18:30",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "01:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-25",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-03-25",
+   "anktid": "20:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "06:30",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "14:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-26",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:15",
+   "ankomstdatum": "2027-03-26",
+   "anktid": "22:15",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "00:30",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "07:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-27",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-27",
+   "anktid": "22:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-03-28",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-28",
+   "anktid": "22:15",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "08:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-03-29",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-03-29",
+   "anktid": "23:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "08:00",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "14:15",
+   "fartyg": "Nils Dacke"
+  },
+  {
+   "date": "2027-03-30",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:30",
+   "ankomstdatum": "2027-03-30",
+   "anktid": "22:30",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-03-31",
+   "anktid": "08:00",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-03-31",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "18:30",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "01:15",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-01",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "14:00",
+   "ankomstdatum": "2027-04-01",
+   "anktid": "20:30",
+   "fartyg": "Tinker Bell"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "06:30",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "14:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-02",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "15:15",
+   "ankomstdatum": "2027-04-02",
+   "anktid": "22:15",
+   "fartyg": "Akka"
+  },
+  {
+   "date": "2027-04-03",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "00:30",
+   "ankomstdatum": "2027-04-03",
+   "anktid": "07:30",
+   "fartyg": "Peter Pan"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "01:00",
+   "ankomstdatum": "2027-04-04",
+   "anktid": "09:30",
+   "fartyg": "Tom Sawyer"
+  },
+  {
+   "date": "2027-04-04",
+   "avghamn": "Świnoujście",
+   "ankhamn": "Trelleborg",
+   "avgtid": "16:00",
+   "ankomstdatum": "2027-04-04",
    "anktid": "22:15",
    "fartyg": "Akka"
   }
